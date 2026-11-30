@@ -12,9 +12,9 @@ ___Objetivo:__ este documento de debate busca exponer los argumentos y alinear a
 1. Definir los términos y esbozar los supuestos
 2. Esbozar los esfuerzos existentes y cómo se alinea con ellos la comunidad OSS (GSMA, MIFOS, ModusBox)
 3. Definir los usuarios y los casos de uso, y excluir aquellos usuarios de los que no nos vamos a ocupar
-4. Recomendaciones de varias soluciones distintas al "problema del Lab"
+4. Recomendaciones de varias soluciones distintas al "Lab problem"
 	- Documentación sobre los casos de negocio y los perfiles que desarrolló Dan 
-	- Implementación básica de un configurador de Lab, ayudar a la gente a construir labs con distintas funcionalidades
+	- Implementación básica de un "Lab Configurer", ayudar a la gente a construir labs con distintas funcionalidades
     - Demostración sencilla de Mojaloop sobre hojas de cálculo, para que la gente use Mojaloop sin Postman
 5. Implementación básica y demostración
 6. Plantear las preguntas importantes y debatir los próximos pasos

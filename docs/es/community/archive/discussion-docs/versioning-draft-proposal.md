@@ -146,7 +146,7 @@ En la práctica podemos decir que la versión de Mojaloop **x.y** incluye
 
 
 Por ejemplo: Mojaloop 1.0 incluye
-1. API
+1. APIs
     * FSPIOP API v1.0
     * Settlements API v1.1
     * Admin API v1.0
@@ -186,9 +186,9 @@ _Nota importante: es probable que los operadores del Hub tengan que admitir vari
 ## Desglose de la “versión de Mojaloop”
 Esta sección busca desglosar la versión de Mojaloop propuesta arriba en sus partes constitutivas y aportar respaldo a la estrategia de versionado propuesta
 
-### API
+### APIs
 
-La [especificación de Mojaloop](https://github.com/mojaloop/mojaloop-specification/blob/master/documents/API%20Definition%20v1.0.md#33-api-versioning) ya expone muchas de las decisiones tomadas sobre el versionado de las API.
+La [especificación de Mojaloop](https://github.com/mojaloop/mojaloop-specification/blob/master/documents/API%20Definition%20v1.0.md#33-api-versioning) ya expone muchas de las decisiones tomadas sobre el versionado de las APIs.
 
 En cuanto a las mejores prácticas comunes, hay muchos enfoques para solicitar versiones distintas, incluido agregar una
  versión en la url, pero no nos preocupemos por esto porque la especificación ya nos lo expone, usando la extensión de proveedor de HTML: [3.3.4.1 Http Accept Header](https://github.com/mojaloop/mojaloop-specification/blob/master/documents/API%20Definition%20v1.0.md#3341-http-accept-header)
@@ -211,7 +211,7 @@ Esta sección trata de cómo interactúan los servicios de Mojaloop dentro de un
 
 Hay dos lugares donde ocurre esto:
 1. Donde los servicios interactúan con el estado guardado: bases de datos MySQL Percona
-2. Donde los servicios interactúan entre sí: Apache Kafka y (algunas) API internas
+2. Donde los servicios interactúan entre sí: Apache Kafka y (algunas) APIs internas
 
 Esto implica que necesitamos versionar:
 * el esquema de la base de datos
@@ -232,7 +232,7 @@ Actualmente usamos el protocolo lime para los formatos de nuestros mensajes de k
 
 Consulte también el readme de mojaloop/central-services-stream para obtener más información sobre el formato de los mensajes.
 
-El protocolo lime prevé un campo de tipo que admite declaraciones de tipo MIME. Así que potencialmente podríamos gestionar los mensajes de forma similar a la API anterior (p. ej. application/vnd.specific+json). Versionar los mensajes de esta manera significa que los consumidores que los lean tendrían que ser compatibles hacia atrás y hacia delante (las versiones consecutivas de los mensajes deben ser compatibles a nivel de esquema).
+El protocolo lime prevé un campo de tipo que admite declaraciones de tipo MIME. Así que potencialmente podríamos gestionar los mensajes de forma similar a la API mencionada anteriormente (p. ej. application/vnd.specific+json). Versionar los mensajes de esta manera significa que los consumidores que los lean tendrían que ser compatibles hacia atrás y hacia delante (las versiones consecutivas de los mensajes deben ser compatibles a nivel de esquema).
 * P. ¿tiene sentido poner la versión en el topic de Kafka?
     * Un ejemplo: ml-api-adapter publica mensajes en el topic prepare
     * Si agregamos versionado a esto, ml-api-adapter:v10.0.0 publica mensajes en un topic prepare_v10.0, y una instancia nueva
@@ -267,7 +267,7 @@ Mencionar la (falta de) soporte lts actual, la cadencia de PI actual
 * **interfaz**: una interfaz es el protocolo mediante el cual un switch de Mojaloop interactúa con el mundo exterior. Esto incluye
  las interacciones con los participantes (DFSP) que transfieren fondos a través del switch, los operadores del Hub que ejecutan un switch de Mojaloop y los administradores que realizan funciones administrativas.
 * **api**: interfaz de programación de aplicaciones; en la mayoría de los casos se refiere a la FSPIOP-API, también conocida como Open API for FSP
- Interoperability, definida [aquí](https://github.com/mojaloop/mojaloop-specification).
+ Interoperabilidad, definida [aquí](https://github.com/mojaloop/mojaloop-specification).
 * **versión de la api**: la versión de la FSPIOP-API, p. ej. FSPIOP-API v1. A efectos de este documento, se refiere al
  contrato entre un Switch de Mojaloop y los participantes (DFSP) que implementan la FSPIOP-API
 
