@@ -11,7 +11,7 @@ Miércoles, 11 de marzo de 2020
 - Que el sistema de hardware actual alcance 1k TPS estables, un pico de 5k y una escalabilidad horizontal demostrada
   1. Más instancias = más rendimiento, de forma casi lineal.
   1. Validar la infraestructura mínima para hacer 1K TPS (TPS fin)
-  1. Determinar la configuración y el costo de nivel de entrada (AWS y local)
+  1. Determinar la configuración de nivel de entrada y el costo (AWS y local)
 
 ## Pruebas de concepto:
 
@@ -70,12 +70,12 @@ Probar un método distinto de compartir el estado, usando una versión ligera de
 2. Flujo de la transferencia
 3. Simuladores (legacy y avanzado): se usa el legacy por continuidad
 4. Desactivado el handler de timeout
-5. 8 DFSP (organizaciones participantes); con más DFSP podríamos escalar
+5. 8 DFSP (organizaciones participantes); con más DFSPs podríamos escalar
 
 ### Proceso
 
 1. Jmeter inicia la solicitud del pagador    
-2. El simulador legacy recibe el callback de notificación de fulfil
+2. El simulador legacy recibe el callback de notificación de fulfill
 3. El simulador legacy gestiona el procesamiento del beneficiario e inicia el callback de fulfilment
 4. Registro en la tabla de posiciones de cada DFSP
     - a. Algoritmo parcial en el que se hace el bloqueo para reservar los fondos, se hacen los cálculos y se hacen los commits finales

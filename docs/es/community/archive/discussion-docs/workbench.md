@@ -30,7 +30,7 @@ ___Objetivo:__ este documento de debate busca exponer los argumentos y alinear a
 **2. Workbench:**
 - 2.1 Combina distintas herramientas en un mismo sitio
 - 2.2 Por ejemplo, un cepillo de mano, una sierra de mesa y un formón pueden formar un workbench de carpintería, mientras que una sierra para metales, una lima y una amoladora angular pueden formar un workbench de metalistería
-- 2.3 En el lenguaje de Mojaloop, las herramientas para probar las claves JWS de mi DFSP están en un workbench distinto del de las herramientas que le demuestran a una fintech cómo pueden funcionar las api mayoristas sobre Mojaloop
+- 2.3 En el lenguaje de Mojaloop, las herramientas para probar las claves JWS de mi DFSP están en un workbench distinto del de las herramientas que le demuestran a una fintech cómo pueden funcionar las API's mayoristas sobre Mojaloop
 
 **3. Lab:**
 - 3.1 Un lab es un lugar al que se va a hacer experimentos
@@ -62,7 +62,7 @@ ___Objetivo:__ este documento de debate busca exponer los argumentos y alinear a
 Dividimos a los usuarios en 2 grupos: usuarios primarios y usuarios secundarios.
 
 ### 4.1 Usuarios primarios
-1. DFSP que necesitan integrarse con Mojaloop: (abreviado: DFSP que implementa)
+1. DFSPs que necesitan integrarse con Mojaloop: (abreviado: DFSP que implementa)
 2. Organizaciones o personas que quieren aprender sobre Mojaloop y quieren construir y probar funcionalidad o casos de uso como DFSP (abreviado: DFSP evaluador)
 3. Organizaciones o personas que quieren aprender sobre Mojaloop y quieren construir y probar funcionalidad o casos de uso como operador del Hub (abreviado: operadores del Hub evaluadores)
 4. Reguladores, organizaciones o personas que quieren entender y evaluar Mojaloop y cómo podría afectar a su servicio actual (abreviado: evaluadores generales)
@@ -70,8 +70,8 @@ Dividimos a los usuarios en 2 grupos: usuarios primarios y usuarios secundarios.
 ### 4.2 Usuarios secundarios
 5. Integradores de sistemas que quieren ofrecer Mojaloop como servicio, o partes de la integración con Mojaloop como servicio (integrador de sistemas)
 6. Contribuyentes individuales (¿incluidos los cazadores de recompensas por errores?) (contribuyente individual)
-7. Fintechs que operan o que operarán sobre un switch habilitado con Mojaloop (fintech impulsada por Mojaloop)
-8. Proveedores de aplicaciones de terceros que interactúan con las API mayoristas de dinero móvil y venden integraciones a fintechs y similares (proveedor de aplicaciones de terceros)
+7. Fintechs que operarán sobre un switch habilitado con Mojaloop (fintech impulsada por Mojaloop) o de quien opera uno.
+8. Proveedores de aplicaciones de terceros que interactúan con las APIs mayoristas de dinero móvil y venden integraciones a fintechs y similares (proveedor de aplicaciones de terceros)
 9. Defensores financieros, interesados en promover Mojaloop y otras tecnologías que ayudan a impulsar la inclusión financiera (defensores de la inclusión financiera)
 
 Además de pensar en cada uno de los usuarios anteriores, es importante entender en qué nivel se sitúan esos usuarios respecto de un despliegue de Mojaloop. Para eso tomaremos prestado el [_manual de Mojaloop para fintechs_](https://medium.com/dfs-lab/what-the-fintech-a-primer-on-mojaloop-50ae1c0ccafb) de Dan Kleinbaum
@@ -139,10 +139,10 @@ Como se indica en nuestros supuestos anteriores, aquí no nos vamos a ocupar de 
 - 4\. Juvo: conectarse a un switch de Mojaloop para un mercado de evaluación crediticia y préstamos
 
 **7.2.3 Salidas: (¿cómo puede la comunidad OSS de Mojaloop servir mejor a estos actores?)**
-- 1\. ayudar a incorporarse al ecosistema de Mojaloop
-- 2\. ayudar a entender la tecnología, dónde funciona bien y sus posibles escollos e inconvenientes
-- 3\. minimizar la inversión necesaria para poner las cosas en marcha, de forma que puedan centrarse en construir prototipos de casos de uso
-- 4\. llevarlos de un conocimiento nulo o escaso de Mojaloop -> a demostrar prototipos reales
+- 1\. Ayudar a incorporarse al ecosistema de Mojaloop
+- 2\. Ayudar a entender la tecnología, dónde funciona bien y sus posibles escollos e inconvenientes
+- 3\. Minimizar la inversión necesaria para poner las cosas en marcha, de forma que puedan centrarse en construir prototipos de casos de uso
+- 4\. Llevarlos de un conocimiento nulo o escaso de Mojaloop -> a demostrar prototipos reales
 
 **7.2.4 Entradas: (cuáles son las cosas que tenemos que hacer para cumplir estos objetivos)**
 - 1\. Documentación de Mojaloop mejorada y específica para este rol.
@@ -150,16 +150,16 @@ Como se indica en nuestros supuestos anteriores, aquí no nos vamos a ocupar de 
   - 1.2 La documentación debería ser accesible para un responsable de producto, etc., con pocos conocimientos técnicos
 - 2\. Análisis técnico profundo de la tecnología que hay detrás de Mojaloop, el porqué y cómo funciona (quizá podamos reutilizar el demostrador de js en un recorrido interactivo por una transacción de extremo a extremo)
 - 3\. Guías mejoradas para ponerse en marcha en 2 o 3 grandes proveedores de kubernetes, autoservicio y scripts de instalación 
-- 4\. Charts de Helm para 1 o 2 simuladores o labs que se puedan levantar junto a un switch, con ajustes preconfigurados y con criterio
+- 4\. Charts de Helm para 1 o 2 simuladores o labs que se puedan levantar junto a un switch, con criterio y ajustes preconfigurados
 
 
 ### 7.3 Fintech impulsada por Mojaloop
 
->_Una fintech impulsada por Mojaloop es una fintech que opera o quiere operar sobre un switch de Mojaloop. Sin duda habrá solapamiento entre fintechs y DFSP en esta clasificación, pero aquí nos centraremos en las fintechs que están en el tercer nivel de los "radios de Mojaloop" anteriores_
+>_Una fintech impulsada por Mojaloop es una fintech que opera o quiere operar sobre un switch de Mojaloop. Sin duda habrá solapamiento entre fintechs y DFSP en esta clasificación, pero aquí nos centraremos en las fintechs que están en el tercer nivel de los "Mojaloop Spokes" anteriores_
 
 **7.3.1 Casos de uso:**
 - 1\. Validar supuestos sobre Mojaloop (cómo funciona, qué hace, qué _no_ hace)
-- 2\. Aprender cómo se alinea Mojaloop con las API mayoristas y qué haría falta para que un DFSP usara esas API sobre un switch de Mojaloop
+- 2\. Aprender cómo se alinea Mojaloop con las APIs mayoristas y qué haría falta para que un DFSP usara esas APIs sobre un switch de Mojaloop
 - 3\. Aprender sobre los hubs habilitados con Mojaloop y sus casos de uso asociados (perspectiva tecnológica)
 - 4\. Valorar cómo afectará Mojaloop a su negocio en el futuro
 
@@ -168,14 +168,14 @@ Como se indica en nuestros supuestos anteriores, aquí no nos vamos a ocupar de 
 - 2\. Jumo: ¿abrir mercados de préstamo transparentes y más justos sobre un switch habilitado con Mojaloop?
 
 **7.3.3 Salidas: (¿cómo puede la comunidad OSS de Mojaloop servir mejor a estos actores?)**
-- 1\. Entender cómo encajan Mojaloop y las API mayoristas (o cómo no encajan)
-- 2\. Permitir que las fintechs interactúen con Mojaloop a través de 1 o 2 API de banca mayorista (p. ej. la api MM de la GSMA)
-- 3\. llevarlos de un conocimiento nulo o escaso de Mojaloop -> a demostrar prototipos reales
+- 1\. Entender cómo encajan Mojaloop y las APIs mayoristas (o cómo no encajan)
+- 2\. Permitir que las fintechs interactúen con Mojaloop a través de 1 o 2 APIs de banca mayorista (p. ej. la API MM de la GSMA)
+- 3\. Llevarlos de un conocimiento nulo o escaso de Mojaloop -> a demostrar prototipos reales
 
 **7.3.4 Entradas: (cuáles son las cosas que tenemos que hacer para cumplir estos objetivos)**
 - 1\. Documentación de Mojaloop mejorada y específica para este rol.
-- 2\. Documentación o documento de trabajo sobre cómo funcionará Mojaloop con las api mayoristas
-- 3\. Entorno de lab autodesplegado con un DFSP que exponga algunas api mayoristas con funcionalidad básica para que las fintechs puedan probar
+- 2\. Documentación o documento de trabajo sobre cómo funcionará Mojaloop con las APIs mayoristas
+- 3\. Entorno de lab autodesplegado con un DFSP que exponga algunas APIs mayoristas con funcionalidad básica con las que las fintechs puedan probar
 
 
 ## 8. Los esfuerzos de Lab/Workbench del OSS junto a los de otros
@@ -183,15 +183,15 @@ Como se indica en nuestros supuestos anteriores, aquí no nos vamos a ocupar de 
 Hay otros en la comunidad trabajando en algunas de las necesidades que hemos descrito arriba. Cómo podemos alinearnos entre nosotros para: (1) no duplicar esfuerzos (ni pisarnos los unos a los otros) y (2) aportar el mayor impacto para los usuarios finales y para la comunidad de Mojaloop en su conjunto
 
 En general, llegamos a un consenso en torno a lo siguiente:
-- cualquier esfuerzo de Lab del OSS debería centrarse en un usuario final concreto
-- Nuestro foco debería estar más hacia fuera en los radios de Mojaloop (DFSP, fintechs, proveedores de aplicaciones de terceros)
+- Cualquier esfuerzo de Lab del OSS debería centrarse en un usuario final concreto
+- Nuestro foco debería estar más hacia fuera en los "Mojaloop spokes" (DFSP, fintechs, proveedores de aplicaciones de terceros)
 
 
 ### 8.1 MIFOS
 - 1\. Ya hay un trabajo extenso hecho aquí con el sistema Fineract, que ofrece una solución lista para usar para los DFSP habilitados con Mojaloop
-- 2\. trabajando en implementaciones de open api
+- 2\. Trabajando en implementaciones de Open API
 - 3\. Trabajando en bajar las barreras de entrada para los DFSP y las fintechs
-- 4\. Mifos Innovation Lab: "la locomoción sobre los raíles de Mojaloop"
+- 4\. Mifos Innovation Lab: "la locomoción sobre los rieles de Mojaloop"
   - 4.1 Demostrar sistemas Mojaloop de extremo a extremo con integración de DFSP
   - 4.2 Construir y aportar herramientas de código abierto
 - 5\. Ya trabajando en despliegues reales 
@@ -200,10 +200,10 @@ En general, llegamos a un consenso en torno a lo siguiente:
 
 
 ### 8.2 GSMA
-- 1\. Tienen una api de dinero móvil, les gustaría ver una solución de extremo a extremo con fintechs y DFSP hablando a través de un switch de Mojaloop
+- 1\. Tienen una API de dinero móvil, les gustaría ver una solución de extremo a extremo con fintechs y DFSP hablando a través de un switch de Mojaloop
 - 2\. El Lab de la GSMA tiene un alcance muy amplio, Mojaloop es solo una pieza de esto
 - 3\. Un objetivo principal es la API de dinero móvil: impulsar un estándar por defecto para la integración de terceros con el dinero móvil
-- 4\. ¿dónde encaja Mojaloop?
+- 4\. ¿Dónde encaja Mojaloop?
 	- 4.1 Es una de las ramas en las que trabajará el Lab de la GSMA
 	- 4.2 ¿Dónde puede la GSMA aportar más valor a Mojaloop?
 		- 4.2.1 Cubrir una necesidad del mercado para lograr el mayor impacto
@@ -213,7 +213,7 @@ En general, llegamos a un consenso en torno a lo siguiente:
 ### 8.3 ModusBox
 - 1\. Más desde la perspectiva del integrador de sistemas. Ya están construyendo un montón de herramientas para facilitar el proceso de desarrollo e incorporación de switches y DFSP
 - 2\. Han publicado como código abierto el SDK de Mojaloop en JS
-- 3\. Interesados en mostrar 'cómo funciona el motor' para generar confianza en socios y clientes de negocio
+- 3\. Interesados en mostrar 'cómo funciona el motor' para generar confianza en socios de negocio y clientes
 - 4\. También interesados (especialmente en el caso de WOCCU) en un lab de Mojaloop como lugar donde las fintechs aprendan y prueben conceptos sobre Switches de Mojaloop
   - 4.1 Una vez conectado esto, los casos de uso interesantes empezarán a desarrollarse más allá de las transferencias de A a B
   - 4.2 Las MFI (sobre todo las pequeñas y medianas) no tienen mucha capacidad para experimentar ni para desarrollar nuevos casos de negocio, pero estos casos pueden impulsarse primero desde las fintechs
@@ -242,9 +242,9 @@ En general, llegamos a un consenso en torno a lo siguiente:
 ## 10. Recomendaciones
 
 - 1\. Encontrar un usuario objetivo para el que, o con el que, podamos construir un lab
-  - 1.1 ¿quizá uno de los equipos más serios del hackathon?
+  - 1.1 ¿Quizá uno de los equipos más serios del hackathon?
 - 2\. Abordar y mejorar las carencias de documentación, partiendo de una perspectiva específica de cada rol (es decir, DFSP, fintech, operador del Hub)
 - 3\. Demostración de Mojaloop sobre hoja de cálculo
 - 4\. Construir un prototipo de lab de autoservicio
-  - 4.1 Conjunto de charts de Helm con criterio que se puedan desplegar junto a un switch general
+  - 4.1 Conjunto de charts de Helm con configuración preestablecida que se puedan desplegar junto a un switch general
   - 4.2 Recoger comentarios de la comunidad y ver dónde y cómo lo usa la gente
