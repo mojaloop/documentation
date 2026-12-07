@@ -31,7 +31,7 @@ The workflow provided by this UC enables the Switch to handle authorized PISP Us
 
 #### Flow Diagram
 
-![Use Case - PISP Gets supported DFSPs](./assets/ML2RA_3PaL_ucPispGetSupportedDFSPs_Feb22a.png)
+![Use Case - PISP Gets supported DFSPs](./assets/ML2RA_3PaL_ucPispGetSupportedDFSPs_Feb22a.svg)
 >UC Workflow Diagram: PISP Gets supported DFSPs
 
 ### PISP Gets list of accounts for a DFSP + Identifier
@@ -42,7 +42,7 @@ The workflow provided by this UC enables the Switch to handle instances where  a
 
 #### Flow Diagram
 
-![Use Case - PISP Gets list of accounts for a DFSP + Identifier](./assets/ML2RA_3PaL-ucPispGetDfspAccList&Id_Feb22-a.png)
+![Use Case - PISP Gets list of accounts for a DFSP + Identifier](./assets/ML2RA_3PaL-ucPispGetDfspAccList&Id_Feb22-a.svg)
 >UC Workflow Diagram: PISP Gets list of accounts for a DFSP + Identifier
 
 ### PISP Consent Request
@@ -53,7 +53,7 @@ The workflow provided by this UC enables the Switch to handle instances where an
 
 #### Flow Diagram
 
-![Use Case - PISP Consent Request](./assets/ML2RA_3PaL_ucPispConsentRequest_Feb22a.png)
+![Use Case - PISP Consent Request](./assets/ML2RA_3PaL_ucPispConsentRequest_Feb22a.svg)
 >UC Workflow Diagram: PISP Consent Request
 
 ### DFSP Issue Consent
@@ -66,7 +66,7 @@ The workflow provided by this UC enables the Switch to handle instances in which
 
 #### Flow Diagram
 
-![Use Case - DFSP Issue Consent](./assets/ML2RA_3PaL_ucDfspIssueConsent_Feb22a_P1&2.png)
+![Use Case - DFSP Issue Consent](./assets/ML2RA_3PaL_ucDfspIssueConsent_Feb22a_P1&2.svg)
 >UC Worflow Diagram - DFSP Issue Consent
 
 ### Unlink Accounts: Hub Hosted Auth
@@ -77,7 +77,7 @@ The workflow provided by this UC enables the Switch to handle an authorised PISP
 
 #### Flow Diagram
 
-![Use Case - Unlink Accounts - Hub Hosted Auth](./assets/ML2RA_3PaL_ucUnlinkAccounts-HubHostAuth_Feb22-a_P1&2.png)
+![Use Case - Unlink Accounts - Hub Hosted Auth](./assets/ML2RA_3PaL_ucUnlinkAccounts-HubHostAuth_Feb22-a_P1&2.svg)
 >UC Workflow Diagram: Unlink Accounts - Hub Hosted Auth
 
 ### Link Accounts - Account Discovery Failure
@@ -88,7 +88,7 @@ The workflow provided by this UC enables the Switch to handle instances in which
 
 #### Flow Diagram
 
-![Use Case - Link Accounts - Account Discovery Failure](./assets/ML2RA_3PaL-ucLinkAccnts-AccntDiscoveryFail_Mar22-a.png)
+![Use Case - Link Accounts - Account Discovery Failure](./assets/ML2RA_3PaL-ucLinkAccnts-AccntDiscoveryFail_Mar22-a.svg)
 >UC Workflow Diagram: Link Accounts - Account Discovery Failure
 
 ### Link Accounts - DFSP Rejects Consent Request
@@ -99,7 +99,7 @@ The workflow provided by this UC enables the Switch to correctly handle instance
 
 #### Flow Diagram
 
-![Use Case - Link Accounts - DFSP Rejects Consent Request](./assets/ML2RA_3PaL-ucLinkAccnts-DfspRejectConsentReq_Mar22-a.png)
+![Use Case - Link Accounts - DFSP Rejects Consent Request](./assets/ML2RA_3PaL-ucLinkAccnts-DfspRejectConsentReq_Mar22-a.svg)
 >UC Workflow Diagram: Link Accounts - DFSP Rejects Consent Request
 
 ### Credential Registration Error
@@ -110,7 +110,7 @@ The workflow provided by this UC enables the Switch to handle instances where a 
 
 #### Flow Diagram
 
-![Use Case - Credential Registration Error](./assets/ML2RA_3PaL-ucCredentialRegError_Mar22-a_P1&2.png)
+![Use Case - Credential Registration Error](./assets/ML2RA_3PaL-ucCredentialRegError_Mar22-a_P1&2.svg)
 >UC Workflow Diagram: Credential Registration Error
 
 ### Unlink Accounts - Consent not found
@@ -121,7 +121,7 @@ The workflow provided by this UC enables the Switch to handle instances where an
 
 #### Flow Diagram
 
-![Use Case - Unlink Accounts - Consent not found](./assets/ML2RA_3PaL-ucUnlinkAccnts-ConsentNotFound_Mar22a.png)
+![Use Case - Unlink Accounts - Consent not found](./assets/ML2RA_3PaL-ucUnlinkAccnts-ConsentNotFound_Mar22a.svg)
 >UC Workflow Diagram: Unlink Accounts - Consent Not Found
 
 ### DSPF Rejects OTP/Auth Token from PISP
@@ -132,7 +132,7 @@ The workflow provided by this UC enables the Switch to handle instances where an
 
 #### Flow Diagram
 
-![Use Case - DFSP Rejects OTP/Auth Token from PISP](./assets/ML2RA_3PaL-ucDfspRejectsOtpAuthTokenFromPisp_Mar22-a_P1&2.png)
+![Use Case - DFSP Rejects OTP/Auth Token from PISP](./assets/ML2RA_3PaL-ucDfspRejectsOtpAuthTokenFromPisp_Mar22-a_P1&2.svg)
 >UC Workflow Diagram: DFSP Rejects OTP/Auth Token from PISP
 
 ### Unlink Accounts - Downstream Failure
@@ -143,7 +143,7 @@ The workflow provided by this UC enables the Switch to handle instances in which
 
 #### Flow Diagram
 
-![Use Case - Unlink Accounts - Downstream Failure](./assets/ML2RA_3PaL-ucUnlinkAccntsDownstrmFail_Mar22-a_P1&2.png)
+![Use Case - Unlink Accounts - Downstream Failure](./assets/ML2RA_3PaL-ucUnlinkAccntsDownstrmFail_Mar22-a_P1&2.svg)
 >UC Workflow Diagram: Unlink Accounts - Downstream Failure
 
 ## Transfer Scenarios
@@ -164,7 +164,7 @@ Some suggested applications of Third Party Payment Initiation UC include:
 
 #### Flow Diagram
 
-![Use Case - Third Party Initiated Transaction Request](./assets/ML2RA_3PaT-ucThirdPartyInitTransactReq_Mar22-a_P1P2P3bP4.png)
+![Use Case - Third Party Initiated Transaction Request](./assets/ML2RA_3PaT-ucThirdPartyInitTransactReq_Mar22-a_P1P2P3bP4.svg)
 >UC Workflow Diagram: Third Party Initiated Transaction Request
 
 ### PISP Bulk Transaction Request
@@ -175,7 +175,7 @@ The workflow provided by this UC enables the Switch to permit authorized PISP Us
 
 #### Flow Diagram
 
-![Use Case - Example REPLACE ME](./assets/ML2RA_3PaT-ucThirdPartyInitTransactReq_Mar22-a_P1P2P3bP4.png)
+![Use Case - Example REPLACE ME](./assets/ML2RA_3PaT-ucThirdPartyInitTransactReq_Mar22-a_P1P2P3bP4.svg)
 >UC Workflow Diagram: PISP Bulk Transaction Request
 
 ### Pay To A PISP - PISP As A Payee
@@ -186,7 +186,7 @@ The workflow provided by this UC enables the Switch to permit authorized DFSP Us
 
 #### Flow Diagram
 
-![Use Case - Pay to a PISP - PISP as a Payee](./assets/ML2RA_3PaT-ucPayToPisp-PispAsPayee_Mar22-b_P1-2.png)
+![Use Case - Pay to a PISP - PISP as a Payee](./assets/ML2RA_3PaT-ucPayToPisp-PispAsPayee_Mar22-b_P1-2.svg)
 >UC Workflow Diagram: Pay To A PISP - PISP As Payee
 
 ### Third Party Transaction Request Failed - Bad Party Lookup
@@ -197,7 +197,7 @@ The workflow provided by this UC enables the Switch to handle instances where an
 
 #### Flow Diagram
 
-![Use Case - Example REPLACE ME](./assets/ML2RA_3PaT-ucTransactReqFail-BadPartyLookup_Mar22-b.png)
+![Use Case - Example REPLACE ME](./assets/ML2RA_3PaT-ucTransactReqFail-BadPartyLookup_Mar22-b.svg)
 >UC Workflow Diagram: Third Party Transaction Request Failed - Bad Party Lookup
 
 ### Third Party Transaction Request Failed - Bad Transaction Request
@@ -208,7 +208,7 @@ The workflow provided by this UC enables the Switch to handle instances where an
 
 #### Flow Diagram
 
-![Use Case - Third Party Transaction Request Failed - Bad Transaction Request](./assets/ML2RA_3PaT-ucTransactReqFail-BadTransactReq_Mar22-b.png)
+![Use Case - Third Party Transaction Request Failed - Bad Transaction Request](./assets/ML2RA_3PaT-ucTransactReqFail-BadTransactReq_Mar22-b.svg)
 >UC Workflow Diagram: Third Party Transaction Request Failed - Bad Transaction Request
 
 ### Third Party Transaction Request Failed - Downstream FSPIOP Failure
@@ -218,7 +218,7 @@ The workflow provided by this UC enables the Switch to handle instances where an
 
 #### Flow Diagram
 
-![Use Case - Third Party Transaction Request Failed - downstream FSPIOP failure](./assets/ML2RA_3PaT-ucTransactReqFail-DownStreamFspiopFail_Mar22-b-P1-2.png)
+![Use Case - Third Party Transaction Request Failed - downstream FSPIOP failure](./assets/ML2RA_3PaT-ucTransactReqFail-DownStreamFspiopFail_Mar22-b-P1-2.svg)
 >UC Workflow Diagram: Third Party Transaction Request Failed - Downstream FSPIOP Failure
 
 ### Third Party Transaction Request Failed - Authorization Was Invalid
@@ -229,7 +229,7 @@ The workflow provided by this UC enables the Switch to handle instances where a 
 
 #### Flow Diagram
 
-![Use Case - Third Party Transaction Request Failed - authorization was invalid](./assets/ML2RA_3PaT-ucTransactReqFail-AuthInvalid_Mar22-a-P1-3.png)
+![Use Case - Third Party Transaction Request Failed - authorization was invalid](./assets/ML2RA_3PaT-ucTransactReqFail-AuthInvalid_Mar22-a-P1-3.svg)
 >UC Workflow Diagram: Third Party Transaction Request Failed - Authorization Was Invalid
 
 ### Third Party Transaction Request Rejected by user
@@ -240,7 +240,7 @@ The workflow provided by this UC enables the Switch to handle instances where a 
 
 #### Flow Diagram
 
-![Use Case - Third Party Transaction Request Rejected by user](./assets/ML2RA_3PaT-ucTransactReqFail-rejectedByUser_Mar22-a-P1-3.png)
+![Use Case - Third Party Transaction Request Rejected by user](./assets/ML2RA_3PaT-ucTransactReqFail-rejectedByUser_Mar22-a-P1-3.svg)
 >UC Workflow Diagram: Third Party Transaction Request Rejected By User
 
 ### Third Party Transaction Request Failed - DFSP timeout
@@ -251,7 +251,7 @@ The workflow provided by this UC enables the Switch to handle instances where a 
 
 #### Flow Diagram
 
-![Use Case - Third Party Transaction Request Failed - DFSP timeout](./assets/ML2RA_3PaT-ucTransactReqFail-dfspTimeout_Mar22-a-P1-3.png)
+![Use Case - Third Party Transaction Request Failed - DFSP timeout](./assets/ML2RA_3PaT-ucTransactReqFail-dfspTimeout_Mar22-a-P1-3.svg)
 >UC Workflow Diagram: Third Party Transaction Request Failed - DFSP Timeout
 
 <!-- Footnotes themselves at the bottom. -->

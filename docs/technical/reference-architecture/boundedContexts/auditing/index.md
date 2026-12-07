@@ -21,7 +21,7 @@ Terms with specific and commonly accepted meaning within the Bounded Context in 
 
 ## Functional Overview
 
-![Use Case - Auditing System Functional Overview](./assets/ML2RA_Audit_bcFunctionalOverview_Mar22_1450.png)
+![Use Case - Auditing System Functional Overview](./assets/ML2RA_Audit_bcFunctionalOverview_Mar22_1450.svg)
 > BC Functional Diagram: Auditing Systen Functional Overview
 
 ## Use Cases
@@ -34,7 +34,7 @@ The Auditing BC Startup UC is triggered during startup (intervals or events) and
 
 #### Flow Diagram
 
-![Use Case - Auditing BC Startup](./assets/ML2RA_Audit_ucAuditingBCStartup_Mar22_1450.png)
+![Use Case - Auditing BC Startup](./assets/ML2RA_Audit_ucAuditingBCStartup_Mar22_1450.svg)
 > UC Workflow Diagram: Auditing BC Startup
 
 ### Sync/RPC Audit
@@ -45,7 +45,7 @@ The Sync/RPC Audit UC is activated for audit-worthy events triggered during a tr
 
 #### Flow Diagram
 
-![Use Case - Sync/RPC Audit](./assets/ML2RA_Audit_ucSyncRPCAudit_Mar22_1450.png)
+![Use Case - Sync/RPC Audit](./assets/ML2RA_Audit_ucSyncRPCAudit_Mar22_1450.svg)
 >UC Workflow Diagram: Sync/RPC Audit
 
 ### Event Based Audit
@@ -56,7 +56,7 @@ The Event Based Audit UC is triggered when a participating BC includes local aud
 
 #### Flow Diagram
 
-![Use Case - Event Based Audit](./assets/ML2RA_Audit_ucEventBasedAudit_Mar22_1450.png)
+![Use Case - Event Based Audit](./assets/ML2RA_Audit_ucEventBasedAudit_Mar22_1450.svg)
 > UC Workflow Diagram: Event Based Audit
 
 <!-- Footnotes themselves at the bottom. -->

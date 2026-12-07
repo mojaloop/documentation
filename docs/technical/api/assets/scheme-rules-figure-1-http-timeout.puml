@@ -1,0 +1,32 @@
+@startuml
+' Redrawn from scheme-rules-figure-1-http-timeout.png
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Helvetica"
+skinparam sequenceMessageAlign center
+skinparam ParticipantFontSize 20
+skinparam ParticipantFontStyle bold
+skinparam ParticipantBackgroundColor #F4F4F4
+skinparam SequenceLifeLineBorderColor #000000
+hide footbox
+participant "\nFSP" as FSP
+participant "Optional\nSwitch" as Switch
+participant "Peer\nFSP" as Peer
+
+FSP ->> Switch: **POST /service**\n(Service information, ID)
+activate FSP
+activate Switch
+Switch -->> FSP: **HTTP 202** (Accepted)
+Switch ->> Peer: **POST /service**\n(Service information, ID)
+activate Peer
+Peer -->> Switch: **HTTP 202** (Accepted)
+Peer -> Peer: Create service object\naccording to request
+Peer ->> Switch: **PUT /service/**//<ID>//\n(Service object information)
+Switch -->> Peer: **HTTP 200** (OK)
+deactivate Peer
+Switch ->> FSP: **PUT /service/**//<ID>//\n(Service object information)
+FSP -->> Switch: **HTTP 200** (OK)
+deactivate Switch
+FSP -> FSP: Handle service object information
+deactivate FSP
+@enduml

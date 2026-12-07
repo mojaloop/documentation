@@ -25,7 +25,7 @@ This process obtains an array of relevant Participant data including status flag
 
 #### Flow Diagram
 
-![Use Case - Calculate Quote - Happy Path](./assets/qtaCalculateQuoteHappyPath_20210825.png)
+![Use Case - Calculate Quote - Happy Path](./assets/qtaCalculateQuoteHappyPath_20210825.svg)
 
 ### Get Quote - Happy Path
 
@@ -35,7 +35,7 @@ Process to obtain and deliver existing Quote details to Participant/s on request
 
 #### Flow Diagram
 
-![Use Case - Example REPLACE ME](./assets/qtaGetQuoteHappyPath.png)
+![Use Case - Example REPLACE ME](./assets/qtaGetQuoteHappyPath.svg)
 
 ### Calculate Quote - Invalid Quote Request
 
@@ -45,7 +45,7 @@ Process that enables the system to invalidate quote requests by monitoring and r
 
 #### Flow Diagram
 
-![Use Case - Calculate Quote - Invalid Quote Request](./assets/qtaCalculateQuoteInvalidQuoteRequest_20210825.png)
+![Use Case - Calculate Quote - Invalid Quote Request](./assets/qtaCalculateQuoteInvalidQuoteRequest_20210825.svg)
 
 ### Calculate Quote - Invalid FSPs
 
@@ -55,7 +55,7 @@ Process that enables the system to invalidate FSP quote requests where the FSP d
 
 #### Flow Diagram
 
-![Use Case - Calculate Quote - Invalid FSPs](./assets/qtaCalculateQuoteInvalidFSPs_20210825.png)
+![Use Case - Calculate Quote - Invalid FSPs](./assets/qtaCalculateQuoteInvalidFSPs_20210825.svg)
 
 ### Calculate Quote - Invalid Scheme Rules Detected In Request
 
@@ -65,7 +65,7 @@ Process to enable the system to invalidate quote requests where Scheme Rules are
 
 #### Flow Diagram
 
-![Use Case - Calculate Quote - Invalid Scheme Rules detected in Request](./assets/qtaCalculateQuoteInvalidSchemeRulesRequest_20210825.png)
+![Use Case - Calculate Quote - Invalid Scheme Rules detected in Request](./assets/qtaCalculateQuoteInvalidSchemeRulesRequest_20210825.svg)
 
 ### Calculate Quote - Invalid Scheme Rules Detected In Response
 
@@ -75,7 +75,7 @@ Process to enable the system to invalidate quote reponses where Scheme Rules are
 
 #### Flow Diagram
 
-![Use Case - Calculate Quote - Invalid Scheme Rules detected in response](./assets/qtaCalculateQuoteInvalidSchemeRulesResponse_20210825.png)
+![Use Case - Calculate Quote - Invalid Scheme Rules detected in response](./assets/qtaCalculateQuoteInvalidSchemeRulesResponse_20210825.svg)
 
 ## Canonical Quote Model
 

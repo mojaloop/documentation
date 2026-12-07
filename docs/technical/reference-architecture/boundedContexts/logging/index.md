@@ -10,7 +10,7 @@ Bounded Contexts should publish the events in a defined format and using whateve
 
 #### Flow Diagram
 
-![Use Case - Event Based Logging](./assets/ML2RA_Logging_ucEventBasedLogging_Apr22-b-1450.png)
+![Use Case - Event Based Logging](./assets/ML2RA_Logging_ucEventBasedLogging_Apr22-b-1450.svg)
 >UC Workflow Diagram: Event Based Logging
 
 <!-- Footnotes themselves at the bottom. -->

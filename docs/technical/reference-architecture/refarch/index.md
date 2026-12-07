@@ -12,7 +12,7 @@ A number of Core Problems (improvements) have been identified by (Business/Devel
 
 #### High-Level Map
 
-![Core Problems](./assets/ML2RA_in_RefArchOver_Core_Apr22c_1670.png)
+![Core Problems](./assets/ML2RA_in_RefArchOver_Core_Apr22c_1670.svg)
 > Reference Architecture (Mojaloop): Core Problems
 
 ### Generic Problems
@@ -23,7 +23,7 @@ A number of Generic Problems (improvements) have been identified by (Business/De
 
 #### High-Level Map
 
-![Generic Problems](./assets/ML2RA_in_RefArchOver_Generic_Apr22c_1670.png)
+![Generic Problems](./assets/ML2RA_in_RefArchOver_Generic_Apr22c_1670.svg)
 > Reference Architecture (Mojaloop): Generic Problems
 
 ### Supporting Problems
@@ -34,7 +34,7 @@ A number of Supporting Problems (improvements) have been identified by (Business
 
 #### High-Level Map
 
-![Supporting Problems](./assets/ML2RA_in_RefArchOver_Supporting_Apr22c_1670.png)
+![Supporting Problems](./assets/ML2RA_in_RefArchOver_Supporting_Apr22c_1670.svg)
 > Reference Architecture (Mojaloop): Supporting Problems
 
 ### Non-Functional Requirements
@@ -45,7 +45,7 @@ A number of Non-Functional Requirements have been identified by (Business/Develo
 
 #### High-Level Map
 
-![Non-Functional Requirements](./assets/ML2RA_in_RefArchOver_NFRs_Apr22c_1670.png)
+![Non-Functional Requirements](./assets/ML2RA_in_RefArchOver_NFRs_Apr22c_1670.svg)
 > Reference Architecture (Mojaloop): Non-Functional Requirements
 
 ### New and Unclassified (non-domain)
@@ -56,7 +56,7 @@ A number of New and Unclassified (non-domain) problems have been identified by b
 
 #### High-Level Map
 
-![New & Unclassified Problems](./assets/ML2RA_in_RefArchOver_newUnclassified_Apr22c_1670.png)
+![New & Unclassified Problems](./assets/ML2RA_in_RefArchOver_newUnclassified_Apr22c_1670.svg)
 > Reference Architecture (Mojaloop): New and Unclassified Problems
 
 ## Solution Space (_High level description and the context map)_
@@ -67,7 +67,7 @@ The Solution Space defined by DDD-architecture is focused on how the business pr
 
 #### High-Level Map
 
-![Solution Space](./assets/ML2RA_in_RefArchOver_SolutionSpace_Apr22a.png)
+![Solution Space](./assets/ML2RA_in_RefArchOver_SolutionSpace_Apr22a.svg)
 > Reference Architecture (Mojaloop): Solution Space
 
 ### Ubiquitous Language

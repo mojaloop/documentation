@@ -2103,7 +2103,7 @@ Table 104 below contains the allowed values for the enumeration `TransferState`.
 
 Each error code in the API is a four-digit number, such as **1234**, where the first number (**1** in the example) represents the highlevel error category, the second number (**2** in the example) represents the low-level error category, and the last two numbers (**34** in the example) represents the specific error. Figure 1 shows the structure of an error code. The following sub-sections contains information and defined error codes per high-level error category.
 
-![Figure 1 - Error code structure](../assets/sequence-diagram-figure-1.png)
+![Figure 1 - Error code structure](../assets/sequence-diagram-figure-1.svg)
 
 **Figure 1 – Error code structure**
 

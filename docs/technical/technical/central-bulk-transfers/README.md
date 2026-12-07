@@ -15,7 +15,7 @@ The Bulk Transfers scenario is described in the API Definition document regardin
 ## 1. Introduction
 
 The Bulk Transfers process is discussed in section 6.10 of the API Definition 1.0 document, depicted in Figure 60, of which a snapshot is posted below.
-![Figure 60](./assets/diagrams/architecture/Figure60-Example-Bulk-Transfer-Process-Spec1.0.png)
+![Figure 60](./assets/diagrams/architecture/Figure60-Example-Bulk-Transfer-Process-Spec1.0.svg)
 
 The key items implied in the specification in its current version 1.0 are that
 

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="356" viewBox="0 0 1700 356" font-family="'Open Sans', 'Segoe UI', Arial, sans-serif"><title>Pull Reporting</title><defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#444"/></marker></defs><rect width="1700" height="356" fill="#fff"/>
+<rect x="303" y="6" width="550" height="63" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="24" text-anchor="middle" dominant-baseline="central" fill="#222" font-weight="normal"><tspan x="578.0" y="37.5">Pull Reporting</tspan></text>
+<rect x="30" y="191" width="119" height="89" rx="20" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="89.5" y="201.0">Other BC</tspan></text>
+<rect x="87" y="216" width="52" height="27" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="10" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="95" y="230.5">API</tspan></text>
+<rect x="6" y="243" width="65" height="53" rx="10" fill="#8fd14f" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#7b3fa0" font-weight="normal"><tspan x="38.5" y="254.5">API abstracts</tspan><tspan x="38.5" y="264.5">and hides</tspan><tspan x="38.5" y="274.5">local data</tspan><tspan x="38.5" y="284.5">structures</tspan></text>
+<rect x="393" y="136" width="73" height="55" rx="10" fill="#8fd14f" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#7b3fa0" font-weight="normal"><tspan x="429.5" y="148.5">This cannot go</tspan><tspan x="429.5" y="158.5">directly to a</tspan><tspan x="429.5" y="168.5">BC's data</tspan><tspan x="429.5" y="178.5">source</tspan></text>
+<rect x="494" y="94" width="167" height="255" rx="34" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="577.5" y="108.0">Reporting BC</tspan></text>
+<rect x="505" y="154" width="145" height="162" rx="24" fill="#808080" stroke="none" stroke-width="1"/>
+<text font-size="10" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold"><tspan x="578" y="166.0">Bounded context X</tspan><tspan x="578" y="178.0">Reporting Service</tspan></text>
+<rect x="514" y="192" width="128" height="58" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="522" y="207.2">Gets data that is not</tspan><tspan x="522" y="220.6">available through</tspan><tspan x="522" y="234.0">events</tspan></text>
+<rect x="535" y="264" width="97" height="43" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="10" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="543" y="278.5">Transform the</tspan><tspan x="543" y="290.7">data and store it</tspan></text>
+<path d="M578,251 L583,263" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<path d="M481,216 L161,216" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="15" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="321.0" y="203.2">Get Data (api call)</tspan></text>
+<path d="M158,237 L481,237" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<path d="M853,210 L853,278 A56.5,4 0 0 0 966,278 L966,210" fill="#808080"/><ellipse cx="909.5" cy="210" rx="56.5" ry="4" fill="#808080" stroke="#ddd" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold"><tspan x="909.5" y="236.2">Reporting Data</tspan><tspan x="909.5" y="251.8">Store</tspan></text>
+<path d="M650,280 L852,245" fill="none" stroke="#777" stroke-width="1" marker-end="url(#ah)"/>
+<rect x="898" y="111" width="84" height="84" rx="10" fill="#8fd14f" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="940.0" y="133.0">This data</tspan><tspan x="940.0" y="143.0">structure is the</tspan><tspan x="940.0" y="153.0">contract to the</tspan><tspan x="940.0" y="163.0">clients (reports</tspan><tspan x="940.0" y="173.0">and dashboards)</tspan></text>
+<rect x="1122" y="161" width="113" height="167" rx="18" fill="#1a1a1a" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="bold"><tspan x="1178.5" y="228.9">Reporting or</tspan><tspan x="1178.5" y="244.5">dashboard</tspan><tspan x="1178.5" y="260.1">Tool</tspan></text>
+<path d="M966,245 L1120,245" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+</svg>

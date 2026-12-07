@@ -75,5 +75,5 @@ This is how Proxies are defined.
 ## Clearing Accounts for Inter-scheme FX transfers
 This diagram illustrated how the obligations are updated during transaction clearing.
 
-![Clearing Accounts](./Interscheme/InterschemeAccounts-Clearing.png)
+![Clearing Accounts](./Interscheme/InterschemeAccounts-Clearing.svg)
 

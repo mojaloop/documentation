@@ -45,7 +45,7 @@ Notifications pertain to ALL below use cases as a response to requests received 
 
 #### Flow Chart
 
-![Use Case - Notifications BC - Send Notification](./assets/0-0-0-notifications.jpg)
+![Use Case - Notifications BC - Send Notification](./assets/0-0-0-notifications.svg)
 
 >
 
@@ -59,7 +59,7 @@ Associate transfer/s Participant/s and/or parties based on the POST Participant 
 
 #### Flow Diagram
 
-![Use Case - Account Lookup & Discovery BC - Party/Participant Associate](./assets/0-1-party-participant-associate.jpg)
+![Use Case - Account Lookup & Discovery BC - Party/Participant Associate](./assets/0-1-party-participant-associate.svg)
 
 >
 
@@ -71,7 +71,7 @@ Disassociate Participant/s and/or parties based on the DELETE Participant reques
 
 #### Flow Diagram
 
-![Use Case - Account Lookup & Discovery BC - Party/Participant Disassociate](./assets/0-2-party-participant-disassociate.jpg)
+![Use Case - Account Lookup & Discovery BC - Party/Participant Disassociate](./assets/0-2-party-participant-disassociate.svg)
 
 >
 
@@ -83,7 +83,7 @@ Retrieve participant information based on the GET Participant request [^7] (GET 
 
 #### Flow Diagram
 
-![Use Case - Account Lookup & Discovery BC - Get Participant](./assets/0-3-get-participant.jpg)
+![Use Case - Account Lookup & Discovery BC - Get Participant](./assets/0-3-get-participant.svg)
 
 >
 
@@ -95,7 +95,7 @@ Retrieve party information based on the ID passed with the GET Party request [^8
 
 #### Flow Diagram
 
-![Use Case - Account Lookup & Discovery BC - Get Party](./assets/0-4-get-party.jpg)
+![Use Case - Account Lookup & Discovery BC - Get Party](./assets/0-4-get-party.svg)
 
 >
 
@@ -109,7 +109,7 @@ When a quote is sent using the POST Quote request [^3] (POST /quotes), the FSP I
 
 #### Flow Diagram
 
-![Use Case - Agreement BC - Calculate Quote - Happy Path](./assets/1-1-calculate-quote-happy-path.jpg)
+![Use Case - Agreement BC - Calculate Quote - Happy Path](./assets/1-1-calculate-quote-happy-path.svg)
 
 >
 
@@ -121,7 +121,7 @@ This allows a FSP to get quote information of an existing quote. The GET Quote r
 
 #### Flow Diagram
 
-![Use Case - Agreement BC -  Get Quote - Happy Path](./assets/1-2-get-quote-happy-path.jpg)
+![Use Case - Agreement BC -  Get Quote - Happy Path](./assets/1-2-get-quote-happy-path.svg)
 
 >
 
@@ -133,7 +133,7 @@ When a POST Quote request [^3] (POST /quotes) is , the FSP IOP API sends the req
 
 #### Flow Diagram
 
-![Use Case - Agreement BC - Calculate Quote - Invalid Quote Request](./assets/1-3-calculate-quote-invalid-quote-request.jpg)
+![Use Case - Agreement BC - Calculate Quote - Invalid Quote Request](./assets/1-3-calculate-quote-invalid-quote-request.svg)
 
 >
 
@@ -145,7 +145,7 @@ When a POST Quote request [^3] (POST /quotes) is sent but the FSP IOP API sends 
 
 #### Flow Diagram
 
-![Use Case - Agreement BC - Calculate Quote - Invalid FSPs](./assets/1-4-calculate-quote-invalid-fsps.jpg)
+![Use Case - Agreement BC - Calculate Quote - Invalid FSPs](./assets/1-4-calculate-quote-invalid-fsps.svg)
 
 >
 
@@ -157,7 +157,7 @@ When the Payer FSP sends a POST Quote request [^3] (POST /quotes) the FSP IOP AP
 
 #### Flow Diagram
 
-![Use Case - Agreement BC - Calculate Quote - Invalid Scheme Rules detected in Request](./assets/1-5-calculate-quote-invalid-scheme-rules-request.jpg)
+![Use Case - Agreement BC - Calculate Quote - Invalid Scheme Rules detected in Request](./assets/1-5-calculate-quote-invalid-scheme-rules-request.svg)
 
 >
 
@@ -169,7 +169,7 @@ When the Payer FSP sends a POST Quote request [^3] (POST /quotes) the FSP IOP AP
 
 #### Flow Diagram 
 
-![Use Case - Agreement BC - Calculate Quote - Invalid Scheme Rules detected in Response](./assets/1-6-calculate-quote-invalid-scheme-rules-response.jpg)
+![Use Case - Agreement BC - Calculate Quote - Invalid Scheme Rules detected in Response](./assets/1-6-calculate-quote-invalid-scheme-rules-response.svg)
 
 > Agreement BC - Calculate Quote - Invalid Scheme Rules detected in Response
 
@@ -183,7 +183,7 @@ The Payer FSP sends a POST Transfers request [^9] (POST /transfers) to the FSP I
 
 #### Flow Diagram
 
-![Use Case - Transfers BC - Perform Transfer (Universal Mode)](./assets/2-1-perform-transfer-universal-mode.jpg)
+![Use Case - Transfers BC - Perform Transfer (Universal Mode)](./assets/2-1-perform-transfer-universal-mode.svg)
 
 >
 
@@ -195,7 +195,7 @@ The Payer FSP sends a POST Transfers request [^9] (POST /transfers) to the FSP I
 
 #### Flow Diagram
 
-![Use Case - Transfers BC - Perform Transfer with Payee Confirmation](./assets/2-2-perform-transfer-payee-confirmation.jpg)
+![Use Case - Transfers BC - Perform Transfer with Payee Confirmation](./assets/2-2-perform-transfer-payee-confirmation.svg)
 
 >
 
@@ -207,7 +207,7 @@ Gets the transfer info based on the transfer ID used in GET Transfer request [^1
 
 #### Flow Diagram
 
-![Use Case - Transfers BC - Query Get Transfer](./assets/2-3-query-get-transfer.jpg)
+![Use Case - Transfers BC - Query Get Transfer](./assets/2-3-query-get-transfer.svg)
 
 >
 
@@ -219,7 +219,7 @@ POST Transfers request [^9] (POST /transfers) has already been processed and a s
 
 #### Flow Diagram
 
-![Use Case - Transfers BC - Perform Transfer - Duplicate Post (Resend)](./assets/2-4-perform-transfer-duplicate-post.jpg)
+![Use Case - Transfers BC - Perform Transfer - Duplicate Post (Resend)](./assets/2-4-perform-transfer-duplicate-post.svg)
 
 > Transfers BC - Perform Transfer - Duplicate Post (Resend)
 
@@ -231,7 +231,7 @@ POST Transfers request [^9] (POST /transfers) has already been processed but no 
 
 #### Flow Diagram
 
-![Use Case - Transfers BC - Perform Transfer - Duplicate Post (Ignore)](./assets/2-5-perform-transfer-duplicate-post-ignor.jpg)
+![Use Case - Transfers BC - Perform Transfer - Duplicate Post (Ignore)](./assets/2-5-perform-transfer-duplicate-post-ignor.svg)
 
 >
 
@@ -243,7 +243,7 @@ The Payer FSP sends a POST Transfers request [^9] (POST /transfers) to the FSP I
 
 #### Flow Diagram
 
-![Use Case - Transfers BC - Perform Transfer - Payee DFSP Rejects Transfer](./assets/2-6-perform-transfer-payeefsp-rejects-transfer.jpg)
+![Use Case - Transfers BC - Perform Transfer - Payee DFSP Rejects Transfer](./assets/2-6-perform-transfer-payeefsp-rejects-transfer.svg)
 
 >
 
@@ -255,7 +255,7 @@ POST Transfers request [^9] (POST /transfers) gets rejected because the transfer
 
 #### Flow Diagram
 
-![Use Case - Transfers BC - Perform Transfer - Timeout (Prepare)](./assets/2-7-perform-transfer-timeout-prepare.jpg)
+![Use Case - Transfers BC - Perform Transfer - Timeout (Prepare)](./assets/2-7-perform-transfer-timeout-prepare.svg)
 
 >
 
@@ -267,7 +267,7 @@ The Payer FSP sends a POST Transfers request [^9] (POST /transfers) to the FSP I
 
 #### Flow Diagram
 
-![Use Case - Transfers BC - Perform Transfer - Timeout (Pre-Committed)](./assets/2-8-perform-transfer-timeout-pre-committed.jpg)
+![Use Case - Transfers BC - Perform Transfer - Timeout (Pre-Committed)](./assets/2-8-perform-transfer-timeout-pre-committed.svg)
 
 >
 
@@ -279,7 +279,7 @@ The Payer FSP sends a POST Transfers request [^9] (POST /transfers) to the FSP I
 
 #### Flow Diagram
 
-![Use Case - Transfers BC - Perform Transfer - Timeout (Post-Committed)](./assets/2-9-perform-transfer-timeout-post-commit.jpg)
+![Use Case - Transfers BC - Perform Transfer - Timeout (Post-Committed)](./assets/2-9-perform-transfer-timeout-post-commit.svg)
 
 >
 
@@ -291,7 +291,7 @@ POST Transfers request [^9] (POST /transfers) has already been processed and a s
 
 #### Flow Diagram
 
-![Use Case - Example REPLACE ME](./assets/2-10-perform-transfer-duplicate-none-matching.jpg)
+![Use Case - Example REPLACE ME](./assets/2-10-perform-transfer-duplicate-none-matching.svg)
 
 >
 
@@ -303,7 +303,7 @@ The Payer FSP sends a POST Transfers request [^9] (POST /transfers) to the FSP I
 
 #### Flow Diagram
 
-![Use Case - Transfers BC - Perform Transfer - Payer FSP Insufficient Liquidity](./assets/2-11-perform-transfer-payer-insuficiant-liquidity.jpg)
+![Use Case - Transfers BC - Perform Transfer - Payer FSP Insufficient Liquidity](./assets/2-11-perform-transfer-payer-insuficiant-liquidity.svg)
 
 >
 
@@ -315,7 +315,7 @@ The Payer FSP sends a POST Transfers request [^9] (POST /transfers) to the FSP I
 
 #### Flow Diagram
 
-![Use Case - Transfers BC - Perform Transfer - Transfer Prepare Rejected](./assets/2-12-perform-transfer-prepare-rejected.jpg)
+![Use Case - Transfers BC - Perform Transfer - Transfer Prepare Rejected](./assets/2-12-perform-transfer-prepare-rejected.svg)
 
 >
 
@@ -327,7 +327,7 @@ The Payer FSP sends a POST Transfers request [^9] (POST /transfers) to the FSP I
 
 #### Flow Diagram
 
-![Use Case - Transfers BC - Perform Transfer - Transfer Prepare Validation Failure (Invalid Payer Participant)](./assets/2-13-perform-transfer-prepare-validation-failure-invalid-payer-participant.jpg)
+![Use Case - Transfers BC - Perform Transfer - Transfer Prepare Validation Failure (Invalid Payer Participant)](./assets/2-13-perform-transfer-prepare-validation-failure-invalid-payer-participant.svg)
 
 >
 
@@ -339,7 +339,7 @@ The Payer FSP sends a POST Transfers request [^9] (POST /transfers) to the FSP I
 
 #### Flow Diagram
 
-![Use Case - Transfers BC - Perform Transfer - Transfer Prepare Validation Failure (Invalid Payer Participant)](./assets/2-14-perform-transfer-prepare-validation-failure-invalid-payee-participant.jpg)
+![Use Case - Transfers BC - Perform Transfer - Transfer Prepare Validation Failure (Invalid Payer Participant)](./assets/2-14-perform-transfer-prepare-validation-failure-invalid-payee-participant.svg)
 
 >
 

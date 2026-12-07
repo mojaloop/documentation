@@ -2,7 +2,7 @@
 
 A detailed documentation for dfsps who want to test the mojaloop cluster deployment with scheme adapter and a mock backend service.
 
-![Overview](scheme-adapter-and-local-k8s-overview.png)
+![Overview](scheme-adapter-and-local-k8s-overview.svg)
 
 ## Prerequisite
 

@@ -24,7 +24,7 @@ The idea is to combine scheme adapter with mock DFSP backend on oneside and with
 
 Please [click here](./scheme-adapter-to-scheme-adapter/README.md) for the documentation.
 
-![SchemeAdapterToSchemeAdapter](./scheme-adapter-to-scheme-adapter/scheme-adapter-to-scheme-adapter-overview.png)
+![SchemeAdapterToSchemeAdapter](./scheme-adapter-to-scheme-adapter/scheme-adapter-to-scheme-adapter-overview.svg)
 
 ## [Scheme Adapter + Mock DFSP Backend] -> [Local K8S cluster]
 
@@ -32,7 +32,7 @@ Then if we want to include a switch inbetween the DFSPs, we can simulate that en
 
 Please [click here](./scheme-adapter-and-local-k8s/README.md) for the documentation.
 
-![SchemeAdapterAndK8S](./scheme-adapter-and-local-k8s/scheme-adapter-and-local-k8s-overview.png)
+![SchemeAdapterAndK8S](./scheme-adapter-and-local-k8s/scheme-adapter-and-local-k8s-overview.svg)
 
 ## [Scheme Adapter + Mojaloop Simulator] -> [Public hosted WSO2 enabled Mojaloop Switch]
 
@@ -41,4 +41,4 @@ If you have access to the WSO2 Mojaloop API, you can test that by the following 
 Please [click here](./scheme-adapter-and-wso2-api-gateway/README.md) for the documentation.
 
 
-![SchemeAdapterAndWSO2APIGateway](./scheme-adapter-and-wso2-api-gateway/scheme-adapter-and-wso2-api-gateway-overview.png)
+![SchemeAdapterAndWSO2APIGateway](./scheme-adapter-and-wso2-api-gateway/scheme-adapter-and-wso2-api-gateway-overview.svg)

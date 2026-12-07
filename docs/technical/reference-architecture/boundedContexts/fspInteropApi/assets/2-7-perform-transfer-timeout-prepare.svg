@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1265" height="898" viewBox="0 0 1265 898" font-family="'Open Sans', 'Segoe UI', Arial, sans-serif"><title>Perform Transfer - Timeout (prepare)</title><defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#444"/></marker></defs><rect width="1265" height="898" fill="#fff"/>
+<rect x="221" y="7" width="572" height="76" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="30" text-anchor="middle" dominant-baseline="central" fill="#222" font-weight="normal"><tspan x="507.0" y="45.0">Perform Transfer - Timeout (prepare)</tspan></text>
+<rect x="22" y="166" width="112" height="723" rx="28" fill="#1a1a1a" stroke="none" stroke-width="1"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="78.0" y="517.6">DFSP</tspan><tspan x="78.0" y="537.4">Payer</tspan></text>
+<rect x="838" y="5" width="179" height="78" rx="16" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="927.5" y="15.0">Settlements BC</tspan></text>
+<rect x="874" y="24" width="117" height="48" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="882" y="37.9">Inspect the prepare and</tspan><tspan x="882" y="48.8">return prepare with</tspan><tspan x="882" y="59.8">accounts</tspan></text>
+<rect x="556" y="167" width="130" height="711" rx="24" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="621.0" y="177.0">FSP Interop APIs BC</tspan></text>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="621.0" y="196.7">(Transactional APIs)</tspan></text>
+<rect x="1118" y="156" width="145" height="733" rx="24" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="1190.5" y="166.0">Transfers BC</tspan></text>
+<path d="M159,199 L543,199" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="18" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="351.0" y="183.7">POST /transfers</tspan></text>
+<rect x="564" y="205" width="115" height="61" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="573" y="218.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="584" y="218.8">Validate request</tspan><tspan x="584" y="229.8">structure</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="573" y="242.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="584" y="242.8">Valid semantics of</tspan><tspan x="584" y="253.8">request</tspan></text>
+<path d="M692,236 L842,82" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="18" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="776" y="145.0">TransferPrepareRequested</tspan></text>
+<path d="M1009,83 L1112,245" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="18" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1045" y="140.0">TransferPrepareAccountsAllocated</tspan></text>
+<path d="M543,264 L159,264" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="18" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="351.0" y="248.7">202 resp</tspan></text>
+<rect x="1135" y="223" width="115" height="62" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1144" y="236.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1155" y="236.8">Validate transfer</tspan><tspan x="1155" y="247.8">(dupe check)</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1144" y="260.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1155" y="260.8">Validate</tspan><tspan x="1155" y="271.8">Participants</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1144" y="284.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1155" y="284.8">Create initial state</tspan></text>
+<rect x="1126" y="346" width="129" height="48" rx="0" fill="#f24726" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="1135" y="359.9">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="1146" y="359.9">Validate Transfer</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="1135" y="372.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="1146" y="372.8">Update transfer state</tspan><tspan x="1146" y="383.8">to reflect Timeout</tspan></text>
+<rect x="1124" y="416" width="138" height="40" rx="0" fill="#f24726" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="1132" y="429.9">Ignored due to Transfer</tspan><tspan x="1132" y="440.8">State being timedout</tspan></text>
+<rect x="1122" y="468" width="138" height="40" rx="0" fill="#f24726" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="1130" y="481.9">Event response created from</tspan><tspan x="1130" y="492.8">TransferTimedout</tspan></text>
+<rect x="1133" y="525" width="115" height="48" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1142" y="538.9">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1153" y="538.9">Validate Transfer</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1142" y="551.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1153" y="551.8">Update transfer</tspan><tspan x="1153" y="562.8">state</tspan></text>
+<path d="M1118,576 L687,576" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="18" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="900" y="559.0">TransferPrepareRequestTimedout</tspan></text>
+<rect x="561" y="593" width="117" height="46" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="570" y="606.9">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="581" y="606.9">Construct and send</tspan><tspan x="581" y="617.8">notify/callback</tspan><tspan x="581" y="628.8">request</tspan></text>
+<path d="M685,617 L722,617" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<rect x="725" y="603" width="178" height="55" rx="12" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="814.0" y="611.0">Participant Lifecycle Management</tspan></text>
+<rect x="739" y="621" width="150" height="29" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="748" y="634.9">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="759" y="634.9">Query Participant</tspan><tspan x="759" y="645.8">Notification Callbacks URIs</tspan></text>
+<rect x="307" y="513" width="120" height="193" rx="24" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="367.0" y="523.0">Notifications BC</tspan></text>
+<rect x="313" y="644" width="108" height="30" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="322" y="657.2">•</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="333" y="657.2">Retry Management</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="322" y="669.0">•</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="333" y="669.0">Delivery Report</tspan></text>
+<path d="M552,642 L427,642" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="18" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="431" y="626.0">NotifyRequested</tspan></text>
+<path d="M291,662 L164,662" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="14" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="229" y="650.0">PUT /transfers/{id}/error</tspan></text>
+<path d="M427,695 L545,695" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="18" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="425" y="678.0">NotifyReport</tspan></text>
+<rect x="561" y="671" width="117" height="34" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="570" y="684.9">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="581" y="684.9">Compensating action?</tspan></text>
+<path d="M686,721 L1116,721" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="900" y="705.0">TransferPrepareRequestTimedoutCallbackReport</tspan></text>
+<rect x="1130" y="680" width="116" height="98" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1139" y="693.9">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1150" y="693.9">Update Transfer</tspan><tspan x="1150" y="704.8">state</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1139" y="717.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1150" y="717.8">Persist Delivery</tspan><tspan x="1150" y="728.8">Report</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1139" y="741.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1150" y="741.8">Handle compensating</tspan><tspan x="1150" y="752.8">actions</tspan></text>
+</svg>

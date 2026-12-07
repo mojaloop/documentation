@@ -166,7 +166,7 @@ FSPs and Switch should configure HTTP timeout. If FSP doesn’t get HTTP respons
 
 ###### Figure-1
 
-![Figure 1 HTTP Timeout](../assets/scheme-rules-figure-1-http-timeout.png)
+![Figure 1 HTTP Timeout](../assets/scheme-rules-figure-1-http-timeout.svg)
 
 **Figure 1 – HTTP Timeout**
 
@@ -176,7 +176,7 @@ The FSPs and the Switch should configure callback timeouts. The callback timeout
 
 ###### Figure-2
 
-![Figure 1 Callback Timeout](../assets/scheme-rules-figure-2-callback-timeout.png)
+![Figure 1 Callback Timeout](../assets/scheme-rules-figure-2-callback-timeout.svg)
 
 
 **Figure 2 – Callback Timeout**

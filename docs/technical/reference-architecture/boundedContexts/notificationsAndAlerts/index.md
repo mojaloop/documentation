@@ -26,13 +26,13 @@ Terms with specific and commonly accepted meaning within the Bounded Context in 
 
 #### Flow Diagram
 
-![Use Case - Send Async Notifications with Delivery Report](./assets/sendAsyncNotificationWithDeliveryReport.png)
+![Use Case - Send Async Notifications with Delivery Report](./assets/sendAsyncNotificationWithDeliveryReport.svg)
 
 ### Send Synchronous Notifications with Delivery Report
 
 #### Flow Diagram
 
-![Use Case - Send Sync Notifications with Delivery Report](./assets/sendSyncNotificationWithDeliveryReport.png)
+![Use Case - Send Sync Notifications with Delivery Report](./assets/sendSyncNotificationWithDeliveryReport.svg)
 
 <!-- Footnotes themselves at the bottom. -->
 
@@ -48,13 +48,13 @@ Hub Operators or Sub-systems will be able to call the Alert Registration API to 
 
 #### Flow Diagram
 
-![Use Case - Send Sync Notifications with Delivery Report](./assets/alertRegistration.png)
+![Use Case - Send Sync Notifications with Delivery Report](./assets/alertRegistration.svg)
 
 ### Alert Notifications
 
 #### Flow Diagram
 
-![Use Case - Send Sync Notifications with Delivery Report](./assets/alertNotification.png)
+![Use Case - Send Sync Notifications with Delivery Report](./assets/alertNotification.svg)
 
 <!-- Footnotes themselves at the bottom. -->
 <!--## Notes

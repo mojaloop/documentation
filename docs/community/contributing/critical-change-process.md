@@ -39,7 +39,7 @@ following process must be followed:
     5. Your assigned design authority members will formally record their approving review of your pull request(s).
     6. Any changes to the design made during implementation must be recorded on the proposal ticket.
 
-![Critical Change Process](./assets/critical-change-process.jpg)
+![Critical Change Process](./assets/critical-change-process.svg)
 
 ## What to expect during the design review process
 

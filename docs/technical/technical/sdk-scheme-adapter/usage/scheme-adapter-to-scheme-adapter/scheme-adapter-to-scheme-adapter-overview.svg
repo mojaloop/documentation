@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="611" height="381" viewBox="0 0 611 381" font-family="'Open Sans', 'Segoe UI', Arial, sans-serif"><title>Scheme adapter to scheme adapter</title><defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#444"/></marker></defs><rect width="611" height="381" fill="#fff"/>
+<rect x="0" y="1" width="210" height="260" rx="30" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="4,3"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="105.0" y="249.0">Payer</tspan></text>
+<rect x="400" y="1" width="210" height="260" rx="30" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="4,3"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="505.0" y="249.0">Payee</tspan></text>
+<rect x="40" y="22" width="120" height="56" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="100.0" y="50.0">Scheme Adapter</tspan></text>
+<rect x="440" y="22" width="120" height="56" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="500.0" y="50.0">Scheme Adapter</tspan></text>
+<rect x="35" y="137" width="130" height="56" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="100.0" y="165.0">Mock DFSP Service</tspan></text>
+<rect x="435" y="137" width="130" height="56" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="500.0" y="165.0">Mojaloop Simulator</tspan></text>
+<path d="M100,78 L100,136" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<path d="M500,78 L500,136" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<path d="M160,50 L439,50" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<rect x="167" y="26" width="63" height="20" rx="3" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="198.5" y="36.0">Port: 4000</tspan></text>
+<rect x="372" y="26" width="63" height="20" rx="3" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="403.5" y="36.0">Port: 4000</tspan></text>
+<rect x="32" y="86" width="63" height="20" rx="3" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="63.5" y="96.0">Port: 4001</tspan></text>
+<rect x="32" y="119" width="63" height="20" rx="3" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="63.5" y="129.0">Port: 3000</tspan></text>
+<rect x="32" y="194" width="63" height="20" rx="3" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="63.5" y="204.0">Port: 3000</tspan></text>
+<rect x="431" y="86" width="63" height="20" rx="3" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="462.5" y="96.0">Port: 4001</tspan></text>
+<rect x="431" y="119" width="63" height="20" rx="3" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="462.5" y="129.0">Port: 3000</tspan></text>
+<rect x="431" y="194" width="63" height="20" rx="3" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="462.5" y="204.0">Port: 3003</tspan></text>
+<rect x="35" y="314" width="130" height="61" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="100.0" y="337.4">Curl request to initiate</tspan><tspan x="100.0" y="351.7">transfer (1step)</tspan></text>
+<rect x="400" y="304" width="200" height="77" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="500.0" y="328.2">Scenarios based curl request to</tspan><tspan x="500.0" y="342.5">quote, accept transfer</tspan><tspan x="500.0" y="356.8">(2 step)</tspan></text>
+<path d="M100,313 L100,195" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ah)"/>
+<path d="M500,303 L500,216" fill="none" stroke="#000" stroke-width="1" marker-end="url(#ah)"/>
+</svg>

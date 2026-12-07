@@ -37,13 +37,13 @@ Account creation from [Participant Lifecycle Management BC](../participantLifecy
 
 <!-- Warning Note to Developers & Editors!!: The following two images are being rendered from the Participant Lifecycle BC. -->
 
-![Use Case - PLCM BC](../participantLifecycleManagement/assets/ML2RA_PLM-ucAddParticipantAccountInit_Apr22-a_P1-1429.png)
-![Use Case - Add Participant Account - Approval (P2)](../participantLifecycleManagement/assets/ML2RA_PLM-ucAddParticipantAccountAppro_Apr22-a_P2-1429.png)
+![Use Case - PLCM BC](../participantLifecycleManagement/assets/ML2RA_PLM-ucAddParticipantAccountInit_Apr22-a_P1-1429.svg)
+![Use Case - Add Participant Account - Approval (P2)](../participantLifecycleManagement/assets/ML2RA_PLM-ucAddParticipantAccountAppro_Apr22-a_P2-1429.svg)
 >UC Workflow Diagram: Add Participant Accounts
 
 Account creation from [Settlements BC](../settlements/index.md)
 
-![Use Case - Settlements BC](../settlements/assets/ML2RA_SET-ucBootStrapSettleModViaConfig_Mar22-b.png)
+![Use Case - Settlements BC](../settlements/assets/ML2RA_SET-ucBootStrapSettleModViaConfig_Mar22-b.svg)
 >UC Workflow Diagram: Bootstrap (Startup) Settlement Model via Configuration
 
 ### Close Account
@@ -64,7 +64,7 @@ Query liquidity CR/DR limits from [Participant Lifecycle Management BC](../parti
 
 <!-- Warning Note to Developers & Editors!!: The following two images are being rendered from the Participant Lifecycle BC. -->
 
-![Use Case - PLCM BC](../participantLifecycleManagement/assets/ML2RA_PLM-ucLiquidityCoverQuery_Apr22-a_1429.png)
+![Use Case - PLCM BC](../participantLifecycleManagement/assets/ML2RA_PLM-ucLiquidityCoverQuery_Apr22-a_1429.svg)
 >UC Workflow Diagram: Liquidity Cover Queries
 
 ### Query Journal Entries
@@ -84,17 +84,17 @@ Respond with the updated account balance.
 
 Journal Entry insertion from [Transfers BC](../transfers/index.md)
 
-![Use Case - Transfers BC](../transfers/assets/ML2RA_Trf_ucPerformTrfUniMode_Mar22a.png)
+![Use Case - Transfers BC](../transfers/assets/ML2RA_Trf_ucPerformTrfUniMode_Mar22a.svg)
 >UC Workflow Diagram: Perform Transfer (Universal Mode)
 
 Journal Entry insertion from [Settlements BC](../settlements/index.md) using `Deferred Net Settlement` (DNS) model
 
-![Use Case - Settlements BC](../settlements/assets/ML2RA_SET-ucDeferNetSettle_Mar22-a-P1-2.png)
+![Use Case - Settlements BC](../settlements/assets/ML2RA_SET-ucDeferNetSettle_Mar22-a-P1-2.svg)
 >UC Workflow Diagram: Deferred Net Settlement - 19/10/2021
 
 Journal Entry insertion from [Settlements BC](../settlements/index.md) using `Immediate Gross Settlement` (IGS) model
 
-![Use Case - Settlements BC](../settlements/assets/ML2RA_SET-ucInstantGrossSettle_Mar22-a.png)
+![Use Case - Settlements BC](../settlements/assets/ML2RA_SET-ucInstantGrossSettle_Mar22-a.svg)
 >UC Workflow Diagram: Immediate Gross Settlement
 
 ## Canonical Model
