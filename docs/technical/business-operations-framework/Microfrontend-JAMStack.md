@@ -69,7 +69,7 @@ The host includes an internal engine responsible for loading only the necessary 
 The individual micro-frontends will not be loaded when not necessary (for example, when a specific page is not accessed by the user).
 
 **High-level sequence diagram illustrating how microservices are loaded**
-![High level sequence diagram illustrating how microservices are loaded](../../.vuepress/public/microfrontendloading.png)
+![High level sequence diagram illustrating how microservices are loaded](../../.vuepress/public/microfrontendloading.svg)
 
 ### Repository of micro-frontends
 In order to provide a centralized authority responsible for controlling the individual micro-frontends meeting the necessary requirements, it is suggested to build a solution that works as a registry.
@@ -88,7 +88,7 @@ The following overview diagram shows the deployment of the micro-frontends to a 
 ::: tip NOTE
 The deployment of the bounded context API is not covered in this diagram.
 :::
-![Overview diagram showing deployment](../../.vuepress/public/BizOps-Framework-Micro-frontend-deploy.png)
+![Overview diagram showing deployment](../../.vuepress/public/BizOps-Framework-Micro-frontend-deploy.svg)
 
 The micro-frontends use atomic deployments and no full-build is ever required.
 

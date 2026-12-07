@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1737" height="855" viewBox="0 0 1737 855" font-family="'Open Sans', 'Segoe UI', Arial, sans-serif"><title>Calculate Quote - Happy path</title><defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#444"/></marker></defs><rect width="1737" height="855" fill="#fff"/>
+<rect x="722" y="3" width="411" height="67" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="28" text-anchor="middle" dominant-baseline="central" fill="#222" font-weight="normal"><tspan x="927.5" y="36.5">Calculate Quote - Happy path</tspan></text>
+<rect x="3" y="199" width="98" height="103" rx="24.5" fill="#808080" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="52.0" y="243.3">DFSP</tspan><tspan x="52.0" y="257.7">Payer</tspan></text>
+<rect x="3" y="364" width="98" height="226" rx="24.5" fill="#1a1a1a" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="52.0" y="469.8">DFSP</tspan><tspan x="52.0" y="484.2">Payee</tspan></text>
+<rect x="3" y="668" width="98" height="103" rx="24.5" fill="#808080" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="52.0" y="712.3">DFSP</tspan><tspan x="52.0" y="726.7">Payer</tspan></text>
+<rect x="456" y="190" width="132" height="661" rx="30" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="522.0" y="210.0">FSP Interop APIs BC</tspan></text>
+<text font-size="7" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="522.0" y="228.4">(Transactional APIs)</tspan></text>
+<rect x="957" y="190" width="134" height="661" rx="26" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="1024.0" y="200.0">Agreement (Quoting) BC</tspan></text>
+<rect x="1596" y="190" width="133" height="661" rx="26" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="1662.5" y="200.0">Participant Lifecycle</tspan><tspan x="1662.5" y="210.4">Management</tspan></text>
+<rect x="231" y="353" width="106" height="104" rx="20" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="284.0" y="361.0">Notifications BC</tspan></text>
+<rect x="231" y="655" width="106" height="104" rx="20" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="284.0" y="663.0">Notifications BC</tspan></text>
+<rect x="835" y="162" width="114" height="61" rx="0" fill="#f24726" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="843" y="175.2">TODO: At this point, a</tspan><tspan x="843" y="185.0">fully duplicated request</tspan><tspan x="843" y="194.7">ina final state is</tspan><tspan x="843" y="204.5">considered a get request</tspan></text>
+<rect x="1099" y="124" width="116" height="74" rx="0" fill="#8fd14f" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1108" y="137.2">•</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1119" y="137.2">Get rules from platform</tspan><tspan x="1119" y="147.0">config cross-cutting</tspan><tspan x="1119" y="156.7">concern for all config</tspan><tspan x="1119" y="166.5">and rules</tspan></text>
+<rect x="1420" y="165" width="111" height="82" rx="0" fill="#fac710" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="1428" y="178.2">we need this call to</tspan><tspan x="1428" y="188.0">accept an array of</tspan><tspan x="1428" y="197.7">participant IDs and</tspan><tspan x="1428" y="207.5">return relevant</tspan><tspan x="1428" y="217.2">participant data,</tspan><tspan x="1428" y="227.0">including status flags</tspan></text>
+<path d="M120,235 L414,235" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="267.0" y="221.4">POST /quotes</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#1a5fd6" font-weight="normal" text-decoration="underline"><tspan x="113" y="254.0">https://docs.mojaloop.io/mojaloop-specification/fspiop-</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#1a5fd6" font-weight="normal" text-decoration="underline"><tspan x="113" y="265.0">api/documents/API%20Definition%20v1.1.html#6532-post-quotes</tspan></text>
+<rect x="464" y="236" width="115" height="34" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="473" y="249.2">•</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="484" y="249.2">Validate semantics and</tspan><tspan x="484" y="259.0">format</tspan></text>
+<path d="M595,257 L934,257" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="764.5" y="243.4">QuoteRequestReceived</tspan></text>
+<rect x="967" y="249" width="115" height="73" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="976" y="262.2">•</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="987" y="262.2">Validate Request Event</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="976" y="274.0">•</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="987" y="274.0">Validate FSPs</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="976" y="285.7">•</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="987" y="285.7">Check for duplicates</tspan></text>
+<path d="M1101,287 L1557,287" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1329.0" y="273.4">GetParticipantsQuoteData</tspan></text>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1329.0" y="299.0">(If not cached)</tspan></text>
+<path d="M944,313 L596,313" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="770.0" y="299.4">QuoteRequestAccepted</tspan></text>
+<path d="M1551,359 L596,358" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="767" y="368.0">Query Participant Notification Callbacks URIs</tspan></text>
+<rect x="470" y="353" width="103" height="96" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="479" y="366.9">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="490" y="366.9">Validate request</tspan><tspan x="490" y="377.8">structure</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="479" y="390.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="490" y="390.8">Valid semantics</tspan><tspan x="490" y="401.8">of request</tspan></text>
+<path d="M453,386 L342,386" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="397" y="372.0">NotifyRequested</tspan></text>
+<path d="M236,409 L105,409" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="178" y="395.0">POST /quotes</tspan></text>
+<path d="M342,438 L453,438" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="387" y="423.0">NotifyReport</tspan></text>
+<path d="M593,438 L943,438" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="768.0" y="424.4">QuoteReceivedCallbackReport</tspan></text>
+<rect x="967" y="422" width="115" height="47" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="976" y="435.2">•</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="987" y="435.2">if persisted, update</tspan><tspan x="987" y="445.0">the state of the</tspan><tspan x="987" y="454.7">agreement</tspan></text>
+<path d="M113,555 L437,555" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="275.0" y="541.4">PUT /quotes</tspan></text>
+<rect x="464" y="546" width="115" height="34" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="473" y="559.2">•</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="484" y="559.2">Validate semantics and</tspan><tspan x="484" y="569.0">format</tspan></text>
+<path d="M598,568 L936,568" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="767.0" y="554.4">QuoteResponseReceived</tspan></text>
+<rect x="967" y="557" width="115" height="100" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="976" y="570.2">•</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="987" y="570.2">Validate FSPs</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="976" y="582.0">•</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="987" y="582.0">Check for duplicates</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="976" y="593.7">•</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="987" y="593.7">Process any</tspan><tspan x="987" y="603.5">rules/domain logic</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="976" y="615.2">•</tspan></text>
+<text font-size="8" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="987" y="615.2">if persisted, update</tspan><tspan x="987" y="625.0">the state of the</tspan><tspan x="987" y="634.8">agreement</tspan></text>
+<path d="M1111,567 L1567,567" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1339.0" y="553.4">GetParticipantsQuoteData</tspan></text>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1339.0" y="579.0">(If not cached)</tspan></text>
+<path d="M945,649 L598,649" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="771.5" y="635.4">QuoteResponseAccepted</tspan></text>
+<path d="M1557,668 L601,667" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="773" y="677.0">Query Participant Notification Callbacks URIs</tspan></text>
+<rect x="475" y="648" width="103" height="96" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="484" y="661.9">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="495" y="661.9">Validate request</tspan><tspan x="495" y="672.8">structure</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="484" y="685.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="495" y="685.8">Valid semantics</tspan><tspan x="495" y="696.8">of request</tspan></text>
+<path d="M453,682 L342,682" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="396" y="668.0">NotifyRequested</tspan></text>
+<path d="M236,709 L105,709" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="171" y="695.0">PUT /quotes</tspan></text>
+<path d="M342,737 L456,737" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="393" y="722.0">NotifyReport</tspan></text>
+<path d="M597,736 L948,736" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="772.5" y="722.4">QuoteAcceptedCallbackReport</tspan></text>
+</svg>

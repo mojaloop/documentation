@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1576" height="596" viewBox="0 0 1576 596" font-family="'Open Sans', 'Segoe UI', Arial, sans-serif"><title>Calculate Quote - Invalid Quote Request</title><defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#444"/></marker></defs><rect width="1576" height="596" fill="#fff"/>
+<rect x="238" y="5" width="1107" height="87" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="34" text-anchor="middle" dominant-baseline="central" fill="#222" font-weight="normal"><tspan x="791.5" y="48.5">Calculate Quote - Invalid Quote Request</tspan></text>
+<rect x="10" y="221" width="127" height="134" rx="28" fill="#808080" stroke="none" stroke-width="1"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="73.5" y="278.1">DFSP</tspan><tspan x="73.5" y="297.9">Payer</tspan></text>
+<rect x="3" y="398" width="127" height="133" rx="28" fill="#808080" stroke="none" stroke-width="1"/>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="66.5" y="454.6">DFSP</tspan><tspan x="66.5" y="474.4">Payer</tspan></text>
+<rect x="596" y="210" width="171" height="380" rx="30" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="10" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="681.5" y="230.0">FSP Interop APIs BC</tspan></text>
+<text font-size="9" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="681.5" y="251.0">(Transactional APIs)</tspan></text>
+<rect x="1245" y="210" width="174" height="380" rx="30" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="10" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="1332.0" y="223.0">Agreement (Quoting) BC</tspan></text>
+<rect x="1425" y="128" width="149" height="96" rx="0" fill="#8fd14f" stroke="none" stroke-width="1"/>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1434" y="143.2">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1445" y="143.2">Get rules from platform</tspan><tspan x="1445" y="156.6">config cross-cutting</tspan><tspan x="1445" y="170.0">concern for all config</tspan><tspan x="1445" y="183.4">and rules</tspan></text>
+<rect x="1425" y="326" width="149" height="45" rx="0" fill="#fac710" stroke="none" stroke-width="1"/>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1433" y="341.1">Request is not valid in</tspan><tspan x="1433" y="354.6">this scenario</tspan></text>
+<path d="M162,268 L541,268" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="21" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="351.5" y="250.2">POST /quotes</tspan></text>
+<text font-size="10" text-anchor="start" dominant-baseline="central" fill="#1a5fd6" font-weight="normal" text-decoration="underline"><tspan x="152" y="292.0">https://docs.mojaloop.io/mojaloop-specification/fspiop-</tspan></text>
+<text font-size="10" text-anchor="start" dominant-baseline="central" fill="#1a5fd6" font-weight="normal" text-decoration="underline"><tspan x="152" y="307.0">api/documents/API%20Definition%20v1.1.html#6532-post-quotes</tspan></text>
+<rect x="607" y="268" width="149" height="46" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="616" y="283.1">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="627" y="283.1">Validate semantics and</tspan><tspan x="627" y="296.6">format</tspan></text>
+<path d="M778,298 L1215,298" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="21" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="996.5" y="280.1">QuoteRequestReceived</tspan></text>
+<rect x="1257" y="297" width="149" height="94" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1266" y="312.1">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1277" y="312.1">Validate Request Event</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1266" y="327.6">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1277" y="327.6">Validate FSPs</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1266" y="343.0">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1277" y="343.0">Check for duplicates</tspan></text>
+<path d="M1230,391 L781,391" fill="none" stroke="#e0533b" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="21" text-anchor="middle" dominant-baseline="central" fill="#e0533b" font-weight="normal"><tspan x="1005.5" y="409.9">InvalidQuoteRequest</tspan></text>
+<rect x="613" y="373" width="133" height="124" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="13" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="622" y="389.4">•</tspan></text>
+<text font-size="13" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="633" y="389.4">Validate request</tspan><tspan x="633" y="405.3">structure</tspan></text>
+<text font-size="13" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="622" y="423.2">•</tspan></text>
+<text font-size="13" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="633" y="423.2">Valid semantics</tspan><tspan x="633" y="439.0">of request</tspan></text>
+<rect x="298" y="383" width="136" height="134" rx="30" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="10" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="366.0" y="395.0">Notifications BC</tspan></text>
+<path d="M582,419 L441,419" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="21" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="512" y="400.0">NotifyRequested</tspan></text>
+<path d="M304,454 L135,454" fill="none" stroke="#e0533b" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="21" text-anchor="middle" dominant-baseline="central" fill="#e0533b" font-weight="normal"><tspan x="220" y="435.0">PUT /quotes</tspan></text>
+<path d="M441,489 L588,489" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="21" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="509" y="470.0">NotifyReport</tspan></text>
+<path d="M780,530 L1236,530" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="21" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1008.0" y="512.1">InvalidQuoteRequestCallbackReport</tspan></text>
+</svg>

@@ -45,7 +45,7 @@ While creating the initial version of the Reference Architecture, the team follo
 
 The diagram below shows where a reference architecture exists in reference to other processes of the Mojaloop Platform; what it must incorporate and understand, not only the vision and the principles, but also the requirements, previous experience and even forster technical innovation.
 
-![Perform Transfer (Universal Mode)](./assets/process.png)
+![Perform Transfer (Universal Mode)](./assets/process.svg)
 > Introduction (Mojaloop 2.0 Reference Architecture): How to keep the Reference Architecture up to date
 
 

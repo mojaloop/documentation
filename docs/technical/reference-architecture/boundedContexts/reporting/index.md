@@ -46,7 +46,7 @@ Terms with specific and commonly accepted meaning within the Bounded Context in 
 
 ## Functional Overview
 
-![Reporting Functional Overview diagram](./assets/ML2RA_Rpts_functionalOverview_Apr22-b.png)
+![Reporting Functional Overview diagram](./assets/ML2RA_Rpts_functionalOverview_Apr22-b.svg)
 > BC Function Diagram: Functional Overview
 
 ## Use Cases
@@ -59,7 +59,7 @@ Strategy to feed the Reporting Data Store by having Client BC Reporting Componen
 
 #### Flow Diagram
 
-![Event Based Reporting use case diagram](./assets/ML2RA_Rpts_eventBasedReporting_Apr22-b.png)
+![Event Based Reporting use case diagram](./assets/ML2RA_Rpts_eventBasedReporting_Apr22-b.svg)
 > UC Workflow Diagram: Event Based Reporting (Preferred Way)
 
 ### Pull based Reporting
@@ -70,7 +70,7 @@ Strategy to feed the Reporting Data Store by having Client BC Reporting Componen
 
 #### Flow Diagram
 
-![Pull Based Reporting use case diagram](./assets/ML2RA_Rpts_pullReporting_Apr22-b.png)
+![Pull Based Reporting use case diagram](./assets/ML2RA_Rpts_pullReporting_Apr22-b.svg)
 > UC Workflow Diagram: Pull Reporting
 
 ### Push based Reporting
@@ -81,7 +81,7 @@ Strategy to feed the Reporting Data Store by having the Client BC sending to the
 
 #### Flow Diagram
 
-![Push Based Reporting use case diagram](./assets/ML2RA_Rpts_pushReporting_Apr22-b.png)
+![Push Based Reporting use case diagram](./assets/ML2RA_Rpts_pushReporting_Apr22-b.svg)
 > UC Workflow Diagram: Push Reporting
 
 ### User Report and Dashboard Consumption

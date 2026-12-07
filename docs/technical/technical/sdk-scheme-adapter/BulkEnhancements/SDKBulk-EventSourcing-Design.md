@@ -2,7 +2,7 @@
 ## Design overview
 This diagram gives an overview of the SDK design.
 
-![Design Overview](../assets/overview-drawio.png)
+![Design Overview](../assets/overview-drawio.svg)
 
 An http 202 response when posting an asynchronous request means that the SDK has accepted the request, and that the request will be processed and a response provided. Because of the potential long delays involved in processing large numbers of bulk payments in an asynchronous way, a new design approach in the SDK was necessary to meet the 202 response expectations.
 

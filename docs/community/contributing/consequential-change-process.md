@@ -33,7 +33,7 @@ following process must be followed:
        the official Mojaloop release process.
     5. Any changes to the design made during implementation must be recorded on the proposal ticket.
 
-![Consequential Change Process](./assets/consequential-change-process.jpg)
+![Consequential Change Process](./assets/consequential-change-process.svg)
 
 ## What to expect during the design review process
 

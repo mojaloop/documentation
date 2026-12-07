@@ -15,7 +15,7 @@ The following terms are used in this BC, also known as a domain.
 
 ## Functional Overview - Transfers - Bulk
 
-![Functional Overview - Transfers - Bulk](./assets/ML2RA_Trf_ucPerformTrfBulk_2022-03-22-a.png)
+![Functional Overview - Transfers - Bulk](./assets/ML2RA_Trf_ucPerformTrfBulk_2022-03-22-a.svg)
 >UC Workflow Diagram: Functional Overview - Transfers - Bulk
 
 ## Use Cases
@@ -28,7 +28,7 @@ The workflow provided by this UC enables the BC to effect a Transfer using a met
 
 #### Flow Diagram
 
-![Perform Transfer (Universal Mode)](./assets/ML2RA_Trf_ucPerformTrfUniMode_Mar22a.png)
+![Perform Transfer (Universal Mode)](./assets/ML2RA_Trf_ucPerformTrfUniMode_Mar22a.svg)
 >UC Workflow Diagram: Perform Transfer (Universal Mode)
 
 ### Perform Transfer with Payee Confirmation
@@ -39,7 +39,7 @@ The workflow provided by this UC enables the BC to effect a Transfer using a met
 
 #### Flow Diagram
 
-![Use Case - Perform Transfer with Payee Confirmation](./assets/ML2RA_Trf_ucPerformTrfPayeeConfirm_Mar22a-P1-2.png)
+![Use Case - Perform Transfer with Payee Confirmation](./assets/ML2RA_Trf_ucPerformTrfPayeeConfirm_Mar22a-P1-2.svg)
 >UC Workflow Diagram: Perform Transfer With Payee Confirmation
 
 ### Query (GET) Transfer
@@ -50,7 +50,7 @@ The workflow provided by this UC enables the BC to effect a method by which a Pa
 
 #### Flow Diagram
 
-![Use Case - Query (GET) Transfer](./assets/ML2RA_Trf_ucQueryTrfGET_Mar22a.png)
+![Use Case - Query (GET) Transfer](./assets/ML2RA_Trf_ucQueryTrfGET_Mar22a.svg)
 >UC Flow Diagram: Query (GET) Transfer
 
 ### Perform Transfer - Duplicate POST (Resend)
@@ -61,7 +61,7 @@ The workflow provided by this UC enables the BC to effect a method by which a Du
 
 #### Flow Diagram
 
-![Use Case - Perform Transfer - Duplicate POST (Resend)](./assets/ML2RA_Trf_ucPerformTrfDuplicPostResend_Mar22a.png)
+![Use Case - Perform Transfer - Duplicate POST (Resend)](./assets/ML2RA_Trf_ucPerformTrfDuplicPostResend_Mar22a.svg)
 >UC Workflow Diagram: Perform Transfer - Duplicate POST (Resend)
 
 ### Perform Transfer - Duplicate POST (Ignore)
@@ -72,7 +72,7 @@ The workflow provided by this UC enables the BC to effect a method through which
 
 #### Flow Diagram
 
-![Use Case - Perform Transfer - Duplicate POST (Ignore)](./assets/ML2RA_Trf_ucPerformTrfDuplicPostIgnor_Mar22a.png)
+![Use Case - Perform Transfer - Duplicate POST (Ignore)](./assets/ML2RA_Trf_ucPerformTrfDuplicPostIgnor_Mar22a.svg)
 >UC Workflow Diagram: Perform Transfer - Duplicate POST (Ignore)
 
 ## Non-Happy Path Use Case Variations
@@ -85,7 +85,7 @@ The workflow provided by this UC enables the BC to effect a method through which
 
 #### Flow Diagram
 
-![Use Case - Perform Transfer - PayeeFSP Rejects Transfer](./assets/ML2RA_Trf_ucPerformTrfPayeeFspReject_Mar22a.png)
+![Use Case - Perform Transfer - PayeeFSP Rejects Transfer](./assets/ML2RA_Trf_ucPerformTrfPayeeFspReject_Mar22a.svg)
 >UC Workflow Diagram: Perform Transfer - PayeeFSP Rejects Transfer
 
 ### Perform Transfer - Timeout (Prepare)
@@ -96,7 +96,7 @@ The workflow provided by this UC enables the BC to effect a method to terminate 
 
 #### Flow Diagram
 
-![Use Case - Perform Transfer - Timeout (Prepare)](./assets/ML2RA_Trf_ucPerformTrfTimeoutPrepare_Mar22a.png)
+![Use Case - Perform Transfer - Timeout (Prepare)](./assets/ML2RA_Trf_ucPerformTrfTimeoutPrepare_Mar22a.svg)
 >UC Workflow Diagram: Perform Transfer - Timeout (Prepare)
 
 ### Perform Transfer - Timeout (Pre-Committed)
@@ -107,7 +107,7 @@ The workflow provided by this UC enables the BC to effect a method through which
 
 #### Flow Diagram
 
-![Use Case - Perform Transfer - Timeout (Pre-Committed)](./assets/ML2RA_Trf_ucPerformTrfTimeoutPreCommit_Mar22b-P1-2.png)
+![Use Case - Perform Transfer - Timeout (Pre-Committed)](./assets/ML2RA_Trf_ucPerformTrfTimeoutPreCommit_Mar22b-P1-2.svg)
 >UC Workflow Diagram: Perform Transfer - Timeout (Pre-Committed)
 
 ### Perform Transfer - Timeout (Post-Committed)
@@ -118,7 +118,7 @@ The workflow provided by this UC enables the BC to effect a method through which
 
 #### Flow Diagram
 
-![Use Case - Perform Transfer - Timeout (Post-Committed)](./assets/ML2RA_Trf_ucPerformTrfTimeoutPostCommit_Mar22a.png)
+![Use Case - Perform Transfer - Timeout (Post-Committed)](./assets/ML2RA_Trf_ucPerformTrfTimeoutPostCommit_Mar22a.svg)
 >UC Workflow Diagram: Perform Transfer - Timeout (Post-Committed)
 
 ### Perform Transfer - Duplicate POST (None Matching)
@@ -129,7 +129,7 @@ The workflow provided by this UC enables the BC to effect a method through which
 
 #### Flow Diagram
 
-![Use Case - Perform Transfer - Duplicate POST (None Matching)](./assets/ML2RA_Trf_ucPerformTrfTimeoutDuplicPostNoMatch_Mar22a.png)
+![Use Case - Perform Transfer - Duplicate POST (None Matching)](./assets/ML2RA_Trf_ucPerformTrfTimeoutDuplicPostNoMatch_Mar22a.svg)
 >UC Workflow Diagram: Perform Transfer - Duplicate POST (None Matching)
 
 ### Perform Transfer - Payer FSP Insufficient Liquidity
@@ -140,7 +140,7 @@ The workflow provided by this UC enables the BC to effect a method through which
 
 #### Flow Diagram
 
-![Use Case - Perform Transfer - Payer FSP Insufficient Liquidity](./assets/ML2RA_Trf_ucPayerFspInsufficientLiquid_Mar22a.png)
+![Use Case - Perform Transfer - Payer FSP Insufficient Liquidity](./assets/ML2RA_Trf_ucPayerFspInsufficientLiquid_Mar22a.svg)
 >UC Workflow Diagram: Perform Transfer - Payer FSP Insufficient Liquidity
 
 ### Perform Transfer - Transfer Prepare Validation Failure (Invalid Payer Participant)
@@ -151,7 +151,7 @@ The workflow provided by this UC enables the BC to effect a method through which
 
 #### Flow Diagram
 
-![Use Case - Perform Transfer - Transfer Prepare Validation Failure (Invalid Payer Participant)](./assets/ML2RA_Trf_ucTransferPrepValidationFail-InvalidPayer_Mar22a.png)
+![Use Case - Perform Transfer - Transfer Prepare Validation Failure (Invalid Payer Participant)](./assets/ML2RA_Trf_ucTransferPrepValidationFail-InvalidPayer_Mar22a.svg)
 >UC Workflow Diagram: Perform Transfer - Transfer Prepare Validation Failure (Invalid Payer Participant)
 
 ### Perform Transfer - Transfer Prepare Validation Failure (Invalid Payee Participant)
@@ -162,7 +162,7 @@ The workflow provided by this UC enables the BC to effect a method through which
 
 #### Flow Diagram
 
-![Use Case - Perform Transfer - Transfer Prepare Validation Failure (Invalid Payee Participant)](./assets/ML2RA_Trf_ucTransferPrepValidationFail-InvalidPayee_Mar22a.png)
+![Use Case - Perform Transfer - Transfer Prepare Validation Failure (Invalid Payee Participant)](./assets/ML2RA_Trf_ucTransferPrepValidationFail-InvalidPayee_Mar22a.svg)
 >UC Workflow Diagram: Perform Transfer - Transfer Prepare Validation Failure (Invalid Payee Participant)
 
 ### Query (GET) Transfer - Validation Failure (Invalid Payer Participant)

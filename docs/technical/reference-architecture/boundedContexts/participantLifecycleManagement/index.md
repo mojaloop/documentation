@@ -35,8 +35,8 @@ The workflow provided by this UC enables the BC to employ a process through whic
 
 #### Flow Diagram
 
-![Use Case - Create Pariticipant Initial](./assets/ML2RA_PLM-ucCreateParticipantInit_Apr22-a_P1-1429.png)
-![UC - Create Participant Approve](./assets/ML2RA_PLM-ucCreateParticipantAppro_Apr22-a_P2-1429.png)
+![Use Case - Create Pariticipant Initial](./assets/ML2RA_PLM-ucCreateParticipantInit_Apr22-a_P1-1429.svg)
+![UC - Create Participant Approve](./assets/ML2RA_PLM-ucCreateParticipantAppro_Apr22-a_P2-1429.svg)
 >UC Workflow Diagram: Create Participant
 
 ### Manage Funds
@@ -47,8 +47,8 @@ The workflow provided by this UC enables the BC to employ a process through whic
 
 #### Flow Diagram
 
-![Use Case - Manage Funds - Initial](./assets/ML2RA_PLM-ucManageFundsInit_Apr22-a_P1-1429.png)
-![Use Case - Manage Funds - Approve](./assets/ML2RA_PLM-ucManageFundsAppro_Apr22-a_P2-1429.png)
+![Use Case - Manage Funds - Initial](./assets/ML2RA_PLM-ucManageFundsInit_Apr22-a_P1-1429.svg)
+![Use Case - Manage Funds - Approve](./assets/ML2RA_PLM-ucManageFundsAppro_Apr22-a_P2-1429.svg)
 >UC Workflow Diagram: Manage Funds
 
 ### Update Endpoints
@@ -59,8 +59,8 @@ The workflow provided by this UC enables the BC to employ a process through whic
 
 #### Flow Diagram
 
-![Use Case - Update Endpoints - Initial](./assets/ML2RA_PLM-ucUpdateEndpointsInit_Apr22-a_P1-1429.png)
-![Use Case - Update Endpoints - Initial](./assets/ML2RA_PLM-ucUpdateEndpointAppro_Apr22-a_P2-1429.png)
+![Use Case - Update Endpoints - Initial](./assets/ML2RA_PLM-ucUpdateEndpointsInit_Apr22-a_P1-1429.svg)
+![Use Case - Update Endpoints - Initial](./assets/ML2RA_PLM-ucUpdateEndpointAppro_Apr22-a_P2-1429.svg)
 >UC Workflow Diagram: Update Endpoints
 
 ### Update Participant Status
@@ -71,8 +71,8 @@ The workflow provided by this UC enables the BC to employ a process through whic
 
 #### Flow Diagram
 
-![Use Case - Update Participant Status - Initial](./assets/ML2RA_PLM-ucUpdateParticipantStatusInit_Apr22-a_P1-1429.png)
-![Use Case - Update Participant Status - Approve](./assets/ML2RA_PLM-ucUpdateParticipantStatusAppro_Apr22-a_P2-1429.png)
+![Use Case - Update Participant Status - Initial](./assets/ML2RA_PLM-ucUpdateParticipantStatusInit_Apr22-a_P1-1429.svg)
+![Use Case - Update Participant Status - Approve](./assets/ML2RA_PLM-ucUpdateParticipantStatusAppro_Apr22-a_P2-1429.svg)
 >UC Workflow Diagram: Update Participant Status
 
 ### Get Participant
@@ -83,7 +83,7 @@ The workflow provided by this UC enables the BC to employ a process through whic
 
 #### Flow Diagram
 
-![Use Case - Get Participant](./assets/ML2RA_PLM-ucGetParticipant_Apr22-a_1429.png)
+![Use Case - Get Participant](./assets/ML2RA_PLM-ucGetParticipant_Apr22-a_1429.svg)
 >UC Workflow Diagram: Get Participant
 
 ### Add Participant Accounts
@@ -100,8 +100,8 @@ The workflow provided by this UC enables the BC to employ a process through whic
 
 <!-- Warning Note to Developers & Editors!!: The following two images are being rendered to the Accounts & Balances BC. -->
 
-![Use Case - Add Participant Accounts - Initial](./assets/ML2RA_PLM-ucAddParticipantAccountInit_Apr22-a_P1-1429.png)
-![Use Case - Add Participant Accounts - Approve](./assets/ML2RA_PLM-ucAddParticipantAccountAppro_Apr22-a_P2-1429.png)
+![Use Case - Add Participant Accounts - Initial](./assets/ML2RA_PLM-ucAddParticipantAccountInit_Apr22-a_P1-1429.svg)
+![Use Case - Add Participant Accounts - Approve](./assets/ML2RA_PLM-ucAddParticipantAccountAppro_Apr22-a_P2-1429.svg)
 >UC Workflow Diagram: Add Participant Accounts
 
 ### Liquidity Cover Reserve
@@ -112,8 +112,8 @@ The workflow provided by this UC enables the BC to employ a process through whic
 
 #### Flow Diagram
 
-![Use Case - Reserve Liquidity Cover - Initial](./assets/ML2RA_PLM-ucLiquidityCoverReserveInit_Apr22-a_P1-1429.png)
-![Use Case - Reserve Liquidity Cover - Approve](./assets/ML2RA_PLM-ucLiquidityCoverReserveAppro_Apr22-a_P2-1429.png)
+![Use Case - Reserve Liquidity Cover - Initial](./assets/ML2RA_PLM-ucLiquidityCoverReserveInit_Apr22-a_P1-1429.svg)
+![Use Case - Reserve Liquidity Cover - Approve](./assets/ML2RA_PLM-ucLiquidityCoverReserveAppro_Apr22-a_P2-1429.svg)
 >UC Workflow Diagram: Liquidity Cover Reserve
 
 ### Liquidity Threshold Exceeded
@@ -124,7 +124,7 @@ The workflow provided by this UC enables the BC to employ a process through whic
 
 #### Flow Diagram
 
-![Use Case - Liquidity Threshold Exceeded](./assets/ML2RA_PLM-ucLiquidityThresholdExceeded_Apr22-a_1429.png)
+![Use Case - Liquidity Threshold Exceeded](./assets/ML2RA_PLM-ucLiquidityThresholdExceeded_Apr22-a_1429.svg)
 >UC Workflow Diagram: Liquidity Threshold Exceeded
 
 ### Liquidity Limit Exceeded
@@ -135,7 +135,7 @@ The workflow provided by this UC enables the BC to employ a process through whic
 
 #### Flow Diagram
 
-![Use Case - Liquidity Limit Exceeded](./assets/ML2RA_PLM-ucLiquidityLimitedExceeded_Apr22-a_1429.png)
+![Use Case - Liquidity Limit Exceeded](./assets/ML2RA_PLM-ucLiquidityLimitedExceeded_Apr22-a_1429.svg)
 >UC Workflow Diagram: Liquidity Limit Exceeded
 
 ### Liquidity Threshold & Limit Reset
@@ -159,7 +159,7 @@ The workflow provided by this UC enables the BC to employ a process through whic
 
 <!-- Warning Note to Developers & Editors!!: The following two images are being rendered to the Accounts & Balances BC. -->
 
-![Use Case - Liquidity Cover Query](./assets/ML2RA_PLM-ucLiquidityCoverQuery_Apr22-a_1429.png)
+![Use Case - Liquidity Cover Query](./assets/ML2RA_PLM-ucLiquidityCoverQuery_Apr22-a_1429.svg)
 >UC Workflow Diagram: Liquidity Cover Queries
 
 ## Canonical Model

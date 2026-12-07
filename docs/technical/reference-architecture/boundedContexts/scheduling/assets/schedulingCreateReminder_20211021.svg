@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1817" height="460" viewBox="0 0 1817 460" font-family="'Open Sans', 'Segoe UI', Arial, sans-serif"><title>Create reminder</title><defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#444"/></marker></defs><rect width="1817" height="460" fill="#fff"/>
+<rect x="500" y="8" width="792" height="89" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="36" text-anchor="middle" dominant-baseline="central" fill="#222" font-weight="normal"><tspan x="896.0" y="52.5">Create reminder</tspan></text>
+<rect x="4" y="176" width="231" height="254" rx="50" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="10" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="119.5" y="192.0">Bounded Context A</tspan></text>
+<rect x="575" y="176" width="231" height="254" rx="50" fill="#fff9c4" stroke="none" stroke-width="1"/>
+<text font-size="10" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="690.5" y="192.0">Scheduling BC</tspan></text>
+<rect x="613" y="250" width="155" height="47" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="621" y="265.8">Validate and persist the</tspan><tspan x="621" y="280.4">reminder information</tspan></text>
+<rect x="1581" y="176" width="231" height="219" rx="50" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="10" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="1696.5" y="191.0">Notifications Bounded Context</tspan></text>
+<rect x="1619" y="265" width="155" height="29" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1627" y="280.8">Alert administrator</tspan></text>
+<path d="M236,286 L574,286" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="413" y="247.6">Create Reminder</tspan><tspan x="413" y="268.4">Inc. payload and transport</tspan></text>
+<path d="M574,337 L236,337" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="405.0" y="351.4">Confirmation Response</tspan></text>
+<path d="M574,380 L236,380" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="405.0" y="394.4">Error Response</tspan></text>
+<rect x="272" y="406" width="248" height="47" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="290" y="421.0">1. Malformed instruction</tspan></text>
+<text font-size="12" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="290" y="438.0">2. Error in handling instruction</tspan></text>
+<rect x="819" y="223" width="154" height="47" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="827" y="238.8">Unable to persist the</tspan><tspan x="827" y="253.4">reminder information</tspan></text>
+<path d="M809,282 L1567,282" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="16" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1188.0" y="268.4">Raise Alert</tspan></text>
+</svg>

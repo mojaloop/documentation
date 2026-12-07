@@ -43,7 +43,7 @@ The workflow provided by this UC enables the Switch to handle authorised Client 
 
 #### Flow Diagram
 
-![Create Reminder](./assets/schedulingCreateReminder_20211021.png)
+![Create Reminder](./assets/schedulingCreateReminder_20211021.svg)
 >
 ### Reminder Triggered
 
@@ -52,7 +52,7 @@ The workflow provided by this UC enables the Switch to handle reminders messaged
 
 #### Flow Diagram
 
-![Reminder Triggered](./assets/schedulingReminderTriggered_20211021.png)
+![Reminder Triggered](./assets/schedulingReminderTriggered_20211021.svg)
 >
 ### Delete (Recurring) Reminder
 
@@ -61,7 +61,7 @@ The workflow provided by this UC enables the switch to handle messages from auth
 
 #### Flow Diagram
 
-![Delete (Recurring) Reminder](./assets/schedulingDeleteRecurringReminder_20211021.png)
+![Delete (Recurring) Reminder](./assets/schedulingDeleteRecurringReminder_20211021.svg)
 >
 
 <!-- Footnotes themselves at the bottom. -->

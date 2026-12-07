@@ -2,7 +2,7 @@
 
 A detailed documentation for dfsps who want to test the transfer of funds from a scheme adapter to another scheme adapter directly using mock backend and mojaloop simulator services.
 
-![Overview](scheme-adapter-to-scheme-adapter-overview.png)
+![Overview](scheme-adapter-to-scheme-adapter-overview.svg)
 
 ## Prerequisite
 

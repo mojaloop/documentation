@@ -28,7 +28,7 @@ Method of deferring payments to enable settlement on multiple batches according 
 
 #### Flow Diagram
 
-![Use Case - Deferred Net Settlement (DNS)](./assets/ML2RA_SET-ucDeferNetSettle_Mar22-a-P1-2.png)
+![Use Case - Deferred Net Settlement (DNS)](./assets/ML2RA_SET-ucDeferNetSettle_Mar22-a-P1-2.svg)
 >UC Workflow Diagram: Deferred Net Settlement - 19/10/2021
 
 ### Immediate Gross Settlement (IGS)
@@ -38,7 +38,7 @@ Method to enable immediate settlement of batches.  This is useful for SME enviro
 
 #### Flow Diagram
 
-![Use Case - Immediate Gross Settlement (IGS)](./assets/ML2RA_SET-ucInstantGrossSettle_Mar22-a.png)
+![Use Case - Immediate Gross Settlement (IGS)](./assets/ML2RA_SET-ucInstantGrossSettle_Mar22-a.svg)
 >UC Workflow Diagram: Immediate Gross Settlement
 
 ### Abort Settlement
@@ -48,7 +48,7 @@ Method that enables the Settlement BC to abort a settlement as required, reversi
 
 #### Flow Diagram
 
-![Use Case - Abort Settlement](./assets/settleAbortSettle_20210827.png)
+![Use Case - Abort Settlement](./assets/settleAbortSettle_20210827.svg)
 >
 
 ### Create/Update the Settlement Model (DNS/IGS)
@@ -58,7 +58,7 @@ Method that enables the Settlement BC to create or update the settlement method 
 
 #### Flow Diagram
 
-![Use Case - Create/Update the Settlement Model (DNS/IGS)](./assets/settleCreateUpdateModel_20210827.png)
+![Use Case - Create/Update the Settlement Model (DNS/IGS)](./assets/settleCreateUpdateModel_20210827.svg)
 >
 
 ### Bootstrap (Startup) Settlement Model via Configuration
@@ -68,7 +68,7 @@ Method that configures the Settlement Method (DNS/IGS) based upon the system sta
 
 #### Flow Diagram
 
-![Use Case - Bootstrap (Startup) Settlement Model via Configuration](./assets/ML2RA_SET-ucBootStrapSettleModViaConfig_Mar22-b.png)
+![Use Case - Bootstrap (Startup) Settlement Model via Configuration](./assets/ML2RA_SET-ucBootStrapSettleModViaConfig_Mar22-b.svg)
 >UC Workflow Diagram: Bootstrap (Startup) Settlement Model via Configuration
 
 ### Create Settlement related accounts for newly created Particpants
@@ -78,7 +78,7 @@ The system creates settlement accounts for new Participants to enable fund trans
 
 #### Flow Diagram
 
-![Use Case - Create Settlement related accounts for newly created Particpants](./assets/settleCreateSettleAccountsNewPart_20210827.png)
+![Use Case - Create Settlement related accounts for newly created Particpants](./assets/settleCreateSettleAccountsNewPart_20210827.svg)
 >
 
 <!-- Footnotes themselves at the bottom. -->

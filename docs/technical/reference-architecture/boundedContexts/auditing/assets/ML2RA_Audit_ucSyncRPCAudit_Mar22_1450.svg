@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="467" viewBox="0 0 1450 467" font-family="'Open Sans', 'Segoe UI', Arial, sans-serif"><title>Sync/RPC Audit</title><defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#444"/></marker></defs><rect width="1450" height="467" fill="#fff"/>
+<rect x="214" y="8" width="552" height="63" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="24" text-anchor="middle" dominant-baseline="central" fill="#222" font-weight="normal"><tspan x="490.0" y="39.5">Sync/RPC Audit</tspan></text>
+<rect x="455" y="113" width="160" height="126" rx="30" fill="#fff9c4" stroke="none" stroke-width="1"/>
+<text font-size="19" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="535.0" y="125.0">Security BC</tspan></text>
+<rect x="477" y="141" width="118" height="88" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="483" y="154.0">KMS Service</tspan></text>
+<rect x="487" y="161" width="108" height="68" rx="0" fill="none" stroke="none" stroke-width="1"/>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="496" y="176.2">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="507" y="176.2">Fetch public</tspan><tspan x="507" y="189.6">keys</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="496" y="205.0">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="507" y="205.0">Validate</tspan><tspan x="507" y="218.4">key-request</tspan></text>
+<rect x="455" y="280" width="160" height="177" rx="30" fill="#fff9c4" stroke="none" stroke-width="1"/>
+<text font-size="19" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="535.0" y="292.0">Auditing BC</tspan></text>
+<rect x="477" y="323" width="118" height="123" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="486" y="338.1">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="497" y="338.1">Validate Audit</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="486" y="353.6">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="497" y="353.6">Persist audit</tspan><tspan x="497" y="367.0">entry</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="486" y="382.4">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="497" y="382.4">Validate BC</tspan><tspan x="497" y="395.8">Signature</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="486" y="411.2">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="497" y="411.2">Add own signature</tspan></text>
+<rect x="34" y="284" width="160" height="176" rx="30" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="114.0" y="296.0">Bounded Context A</tspan></text>
+<rect x="46" y="335" width="140" height="73" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="55" y="350.1">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="66" y="350.1">Something audit</tspan><tspan x="66" y="363.6">worthy happened</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="55" y="379.0">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="66" y="379.0">Send RPC audit call</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="55" y="394.4">•</tspan></text>
+<text font-size="11" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="66" y="394.4">Locally sign Audit</tspan></text>
+<rect x="889" y="306" width="161" height="124" rx="24" fill="#808080" stroke="none" stroke-width="1"/>
+<text font-size="10" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="969.5" y="314.0">Append only store</tspan><tspan x="969.5" y="327.0"></tspan><tspan x="969.5" y="340.0">Maybe an ElasticSearch</tspan><tspan x="969.5" y="353.0">store?</tspan></text>
+<path d="M209,362 L430,362" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="14" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="313" y="352.9">Create Audit Entry</tspan><tspan x="313" y="371.1">(or batch of entries)</tspan></text>
+<path d="M618,344 C700,340 710,300 710,250 C710,180 680,150 618,150" fill="none" stroke="#888" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="14" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="705" y="233.0">GetPublicKey</tspan><tspan x="705" y="253.0">(caching supported)</tspan></text>
+<path d="M618,409 L887,408" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+</svg>

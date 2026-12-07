@@ -3,7 +3,7 @@
 This documentaion is for testing scheme adapter against a public hosted WSO2 API gateway with SSL encryption and bearer token authentication.
 
 
-![Overview](scheme-adapter-and-wso2-api-gateway-overview.png)
+![Overview](scheme-adapter-and-wso2-api-gateway-overview.svg)
 
 ## Prerequisite
 

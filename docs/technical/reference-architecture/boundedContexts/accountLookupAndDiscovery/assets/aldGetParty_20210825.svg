@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1812" height="630" viewBox="0 0 1812 630" font-family="'Open Sans', 'Segoe UI', Arial, sans-serif"><title>Get Party</title><defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#444"/></marker></defs><rect width="1812" height="630" fill="#fff"/>
+<rect x="852" y="2" width="154" height="70" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="28" text-anchor="middle" dominant-baseline="central" fill="#222" font-weight="normal"><tspan x="929.0" y="37.0">Get Party</tspan></text>
+<rect x="2" y="119" width="103" height="91" rx="25.75" fill="#1a1a1a" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="53.5" y="157.3">DFSP</tspan><tspan x="53.5" y="171.7">Payer</tspan></text>
+<rect x="2" y="269" width="103" height="141" rx="25.75" fill="#808080" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="53.5" y="332.3">DFSP</tspan><tspan x="53.5" y="346.7">Payee</tspan></text>
+<rect x="2" y="466" width="103" height="89" rx="25.75" fill="#1a1a1a" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="53.5" y="503.3">DFSP</tspan><tspan x="53.5" y="517.7">Payer</tspan></text>
+<rect x="470" y="90" width="137" height="536" rx="30" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="538.5" y="110.0">FSP Interop APIs BC</tspan></text>
+<text font-size="7" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="538.5" y="128.4">(Transactional APIs)</tspan></text>
+<rect x="1006" y="90" width="140" height="536" rx="26" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="1076.0" y="100.0">Account Lookup &amp; Discovery BC</tspan></text>
+<rect x="1668" y="83" width="140" height="532" rx="26" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="1738.0" y="93.0">Participant Lifecycle</tspan><tspan x="1738.0" y="103.4">Management</tspan></text>
+<rect x="261" y="249" width="110" height="106" rx="20" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="316.0" y="257.0">Notifications BC</tspan></text>
+<rect x="251" y="454" width="110" height="107" rx="20" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="306.0" y="462.0">Notifications BC</tspan></text>
+<path d="M140,182 L447,182" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="293.5" y="167.6">GET /parties</tspan></text>
+<path d="M615,192 L985,192" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="711" y="177.0">PartyQueryReceived</tspan></text>
+<rect x="1015" y="178" width="121" height="89" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1024" y="191.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1035" y="191.8">Validate FSP</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1024" y="204.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1035" y="204.8">Validate valid Oracle</tspan><tspan x="1035" y="215.8">for party ID type and</tspan><tspan x="1035" y="226.8">(?currency)</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1024" y="239.8">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1035" y="239.8">Maybe cache the GET</tspan><tspan x="1035" y="250.7">request</tspan></text>
+<path d="M1153,203 L1318,203" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1235.5" y="188.6">Get</tspan></text>
+<path d="M1318,258 L1153,258" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<rect x="1327" y="195" width="83" height="70" rx="12" fill="#808080" stroke="none" stroke-width="1"/>
+<text font-size="6" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="1368.5" y="224.6">Oracle(s)</tspan><tspan x="1368.5" y="235.4">Could be external System(s)</tspan></text>
+<path d="M985,258 L618,258" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="882" y="243.0">PartyInfoRequested</tspan></text>
+<path d="M1648,277 L618,277" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text font-size="13" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1376" y="288.0">Query Participant Notification Callbacks URIs</tspan></text>
+<text font-size="13" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1376" y="306.0">(cacheable)</tspan></text>
+<path d="M470,300 L357,300" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="402" y="286.0">NotifyRequested</tspan></text>
+<path d="M257,300 L120,300" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="195" y="286.0">GET /parties</tspan></text>
+<path d="M352,341 L470,341" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="400" y="326.0">NotifyReport</tspan></text>
+<path d="M124,392 L440,392" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="182" y="377.0">PUT /parties</tspan></text>
+<path d="M620,418 L977,418" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="694" y="402.0">PartyInfoAvailable</tspan></text>
+<rect x="1009" y="412" width="120" height="49" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1018" y="425.9">•</tspan></text>
+<text font-size="9" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1029" y="425.9">Check cached GET</tspan><tspan x="1029" y="436.8">request, if ok</tspan><tspan x="1029" y="447.8">respond with PUT</tspan></text>
+<path d="M977,461 L622,461" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="886" y="446.0">PartyQueryResponse</tspan></text>
+<path d="M462,490 L346,490" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="404" y="476.0">NotifyRequested</tspan></text>
+<path d="M247,506 L112,506" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="186" y="467.9">PUT /parties</tspan><tspan x="186" y="490.1">Callback</tspan></text>
+<path d="M341,547 L462,547" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="390" y="532.0">NotifyReport</tspan></text>
+<path d="M1652,523 L620,523" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text font-size="13" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="696" y="494.0">Query Participant Notification Callbacks URIs</tspan></text>
+<text font-size="13" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="696" y="511.0">(cacheable)</tspan></text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2576" height="717" viewBox="0 0 2576 717" font-family="'Open Sans', 'Segoe UI', Arial, sans-serif"><title>Party / Participant Associate</title><defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#444"/></marker></defs><rect width="2576" height="717" fill="#fff"/>
+<rect x="1075" y="27" width="557" height="99" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="44" text-anchor="middle" dominant-baseline="central" fill="#222" font-weight="normal"><tspan x="1353.5" y="76.5">Party / Participant Associate</tspan></text>
+<rect x="28" y="301" width="145" height="311" rx="28" fill="#808080" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="100.5" y="445.7">DFSP</tspan><tspan x="100.5" y="467.3">Payer and Payee</tspan></text>
+<rect x="684" y="202" width="195" height="473" rx="40" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="781.5" y="216.0">FSP Interop APIs BC</tspan></text>
+<text font-size="11" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="781.5" y="239.6">(Transactional APIs)</tspan></text>
+<rect x="1441" y="202" width="197" height="405" rx="40" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="1539.5" y="216.0">Account Lookup &amp; Discovery BC</tspan></text>
+<rect x="2320" y="202" width="197" height="473" rx="40" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="2418.5" y="216.0">Participant Lifecycle</tspan><tspan x="2418.5" y="231.6">Management</tspan></text>
+<rect x="1441" y="274" width="197" height="66" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1449" y="289.8">This BC will subscribe partipant</tspan><tspan x="1449" y="304.4">events and keep a minimum list</tspan><tspan x="1449" y="319.1">of participant IDs and enabled</tspan><tspan x="1449" y="333.7">state (cache)</tspan></text>
+<rect x="1449" y="397" width="168" height="90" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="14" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1458" y="414.1">•</tspan></text>
+<text font-size="14" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1469" y="414.1">Validate FSP</tspan></text>
+<text font-size="14" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1458" y="433.2">•</tspan></text>
+<text font-size="14" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1469" y="433.2">Validate valid Oracle</tspan><tspan x="1469" y="450.3">for party ID type and</tspan><tspan x="1469" y="467.3">(?currency)</tspan></text>
+<path d="M228,363 L659,363" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="24" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="443.5" y="342.6">POST /participants</tspan></text>
+<text font-size="12" text-anchor="start" dominant-baseline="central" fill="#1a5fd6" font-weight="normal" text-decoration="underline"><tspan x="230" y="383.0">https://docs.mojaloop.io/mojaloop-specification/fspiop-</tspan></text>
+<text font-size="12" text-anchor="start" dominant-baseline="central" fill="#1a5fd6" font-weight="normal" text-decoration="underline"><tspan x="230" y="400.0">api/documents/API%20Definition%20v1.1.html#6233-post-participantstypeid</tspan></text>
+<path d="M904,372 L1401,372" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="24" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1152.5" y="351.6">ParticipantAssociationRequestReceived</tspan></text>
+<path d="M1641,416 L2315,416" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="24" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1978.0" y="395.6">GetParticipantInfo</tspan></text>
+<text font-size="24" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1980.5" y="434.0">(If not cached)</tspan></text>
+<path d="M1661,512 L1891,512" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="24" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1776.0" y="491.6">Post</tspan></text>
+<path d="M1891,557 L1661,557" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<rect x="1911" y="490" width="115" height="98" rx="14" fill="#808080" stroke="none" stroke-width="1"/>
+<text font-size="8" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="normal"><tspan x="1968.5" y="523.4">Oracle(s)</tspan><tspan x="1968.5" y="533.8"></tspan><tspan x="1968.5" y="544.2">Could be external</tspan><tspan x="1968.5" y="554.6">System(s)</tspan></text>
+<path d="M1423,539 L889,539" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="24" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1156.0" y="518.6">ParticipantAssociationCreated</tspan></text>
+<path d="M2290,624 L889,624" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text font-size="17" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1139" y="638.0">Query Participant Notification Callbacks URIs</tspan></text>
+<rect x="411" y="501" width="155" height="152" rx="36" fill="#fff445" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="bold"><tspan x="488.5" y="515.0">Notifications BC</tspan></text>
+<rect x="706" y="523" width="150" height="140" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="14" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="715" y="540.1">•</tspan></text>
+<text font-size="14" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="726" y="540.1">Validate request</tspan><tspan x="726" y="557.2">structure</tspan></text>
+<text font-size="14" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="715" y="576.3">•</tspan></text>
+<text font-size="14" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="726" y="576.3">Valid semantics of</tspan><tspan x="726" y="593.3">request</tspan></text>
+<path d="M704,553 L546,553" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="24" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="626" y="531.0">NotifyRequested</tspan></text>
+<path d="M539,632 L704,632" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,3" marker-end="url(#ah)"/>
+<text font-size="24" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="607" y="610.0">NotifyReport</tspan></text>
+<path d="M406,600 L213,600" fill="none" stroke="#444" stroke-width="1" marker-end="url(#ah)"/>
+<text font-size="24" text-anchor="middle" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="311" y="544.4">PUT /participants</tspan><tspan x="311" y="575.6">Callback</tspan></text>
+<rect x="1694" y="202" width="169" height="109" rx="0" fill="#8fd14f" stroke="none" stroke-width="1"/>
+<text font-size="14" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1703" y="219.1">•</tspan></text>
+<text font-size="14" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="1714" y="219.1">Get rules from</tspan><tspan x="1714" y="236.2">platform config</tspan><tspan x="1714" y="253.3">cross-cutting concern</tspan><tspan x="1714" y="270.3">for all config and</tspan><tspan x="1714" y="287.4">rules</tspan></text>
+<rect x="2058" y="491" width="200" height="116" rx="0" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text font-size="12" text-anchor="start" dominant-baseline="central" fill="#000" font-weight="normal"><tspan x="2066" y="506.8">This call should query the</tspan><tspan x="2066" y="521.4">oracle about the possibility of</tspan><tspan x="2066" y="536.1">being notified of changes so we</tspan><tspan x="2066" y="550.7">can cache on our side. Or, if we</tspan><tspan x="2066" y="565.4">can cache lookup responses and</tspan><tspan x="2066" y="580.0">for how long.</tspan><tspan x="2066" y="594.6">This could also be a</tspan><tspan x="2066" y="609.3">configuration</tspan></text>
+</svg>

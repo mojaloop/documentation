@@ -50,7 +50,7 @@ At bootstrap, the BC will send the list of possible privileges. This is done onc
 
 #### Flow Diagram
 
-![Use Case - BC Bootstrap](./assets/ML2RA_SecAuth-ucBcBootstrap-OncePerNewVer_Apr22_1829.png)
+![Use Case - BC Bootstrap](./assets/ML2RA_SecAuth-ucBcBootstrap-OncePerNewVer_Apr22_1829.svg)
 > UC Workflow Diagram: BC Bootstrap
 
 ### BC Startup
@@ -61,7 +61,7 @@ At startup the BC will request authentication issuer public keys from Security B
 
 ##### Flow Diagram
 
-![Use Case - BC Startup](./assets/ML2RA_SecAuth-ucBcStartup_Apr22_1829.png)
+![Use Case - BC Startup](./assets/ML2RA_SecAuth-ucBcStartup_Apr22_1829.svg)
 > UC Workflow Diagram: BC Startup
 
 ### Role / Privilege association
@@ -72,7 +72,7 @@ Roles are associated with a number of privileges.
 
 #### Flow Diagram
 
-![Use Case - BC Startup](./assets/ML2RA_SecAuth-ucRolePriviledgeAssoc_Apr22_1829.png)
+![Use Case - BC Startup](./assets/ML2RA_SecAuth-ucRolePriviledgeAssoc_Apr22_1829.svg)
 > UC Workflow Diagram: Role / Priviledge Association
 
 ### Example Query / call
@@ -84,7 +84,7 @@ To use the access token, the client must set the Authorization HTTP header to Be
 
 #### Flow Diagram
 
-![Use Case - Example API Query/Call](./assets/ML2RA_SecAuth-ucExampleApiQueryCall_Apr22_1829.png)
+![Use Case - Example API Query/Call](./assets/ML2RA_SecAuth-ucExampleApiQueryCall_Apr22_1829.svg)
 > UC Workflow Diagram: Example API Query/Call
 
 <!-- Footnotes themselves at the bottom. -->

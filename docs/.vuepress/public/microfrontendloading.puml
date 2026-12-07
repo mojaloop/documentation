@@ -1,0 +1,32 @@
+@startuml
+' Redrawn from microfrontendloading.png
+skinparam defaultFontName "Helvetica"
+actor User
+participant "Client Browser" as Browser
+participant "Shell application CDN" as Shell
+participant "Security BC" as Sec
+participant "Micro-Frontend CDN" as MF
+participant "API Gateway" as GW
+participant "BC Operational API" as API
+
+User -> Browser: visits
+Browser -> Shell: request
+Shell -> Browser: download
+group user logs in
+  Browser -> Sec: redirect to IAM
+  Sec -> Browser: downloads cookie token
+end
+User -> Browser: navigates to micro-frontend
+group runtime loading of micro-frontend
+  Browser -> MF: request
+  MF -> Browser: download
+end
+User --> Browser: perform function / query data
+Browser -> GW: micro-frontend calls bounded context API
+Sec <-> GW: introspect access token
+Sec <-> GW: RBAC authorisation
+GW -> API: call forwarded
+Sec <-> API: ABAC authorisation
+API -> Browser: return results to display
+Browser -> User: displays results
+@enduml
