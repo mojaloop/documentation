@@ -588,20 +588,40 @@ The ILP Packet format is defined in ASN.1<sup>29</sup> (Abstract Syntax Notation
 ###### Listing 6
 
 ```
-InterledgerProtocolPaymentMessage ::= SEQUENCE {
-    -- Amount which must be received at the destination amount UInt64,
-    -- Destination ILP Address account Address,
-    -- Information for recipient (transport layer information) data OCTET STRING (SIZE (0..32767)),
-    -- Enable ASN.1 Extensibility
-    extensions SEQUENCE {
-        ...
-    }
+PACKET ::= CLASS {
+    &typeId UInt8 UNIQUE,
+    &Type
+} WITH SYNTAX {&typeId &Type}
+
+PacketSet PACKET ::= {
+    {12 InterledgerPrepare} |
+    {13 InterledgerFulfill} |
+    {14 InterledgerReject}
+}
+
+InterledgerPrepare ::= SEQUENCE {
+    -- Local amount (changes at each hop)
+    amount UInt64,
+
+    -- Expiry date
+    expiresAt Timestamp,
+
+    -- Execution condition
+    executionCondition UInt256,
+
+    -- Destination ILP Address
+    destination Address,
+
+    -- Information for recipient (transport layer information)
+    data OCTET STRING (SIZE (0..32767))
 }
 ```
 
 **Listing 6 -- The ILP Packet format in ASN.1 format**
 
 **Note:** The only mandatory data elements in the ILP Packet are the amount to be transferred to the account of the Payee and the ILP Address of the Payee.
+
+Further detail is available from the [InterLedger documentation](https://github.com/interledger/rfcs/tree/main/asn1)
 
 <br />
 
