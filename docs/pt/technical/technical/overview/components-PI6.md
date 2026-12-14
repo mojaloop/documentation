@@ -2,9 +2,9 @@
 i18n_source_sha: a935f7cc5a0c2612e2624fdc37811156f8b591ed
 ---
 
-# Mojaloop Componentes antigos do Hub - PI6
+# Componentes legados do Hub Mojaloop - PI6
 
-O diagrama de componentes que se segue apresenta a composição dos serviços «Mojaloop» e a sua arquitetura de microsserviços para a fase pré-PI6: 
+O diagrama de componentes que se segue apresenta a composição dos serviços Mojaloop e a sua arquitetura de microsserviços para a fase pré-PI6: 
 
 ![Mojaloop Architecture Overview PI6](../../../../technical/technical/overview/assets/diagrams/architecture/Arch-Mojaloop-overview-PI6.svg)
 

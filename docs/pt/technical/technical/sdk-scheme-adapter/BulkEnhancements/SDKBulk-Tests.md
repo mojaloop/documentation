@@ -2,11 +2,11 @@
 i18n_source_sha: 790c710c770c7962348f721d945bc0f9d11cc3d3
 ---
 
-# SDK. Suporte a transferências em massa - Testes
+# Suporte do SDK para transferências em massa - Testes
 ## Estratégia de teste
 A qualidade da solução entregue é tão boa quanto a qualidade dos testes e da estratégia de testes adotada. A natureza distribuída desta solução de event sourcing influenciou a estratégia de testes escolhida. Foram criados vários tipos de testes, cada um permitindo a complementação dos outros e concebidos para detetar erros o mais rapidamente possível.
 
-O manipulador de eventos «Command» e o manipulador de eventos de domínio contam, ambos, com testes unitários e testes de integração restritos como base de testes. Os componentes «FSPIOP API» e «backend API» dispõem apenas de testes unitários.
+O handler de eventos «Command» e o handler de eventos de domínio contam, ambos, com testes unitários e testes de integração restritos como base de testes. Os componentes «FSPIOP API» e «backend API» dispõem apenas de testes unitários.
 Foi dada grande ênfase aos testes funcionais, que testaram os quatro componentes a funcionar em conjunto, tanto em cenários de percurso normal como em cenários de falha.
 
 ### Testes de integração restritos
@@ -16,8 +16,8 @@ Estes testes foram escritos a título de brincadeira e verificam, por exemplo, o
 
 ![Local Test Setup](../../../../../technical/technical/sdk-scheme-adapter/assets/CHIntegrationTestHarness.drawio.svg)
 
-### O conjunto de testes funcionais
-O teste funcional recorre ao TTK, que simula os back-ends do pagador e do beneficiário DFSP. 
+### O test harness dos testes funcionais
+O teste funcional recorre ao TTK, que simula os back-ends do pagador e do DFSP beneficiário. 
 
 :::tip Nota
 Este conjunto de testes verifica tanto o Pagador SDK como o Beneficiário SDK.
@@ -29,7 +29,7 @@ Este conjunto de testes verifica tanto o Pagador SDK como o Beneficiário SDK.
 Estes testes podem ser executados no monorepo local que foi descarregado, são executados no pipeline de CI e estão incluídos no Helm como testes do Helm utilizados para confirmar o deployment.
 :::
 
-## Matriz de testes de integração do pagador DFSP
+## Matriz de testes de integração do DFSP pagador
 
 <div style="font-size:small; white-space:nowrap;">
 
@@ -52,7 +52,7 @@ Estes testes podem ser executados no monorepo local que foi descarregado, são e
 
 </div>
 
-## Matriz de testes funcionais do pagador DFSP
+## Matriz de testes funcionais do DFSP pagador
 
 <div style="font-size:small; white-space:nowrap;">
 
@@ -87,7 +87,7 @@ Estes testes podem ser executados no monorepo local que foi descarregado, são e
 
 </div>
 
-## Referência às funcionalidades do pagador DFSP
+## Referência das funcionalidades do DFSP pagador
 |#|Funcionalidades de chamadas de saída|Detalhes|
 |---|---|---|
 |B1|Backend API|POST /bulkTransactions SDKBulkRequest|
@@ -104,40 +104,40 @@ Estes testes podem ser executados no monorepo local que foi descarregado, são e
 |F7|FSPIOP API|POST /bulkTransfers|
 |F8|FSPIOP API|PUT /bulkTransfers/{ID}|
 |F9|FSPIOP API|PUT /bulkTransfers/{ID}/error|
-|D1|Manipulador de eventos de domínio|SDKOutboundBulkRequestReceived|
-|D2|Manipulador de eventos de domínio|SDKOutboundBulkPartyInfoRequested|
-|D3|Manipulador de eventos de domínio|PartyInfoCallbackReceived|
-|D4|Manipulador de eventos de domínio|PartyInfoCallbackProcessed|
-|D5|Manipulador de eventos de domínio|SDKOutboundBulkPartyInfoRequestProcessed|
-|D6|Manipulador de eventos de domínio|SDKOutboundBulkAcceptPartyInfoReceived|
-|D7|Manipulador de eventos de domínio|SDKOutboundBulkAutoAcceptPartyInfoRequested|
-|D8|Manipulador de eventos de domínio|SDKOutboundBulkAcceptPartyInfoProcessed|
-|D9|Manipulador de eventos do domínio|BulkQuotesCallbackReceived|
-|D10|Manipulador de eventos de domínio|BulkQuotesCallbackProcessed|
-|D11|Manipulador de eventos de domínio|SDKOutboundBulkQuotesRequestProcessed|
-|D12|Manipulador de eventos de domínio|SDKOutboundBulkAcceptQuoteReceived|
-|D13|Manipulador de eventos de domínio|SDKOutboundBulkAcceptQuoteProcessed|
-|D14|Manipulador de eventos de domínio|SDKOutboundBulkAutoAcceptQuoteRequested|
-|D15|Manipulador de eventos de domínio|SDKOutboundBulkAutoAcceptQuoteProcessed|
-|D16|Manipulador de eventos do domínio|BulkTransfersCallbackReceived|
-|D17|Manipulador de eventos do domínio|BulkTransfersCallbackProcessed|
-|D18|Manipulador de eventos de domínio|SDKOutboundBulkTransfersRequestProcessed|
-|D19|Manipulador de eventos de domínio|SDKOutboundBulkResponseSent|
+|D1|handler de eventos de domínio|SDKOutboundBulkRequestReceived|
+|D2|handler de eventos de domínio|SDKOutboundBulkPartyInfoRequested|
+|D3|handler de eventos de domínio|PartyInfoCallbackReceived|
+|D4|handler de eventos de domínio|PartyInfoCallbackProcessed|
+|D5|handler de eventos de domínio|SDKOutboundBulkPartyInfoRequestProcessed|
+|D6|handler de eventos de domínio|SDKOutboundBulkAcceptPartyInfoReceived|
+|D7|handler de eventos de domínio|SDKOutboundBulkAutoAcceptPartyInfoRequested|
+|D8|handler de eventos de domínio|SDKOutboundBulkAcceptPartyInfoProcessed|
+|D9|handler de eventos do domínio|BulkQuotesCallbackReceived|
+|D10|handler de eventos de domínio|BulkQuotesCallbackProcessed|
+|D11|handler de eventos de domínio|SDKOutboundBulkQuotesRequestProcessed|
+|D12|handler de eventos de domínio|SDKOutboundBulkAcceptQuoteReceived|
+|D13|handler de eventos de domínio|SDKOutboundBulkAcceptQuoteProcessed|
+|D14|handler de eventos de domínio|SDKOutboundBulkAutoAcceptQuoteRequested|
+|D15|handler de eventos de domínio|SDKOutboundBulkAutoAcceptQuoteProcessed|
+|D16|handler de eventos do domínio|BulkTransfersCallbackReceived|
+|D17|handler de eventos do domínio|BulkTransfersCallbackProcessed|
+|D18|handler de eventos de domínio|SDKOutboundBulkTransfersRequestProcessed|
+|D19|handler de eventos de domínio|SDKOutboundBulkResponseSent|
 |D20|Gestor de eventos de domínio|SDKOutboundBulkResponseSentProcessed|
-|C1|Manipulador de eventos de comando|ProcessSDKOutboundBulkRequest|
-|C2|Manipulador de eventos de comando|ProcessSDKOutboundBulkPartyInfoRequest|
-|C3|Manipulador de eventos de comando|ProcessPartyInfoCallback|
-|C4|Manipulador de eventos de comando|ProcessSDKOutboundBulkAcceptPartyInfo|
-|C5|Manipulador de eventos de comando|ProcessSDKOutboundBulkQuotesRequest|
+|C1|handler de eventos de comando|ProcessSDKOutboundBulkRequest|
+|C2|handler de eventos de comando|ProcessSDKOutboundBulkPartyInfoRequest|
+|C3|handler de eventos de comando|ProcessPartyInfoCallback|
+|C4|handler de eventos de comando|ProcessSDKOutboundBulkAcceptPartyInfo|
+|C5|handler de eventos de comando|ProcessSDKOutboundBulkQuotesRequest|
 |C6|Gestor de eventos de comando|ProcessBulkQuotesCallback|
-|C7|Manipulador de eventos de comando|ProcessSDKOutboundBulkAcceptQuote|
-|C8|Manipulador de eventos de comando|ProcessSDKOutboundBulkAutoAcceptQuote|
-|C9|Manipulador de eventos de comando|ProcessSDKOutboundBulkTransfersRequest|
-|C10|Manipulador de eventos de comando|ProcessBulkTransfersCallback|
-|C11|Manipulador de eventos de comando|PrepareSDKOutboundBulkResponse|
-|C12|Manipulador de eventos de comando|ProcessSDKOutboundBulkResponseSent|
+|C7|handler de eventos de comando|ProcessSDKOutboundBulkAcceptQuote|
+|C8|handler de eventos de comando|ProcessSDKOutboundBulkAutoAcceptQuote|
+|C9|handler de eventos de comando|ProcessSDKOutboundBulkTransfersRequest|
+|C10|handler de eventos de comando|ProcessBulkTransfersCallback|
+|C11|handler de eventos de comando|PrepareSDKOutboundBulkResponse|
+|C12|handler de eventos de comando|ProcessSDKOutboundBulkResponseSent|
 
-## Referência aos casos de teste
+## Referência dos casos de teste
 
 | Grupo | # caso de teste | Tipo de teste | Estado | Detalhes |
 |--- |--- |--- |--- |--- |
@@ -150,7 +150,7 @@ Estes testes podem ser executados no monorepo local que foi descarregado, são e
 | (process_party_info_callback.test.ts) | INT D-6 | Integração | Passar | Dado que as informações do destinatário não existem e que a pesquisa do destinatário foi bem-sucedida, quando for recebido o evento de comando de entrada «ProcessPartyInfoCallback», o estado das pesquisas individuais bem-sucedidas do destinatário deve ser atualizado para «DISCOVERY_SUCCESS» e os dados no Redis relativos à transferência individual devem ser atualizados com as informações do destinatário recebidas. Além disso, o evento de saída «PartyInfoCallbackProcessed» deve ser publicado. E, caso todas as pesquisas estejam concluídas, o evento de saída «ProcessSDKOutboundBulkPartyInfoRequestProcessed» deve ser publicado. E, caso a aceitação automática do destinatário seja falsa, o evento de saída «SDKOutboundBulkAcceptPartyInfoRequested» deve ser publicado. |
 | **Acordo** - Testes de integração do gestor de comandos |||||
 | (process_bulk_quotes_callback.test.ts) | INT A-1 | Integração | Passar | Dada a BulkTransaction com as opções { synchronous: false, onlyValidateParty: true, skipPartyLookup: false, autoAcceptParty: false, autoAcceptQuote: false } E a callback para o lote de cotações foi bem-sucedida E a callback apresentou uma combinação de respostas bem-sucedidas e falhadas para cotações individuais Quando foi recebido o evento de comando de entrada ProcessBulkQuotesCallback, a lógica deverá atualizar o estado individual do lote para AGREEMENT_COMPLETED ou AGREEMENT_FAILED, e, para cada transferência individual no lote, o estado poderá ser AGREEMENT_SUCCESS ou AGREEMENT_FAILED, conforme o caso. Além disso, os dados individuais das cotações no Redis devem ser atualizados com a resposta. O estado global da BulkTransaction deve ser AGREEMENT_ACCEPTANCE_PENDING. Deve ser publicado o evento de domínio BulkQuotesCallbackProcessed. E o evento de domínio SDKOutboundBulkQuotesRequestProcessed deve ser publicado |
-| (process_bulk_quotes_callback.test.ts) | INT A-2 | Integração | Passar | Quando o evento de comando de entrada «ProcessSDKOutboundBulkQuotesRequest» é destinado ao destinatário, a lógica deverá atualizar o estado global para «AGREEMENT_PROCESSING», e criar lotes com base no valor FSP, que se encontrem no estado «DISCOVERY_ACCEPTED» e que tenham a configuração «maxEntryConfigPerBatch» definida; e publicar «BulkQuotesRequested» para cada lote; e atualizar o estado de cada lote para «AGREEMENT_PROCESSING». |
+| (process_bulk_quotes_callback.test.ts) | INT A-2 | Integração | Passar | Quando o evento de comando de entrada ProcessSDKOutboundBulkQuotesRequest é recebido, a lógica deverá atualizar o estado global para «AGREEMENT_PROCESSING», e criar lotes com base no valor FSP, que se encontrem no estado «DISCOVERY_ACCEPTED» e que tenham a configuração «maxEntryConfigPerBatch» definida; e publicar «BulkQuotesRequested» para cada lote; e atualizar o estado de cada lote para «AGREEMENT_PROCESSING». |
 | **Transferências** - Testes de integração do Command Handler |||||
 | (prepare_sdk_outbound_bulk_response.test.ts) | INT T-1 | Integração | Passar | Tendo em conta a BulkTransaction com as seguintes opções: { synchronous: false, onlyValidateParty: true, skipPartyLookup: false, autoAcceptParty: false, autoAcceptQuote: false } Quando for recebido o evento de comando de entrada PrepareSDKOutboundBulkResponseCmdEvt, o SDKOutboundBulkResponsePreparedDmEvt deverá ser publicado para cada lote de transferência e o estado global da transação em massa deverá ser atualizado para RESPONSE_PROCESSING |
 | (process_bulk_transfers_callback.test.ts) | INT T-2 | Integração | Passar | Dada a BulkTransaction com as opções { synchronous: false, onlyValidateParty: true, skipPartyLookup: false, autoAcceptParty: false, autoAcceptQuote: false } Quando for recebido o evento de comando de entrada ProcessBulkTransfersCallbackCmdEvt, o estado do lote de transferências deverá ser atualizado para TRANSFERS_COMPLETED. Os estados das cotações com falha deverão permanecer em AGREEMENT_FAILED. Além disso, a lógica deverá percorrer, em ciclo, cada transferência individual do lote e atualizar o estado para TRANSFER_SUCCESS ou TRANSFER_FAILED. Além disso, o evento de domínio `BulkTransferProcessedDmEvt` deve ser publicado para cada lote de transferências. Deve ser publicado o evento de domínio `BulkQuotesCallbackProcessed`. Deve ser publicado o evento de domínio `SDKOutboundBulkQuotesRequestProcessed`. Deve ser publicado o evento de domínio `SDKOutboundBulkAutoAcceptQuoteProcessedDmEvt`. E o evento de domínio «BulkTransfersRequestedDmEvt» deve ser publicado; e o evento de domínio «BulkTransfersCallbackProcessed» deve ser publicado; e o evento de domínio «SDKOutboundBulkTransfersRequestProcessed» deve ser publicado |
@@ -172,10 +172,10 @@ Estes testes podem ser executados no monorepo local que foi descarregado, são e
 || TC-BP5 | Funcional | Passar | O destinatário excede o tempo limite ao enviar a resposta para uma das transferências |
 || TC-BP6 | Funcional | Passar | Não recebo qualquer resposta do destinatário relativamente a ambas as transferências |
 | **Erros de cotações:** (bulk-quotes-error-cases.json) |||||
-| - 2 transferências com o mesmo ID de destinatário FSP |||||
+| - 2 transferências com o mesmo ID de FSP beneficiário |||||
 | - «acceptParty» para todas as transferências |||||
 || TC-BQ1 | Funcional | Passar | O erro «fsp» do destinatário faz com que todo o lote seja rejeitado |
-|| TC-BQ2 | Funcional | Passar | O destinatário FSP provoca o tempo limite de espera de todo o lote |
+|| TC-BQ2 | Funcional | Passar | O FSP beneficiário provoca o tempo limite de espera de todo o lote |
 || TC-BQ3 | Funcional | Passar | O destinatário fsp envia apenas uma resposta e ignora a outra |
 || TC-BQ4 | Funcional | Fora do âmbito do MVP | O destinatário fsp envia uma resposta de sucesso e uma resposta de falha (Não implementado - Problema 3015) |
 | - acceptParty variável |||||
@@ -183,11 +183,11 @@ Estes testes podem ser executados no monorepo local que foi descarregado, são e
 || TC-BQ6 | Funcional | Fora do âmbito do MVP | Aceitar «parte» como falso para todas as respostas — Nesse caso, apenas serão apresentados os dados da parte, sem cotação; o estado final será «CONCLUÍDO» (Não implementado — Problema 3015) |
 || TC-BQ7 | Funcional | Fora do âmbito do MVP | O valor «True» é enviado apenas para uma cotação no parâmetro «acceptParty» da chamada PUT /bulkTxn, ignorando a segunda (Não implementado — Problema 3015) |
 || TC-BQ8 | Funcional | Fora do âmbito do MVP | O valor «false» é enviado apenas para uma cotação no método PUT /bulkTxn acceptParty, ignorando a segunda — (Não implementado — Problema 3015) |
-| - 2 transferências com IDs de destinatário FSP diferentes - «acceptParty» para todas as transferências |||||
+| - 2 transferências com IDs de FSP beneficiário diferentes - «acceptParty» para todas as transferências |||||
 || TC-BQ9 | Funcional | Passar | Um lote apresenta um erro |
 || TC-BQ10 | Funcional | Passar | Ambos os lotes apresentam erros |
 || TC-BQ11 | Funcional | Passar | Um lote atingiu o tempo limite |
-| - 3 transferências, sendo que 2 delas têm um ID de destinatário FSP e a outra tem um ID diferente |||||
+| - 3 transferências, sendo que 2 delas têm um ID de FSP beneficiário e a outra tem um ID diferente |||||
 || TC-BQ12 | Funcional | Fora do âmbito do MVP | - O lote com 2 transferências envia apenas 1 resposta de transferência e o outro lote envia a resposta de sucesso (Não implementado — problema 3015) |
 || TC-BQ13 | Funcional | Fora do âmbito do MVP | Erro no switch devido a uma moeda não permitida - (problema - |
 | **Erros de transferência:** (bulk-transfer-errors.json) |||||

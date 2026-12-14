@@ -2,37 +2,37 @@
 i18n_source_sha: 4df1345f9fb598813c3948484477bb6231fd8e22
 ---
 
-# SDK. Suporte a transferências em massa — Design de DDD e Event Sourcing
-## Visão geral do projeto
-Este diagrama apresenta uma visão geral do projeto «SDK».
+# Suporte do SDK para transferências em massa - Conceção DDD e Event Sourcing
+## Visão geral da conceção
+Este diagrama apresenta uma visão geral do projeto SDK.
 
 ![Design Overview](../../../../../technical/technical/sdk-scheme-adapter/assets/overview-drawio.png)
 
 Uma resposta HTTP 202 ao enviar um pedido assíncrono significa que o SDK aceitou o pedido e que este será processado, sendo posteriormente fornecida uma resposta. Devido aos potenciais atrasos prolongados envolvidos no processamento de um grande número de pagamentos em massa de forma assíncrona, foi necessária uma nova abordagem de conceção no SDK para satisfazer as expectativas associadas à resposta 202.
 
-## DDD e a conceção do Event Sourcing
-Foi optado por uma abordagem de Event Sourcing e Domain-Driven Design, uma vez que esta satisfaz todos os requisitos de fiabilidade e escalabilidade, ao mesmo tempo que tira partido das bibliotecas e ferramentas que foram desenvolvidas para a arquitetura Mojaloop vNext.
+## Conceção DDD e Event Sourcing
+Optou-se por uma abordagem de Event Sourcing e Domain-Driven Design, uma vez que esta satisfaz todos os requisitos de fiabilidade e escalabilidade, ao mesmo tempo que tira partido das bibliotecas e ferramentas que foram desenvolvidas para a arquitetura Mojaloop vNext.
 
-## Adaptador do scheme do Pagador em Massa DFSP
+## SDK-Scheme-Adapter do DFSP pagador para transferências em massa
 ### Diagrama de sequência de Event Sourcing de saída
 ![Outbound sequence diagram](../../../../../technical/technical/sdk-scheme-adapter/assets/sequence/outbound-sequence.svg)
 
-## Adaptador do esquema SDK do beneficiário DFSP
-### Diagrama de sequência de «event sourcing» para cotações em massa recebidas
+## SDK-Scheme-Adapter do DFSP beneficiário
+### Diagrama de sequência de Event Sourcing para cotações em massa de entrada
 ![Inbound bulk quotes sequence](../../../../../technical/technical/sdk-scheme-adapter/assets/sequence/inbound-bulk-quotes-sequence.svg)
 
-### Diagrama de sequência de «event sourcing» para transferências em massa de entrada
+### Diagrama de sequência de Event Sourcing para transferências em massa de entrada
 ![Inbound bulk transfers sequence](../../../../../technical/technical/sdk-scheme-adapter/assets/sequence/inbound-bulk-transfers-sequence.svg)
 
 
-## Redis Mapeamento de dados da loja para transferência em massa de saída
+## Mapeamento de dados do armazenamento Redis para transferências em massa de saída
 ### 1. Estados (globais e individuais)
 
 #### Comando:
 ```
 HSET <key> <attribute1> <value1>
 ```
-#### Legenda:
+#### Chave:
 ```
 outboundBulkTransaction_< bulkTransactionId >
 ```
@@ -99,16 +99,16 @@ HSET outboundBulkCorrelationMap <attribute1> <value1>
 - bulkHomeTransactionId_`<bulkHomeTransactionId>`: "{ bulkTransactionId: `<bulkTransactionId>` }"
 
 ::: tip Notas:
-- Podemos utilizar o comando «`HKEYS`» para obter todos os IDs de transferência individuais em bloco, a fim de os processar iterativamente
+- Podemos utilizar o comando `HKEYS` para obter todos os IDs de transferência individuais em bloco, a fim de os processar iterativamente
 :::
 
-## Formato de mensagem Redis para transferência em massa de entrada
+## Formato das mensagens Redis para transferências em massa de entrada
 ### 1. Cotações em massa
 #### Comando:
 ```
 HSET <key> <attribute1> <value1>
 ```
-#### Legenda:
+#### Chave:
 ```
 inboundBulkQuotes_< bulkQuotesId >
 ```
@@ -140,7 +140,7 @@ inboundBulkQuotes_< bulkQuotesId >
 ```
 HSET <key> <attribute1> <value1>
 ```
-#### Legenda:
+#### Chave:
 ```
 inboundBulkTransfer_< bulkTransferId >
 ```
@@ -179,5 +179,5 @@ HSET inboundBulkCorrelationMap <attribute1> <value1>
 - transfers_`<transferId>`: "{ bulkTransferId: `<bulkTransferId>`, bulkQuoteId: `<bulkQuoteId>` }"
 
 ::: tip Notas:
-- Podemos utilizar o comando «`HKEYS`» para obter todos os IDs de transferência individuais em bloco, a fim de os processar iterativamente
+- Podemos utilizar o comando `HKEYS` para obter todos os IDs de transferência individuais em bloco, a fim de os processar iterativamente
 :::

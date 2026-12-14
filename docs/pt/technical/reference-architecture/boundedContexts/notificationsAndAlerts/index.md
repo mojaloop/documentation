@@ -2,9 +2,9 @@
 i18n_source_sha: 4bc36afa15ada1951c9849306a2759852c5f0881
 ---
 
-# Notificações e alertas BC
+# BC de Notificações e Alertas
 
-O módulo «Notificações e Alertas BC» funciona como o motor de notificações da plataforma «Mojaloop». Proporciona funcionalidades de apoio para callbacks «FSPIOP» fiáveis, garantindo que os relatórios de entrega sejam disponibilizados para ações de compensação e para fins de auditoria. Da mesma forma, estas funcionalidades podem ser utilizadas para o envio fiável de alertas a subsistemas internos ou a destinatários externos.
+O módulo «Notificações e Alertas BC» funciona como o motor de notificações da plataforma Mojaloop. Proporciona funcionalidades de apoio para callbacks FSPIOP fiáveis, garantindo que os relatórios de entrega sejam disponibilizados para ações de compensação e para fins de auditoria. Da mesma forma, estas funcionalidades podem ser utilizadas para o envio fiável de alertas a subsistemas internos ou a destinatários externos.
 
 A fiabilidade é assegurada por vários mecanismos:
 
@@ -19,9 +19,9 @@ Termos com um significado específico e geralmente aceite no Contexto Delimitado
 
 | Termo | Descrição |
 |---|---|
-| **Notificação** | Uma notificação de saída enviada pelo BC de Notificações e Alertas, normalmente para um destino externo, que contém cabeçalhos contextuais e payloads. Um exemplo disso são os «FSPIOP callbacks», que fazem parte da Especificação «Mojaloop API». |
-| **Aviso** | É semelhante a uma notificação, com a diferença de que um Alerta é normalmente utilizado para informar subsistemas internos (ou seja, outros BC) ou um operador do hub sobre um Evento Canónico «observado». Um exemplo disso é o facto de um «FSP» ter excedido a sua liquidez disponível. |
-| **Relatório de entrega** | Um relatório elaborado pelo Notifications and Alerts BC que contém informações de entrega relativas a uma Notificação ou Alerta específico, tais como o estado da entrega, a resposta recebida pelo destinatário, o número de tentativas e informações sobre falhas. Este relatório pode ser gerado com base num evento de domínio e/ou numa resposta síncrona a um pedido «API». |
+| **Notificação** | Uma notificação de saída enviada pelo BC de Notificações e Alertas, normalmente para um destino externo, que contém cabeçalhos contextuais e payloads. Um exemplo disso são os «FSPIOP callbacks», que fazem parte da Especificaçãa API do Mojaloop. |
+| **Aviso** | É semelhante a uma notificação, com a diferença de que um Alerta é normalmente utilizado para informar subsistemas internos (ou seja, outros BC) ou um operador do hub sobre um Evento Canónico «observado». Um exemplo disso é o facto de um FSP ter excedido a sua liquidez disponível. |
+| **Relatório de entrega** | Um relatório elaborado pelo Notifications and Alerts BC que contém informações de entrega relativas a uma Notificação ou Alerta específico, tais como o estado da entrega, a resposta recebida pelo destinatário, o número de tentativas e informações sobre falhas. Este relatório pode ser gerado com base num evento de domínio e/ou numa resposta síncrona a um pedido API. |
 | **Evento canónico** | Trata-se de qualquer evento de domínio produzido por um contexto delimitado |
 
 ## Casos de uso
@@ -47,7 +47,7 @@ Termos com um significado específico e geralmente aceite no Contexto Delimitado
 Os operadores do hub ou subsistemas poderão chamar o Registo de Alertas API para subscreverem alertas de notificação específicos. A operação AlertRegister incluirá:
 
 - Domínio da mensagem/evento a monitorizar
-- Informações sobre o ponto final / transporte para a entrega de notificações
+- Informações sobre o endpoint / transporte para a entrega de notificações
 - Modelo do alerta de notificação que será utilizado para gerar a notificação propriamente dita
 
 #### Diagrama de fluxo
@@ -63,4 +63,4 @@ Os operadores do hub ou subsistemas poderão chamar o Registo de Alertas API par
 <!-- Footnotes themselves at the bottom. -->
 <!--## Notes
 
-[^1]: Interfaces comuns: [Mojaloop Lista de interfaces comuns](../../commonInterfaces.md)-->
+[^1]: Interfaces comuns: [Lista de Interfaces Comuns do Mojaloop](../../commonInterfaces.md)-->

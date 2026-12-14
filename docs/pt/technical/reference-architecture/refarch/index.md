@@ -2,7 +2,7 @@
 i18n_source_sha: 9697a75310f7f10d41f49340bc193c2d8d79b834
 ---
 
-# Mojaloop Visão geral da arquitetura de referência
+# Visão geral da arquitetura de referência do Mojaloop
 
 ## Espaço do problema (_Identificação e mapeamento do espaço do problema_)
 
@@ -12,14 +12,14 @@ Conforme referido na visão geral da arquitetura DDD, o Espaço de Problemas con
 
 #### Descrição
 
-Foram identificados vários problemas centrais (melhorias) por parte de (Negócios/Desenvolvedores/Negócios e Desenvolvedores). A fim de implementar as melhorias, as equipas de desenvolvimento «internas» serão encarregadas de desenvolver as soluções necessárias.  Normalmente, os subdomínios assim identificados geram um valor significativo para o sistema «Mojaloop», pelo que se tem o cuidado de garantir que os serviços por eles prestados não sejam comprometidos.  Entre os exemplos de subdomínios de problemas centrais incluem-se: Gestão do Ciclo de Vida dos Participantes, Liquidações e Programação.
+Foram identificados vários problemas centrais (melhorias) por parte de (Negócios/Desenvolvedores/Negócios e Desenvolvedores). A fim de implementar as melhorias, as equipas de desenvolvimento «internas» serão encarregadas de desenvolver as soluções necessárias.  Normalmente, os subdomínios assim identificados geram um valor significativo para o sistema Mojaloop, pelo que se tem o cuidado de garantir que os serviços por eles prestados não sejam comprometidos.  Entre os exemplos de subdomínios de problemas centrais incluem-se: Gestão do Ciclo de Vida dos Participantes, Liquidações e Programação.
 
 #### Mapa de alto nível
 
 ![Core Problems](../../../../technical/reference-architecture/refarch/assets/ML2RA_in_RefArchOver_Core_Apr22c_1670.png)
 > Arquitetura de Referência (Mojaloop): Problemas Fundamentais
 
-### Problemas gerais
+### Problemas genéricos
 
 #### Descrição
 
@@ -34,7 +34,7 @@ Foram identificados vários problemas genéricos (melhorias) por parte de (a ár
 
 #### Descrição
 
-Foram identificados vários problemas de apoio (melhorias) por parte de (a área de negócios/os programadores/tanto a área de negócios como os programadores).  Para implementar as melhorias, serão adotadas soluções prontas a utilizar; no entanto, para as integrar plenamente no sistema «Mojaloop» e dar resposta aos problemas identificados (melhorias), será necessária uma personalização adicional para cada uma das soluções integradas.  Entre os exemplos de subdomínios de problemas de suporte incluem-se a gestão de políticas de acesso, a elaboração de relatórios e a autorização (verificação do conteúdo das políticas de acesso).
+Foram identificados vários problemas de apoio (melhorias) por parte de (a área de negócios/os programadores/tanto a área de negócios como os programadores).  Para implementar as melhorias, serão adotadas soluções prontas a utilizar; no entanto, para as integrar plenamente no sistema Mojaloop e dar resposta aos problemas identificados (melhorias), será necessária uma personalização adicional para cada uma das soluções integradas.  Entre os exemplos de subdomínios de problemas de suporte incluem-se a gestão de políticas de acesso, a elaboração de relatórios e a autorização (verificação do conteúdo das políticas de acesso).
 
 #### Mapa de alto nível
 
@@ -63,7 +63,7 @@ Foram identificados vários problemas novos e não classificados (não pertencen
 ![New & Unclassified Problems](../../../../technical/reference-architecture/refarch/assets/ML2RA_in_RefArchOver_newUnclassified_Apr22c_1670.png)
 > Arquitetura de Referência (Mojaloop): Problemas novos e não classificados
 
-## Espaço de Soluções (_Descrição de alto nível e mapa contextual_)
+## Espaço da solução (_Descrição de alto nível e mapa de contextos_)
 
 #### Descrição
 
@@ -74,7 +74,7 @@ O Espaço de Soluções definido pela arquitetura DDD centra-se na forma como os
 ![Solution Space](../../../../technical/reference-architecture/refarch/assets/ML2RA_in_RefArchOver_SolutionSpace_Apr22a.png)
 > Arquitetura de Referência (Mojaloop): Espaço de Soluções
 
-### Língua Ubíqua
+### Linguagem ubíqua
 
 #### Descrição
 
@@ -86,30 +86,30 @@ Para obter informações e uma descrição de cada um dos termos linguísticos e
 
 ### Contextos delimitados
 
-Foram identificados e implementados os seguintes Contextos Delimitados na versão Mojaloop:
+Foram identificados e implementados os seguintes Contextos Delimitados no Mojaloop:
 
 > Esta é uma descrição de alto nível de cada um dos Contextos Delimitados que foram identificados e incluídos na Arquitetura de Referência Mojaloop. Segue-se uma visão mais detalhada na secção [Contextos Delimitados](../boundedContexts/index.md) deste documento.
 
 | Contexto Delimitado            | Objetivo                                                                                                                                                                         | Contexto Delimitado                                       | Objetivo                                                                                                                                                    |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Povoações                | Efetua liquidações Settlements<br/> Configura modelos de liquidação models<br/> Calcula liquidações                                                                                               | Gestão do ciclo de vida dos participantes                      | Onboarding<br/> Gestão do ciclo de vida dos participantes <br/> Self-service<br/> Interface de utilizador do self-service dos participantes                                |
-| Pesquisa e Identificação de Contas | Core<br/> Pesquisa/identificação de contas discovery<br/> Transações em massa transactions<br/> Gestão de identificadores duplicados management<br/> Ligações entre esquemas (incluindo liquidações) transfronteiriças | Contas e saldos                                   | Sistema de registo da atividade financeira e do saldo deDFSP participante                                                                                          |
-| Transferências e transações   | Processamento de transferências processing<br/> Verificação de liquidez para cada transferência transfer<br/> Transações em massa transactions<br/> Multimoeda, incluindo transações com vários passos                                              | Acordo (Cotação)                                   | Acordo /citação (base) <br/> Transações em massa <br/> Multimoeda, incluindo transações com vários saltos <br/> A aplicação das regras/padrões do scheme ocorre em cada BC |
-| Agendamento                 | Agendamento de eventos baseados no tempo com API chamadas (Core)                                                                                                                                | Notificações e alertas                                | Estado da notificação — tendo em conta a prioridade e o SLA (Núcleo) <br/> Gestão de acionamentos e alertas (Núcleo) <br/> Envio de notificações — tendo em conta a prioridade e o SLA (Genérico)     |
-| FSP APIs de interoperabilidade           | ISO Externo API (A granel; API, Ativação de callbacks (apenas transferências, ausente na situação atual)                                                                                            | Pagamentos iniciados por terceiros                        | PISP. Ligação de contas <br/>. Gestão do consentimento <br/>. Iniciação de pagamentos por terceiros (Core)                                                                      |
-| Terceiros API            |                                                                                                                                                                                 | PISP Mojaloop Externo API<br/> PISP ISO Externo API |                                                                                                                                                            |
+| Liquidações | Efetua liquidações<br/> Configura modelos de liquidação<br/> Calcula liquidações | Gestão do ciclo de vida do participante | Onboarding de participantes<br/> Gestão do ciclo de vida do participante<br/> Self-service do participante<br/> Interface de utilizador do self-service do participante |
+| Pesquisa e Descoberta de Contas | Oracle interno (core)<br/> Pesquisa/descoberta de contas<br/> Transações em massa<br/> Gestão de identificadores duplicados<br/> Ligações entre schemes (incl. liquidações) transfronteiriças | Contas e saldos | Sistema de registo da atividade financeira e do saldo dos participantes DFSP |
+| Transferências e transações   | Processamento de transferências<br/> Verificação de liquidez para cada transferência<br/> Transações em massa<br/> Multimoeda, incluindo transações com vários saltos | Acordo (Cotação) | Acordo/cotação (core)<br/> Transações em massa <br/> Multimoeda, incluindo transações com vários saltos <br/> A aplicação das regras/padrões do scheme ocorre em cada BC |
+| Agendamento                 | Agendamento de eventos baseados no tempo para chamadas à API (Core)                                                                                                                                | Notificações e alertas                                | Estado da notificação — tendo em conta a prioridade e o SLA (Núcleo) <br/> Gestão de acionamentos e alertas (Núcleo) <br/> Envio de notificações — tendo em conta a prioridade e o SLA (Genérico)     |
+| APIs de interoperabilidade de FSPs | API externa ISO (em massa; API, ativação de callbacks (apenas transferências, ausente no AS-IS) | Pagamentos iniciados por terceiros | Vinculação de contas PISP<br/> Gestão do consentimento<br/> Iniciação de pagamentos por terceiros (Core) |
+| API de terceiros | | API externa Mojaloop para PISPs<br/> API externa ISO para PISPs | |
 
-### Questões transversais
+### Preocupações transversais
 
-Foram identificadas as seguintes questões transversais no Mojaloop:
+Foram identificadas as seguintes preocupações transversais no Mojaloop:
 
-| Questão transversal BC                 | Objetivo                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| BC de preocupação transversal | Objetivo |
 | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AuthZ, AuthN e Gestão de Identidades BC | Gerir todos os aspetos relacionados com a autenticação (AuthN) e a autorização (AuthZ) de utilizadores e do sistema. As soluções previstas enquadram-se nas categorias «Genérica» e «De Apoio»                                                                                                                                                                                                                                                                        |
-| BC criptográfico                         | Gerir todos os serviços relacionados com a criptografia, incluindo os sistemas de gestão e armazenamento de chaves e certificados. As soluções previstas enquadram-se na categoria «Genérica».                                                                                                                                                                                                                                                                             |
-| Relatórios e Auditoria na Colúmbia Britânica                | Gerir todos os serviços de auditoria e elaboração de relatórios, incluindo relatórios de conformidade e garantia, registo forense de eventos e KMS, acesso e gestão de registos forenses de eventos, monitorização de processos e SLAs, bem como auditoria de sistemas. (Cada BC incluirá capacidade de auditoria. O BC de Relatórios e Auditoria conservará os registos de todos os BCs). As soluções previstas enquadrar-se-ão em todas as categorias do Espaço de Problemas: Essencial, de Apoio e Genérico.     |
-| Configuração da Plataforma (Negócios) BC     | Gerir o processo de gestão de regras/padrões do scheme (Nota: a aplicação das regras/padrões do scheme é mantida em cada BC), os padrões de transação exigidos pelo scheme, a gestão de aplicações e a segurança, a gestão de identidades e acessos (incluindo a gestão de utilizadores e equipas), a gestão do consentimento associado às operações comerciais API e a gestão das políticas de acesso. As soluções planeadas enquadrar-se-ão em todas as categorias do Espaço de Problemas: Essencial, de Apoio e Genérico |
-| Gestão da Plataforma Técnica BC         | Gerir a monitorização e a gestão da plataforma. As soluções previstas enquadram-se na categoria «Genérica».                                                                                                                                                                                                                                                                                                                                |
+| BC de AuthZ, AuthN e Gestão de Identidades | Gerir todos os aspetos relacionados com a autenticação (AuthN) e a autorização (AuthZ) de utilizadores e do sistema. As soluções previstas enquadram-se nas categorias Generic e Supporting                                                                                                                                                                                                                                                                        |
+| BC de Criptografia | Gerir todos os serviços relacionados com a criptografia, incluindo os sistemas de gestão e armazenamento de chaves e certificados. As soluções previstas enquadram-se na categoria Generic.                                                                                                                                                                                                                                                                             |
+| BC de Relatórios e Auditoria | Gerir todos os serviços de auditoria e elaboração de relatórios, incluindo relatórios de conformidade e garantia, registo forense de eventos e KMS, acesso e gestão de registos forenses de eventos, monitorização de processos e SLAs, bem como auditoria de sistemas. (Cada BC incluirá capacidade de auditoria. O BC de Relatórios e Auditoria conservará os registos de todos os BCs). As soluções previstas enquadrar-se-ão em todas as categorias do Espaço do Problema: Core, Supporting e Generic.     |
+| BC de Configuração da Plataforma (negócio) | Gerir o processo de gestão de regras/padrões do scheme (Nota: a aplicação das regras/padrões do scheme é mantida em cada BC), os padrões de transação exigidos pelo scheme, a gestão de aplicações e a segurança, a gestão de identidades e acessos (incluindo a gestão de utilizadores e equipas), a gestão do consentimento associada à API bizops e a gestão das políticas de acesso. As soluções planeadas enquadrar-se-ão em todas as categorias do Espaço do Problema: Core, Supporting e Generic |
+| BC de Gestão da Plataforma Técnica | Gerir a monitorização e a gestão da plataforma. As soluções previstas enquadram-se na categoria Generic.                                                                                                                                                                                                                                                                                                                                |
 
 <!-- Footnotes themselves at the bottom. -->
 <!--### Notes

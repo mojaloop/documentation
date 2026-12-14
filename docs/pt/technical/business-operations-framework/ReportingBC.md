@@ -2,12 +2,12 @@
 i18n_source_sha: 5b1eeff49b68fd6ccde57acc3fef0fce3896db40
 ---
 
-# Relatório sobre a implementação do contexto delimitado
+# Implementação do contexto delimitado de relatórios
 
 Um dos objetivos deste projeto da workstream consiste em proporcionar a capacidade de acompanhar uma transferência de ponta a ponta. A fim de concretizar este objetivo, parte do contexto delimitado (BC) de relatórios deverá ser desenvolvida em conformidade com a arquitetura de referência.
 
 
-## Visão geral do projeto
+## Visão geral da conceção
 
 Aqui está o projeto arquitetónico global.
 
@@ -19,13 +19,13 @@ Existem duas bases de dados fundamentais para a elaboração de relatórios:
 1. **Base de dados de relatórios** 
 A base de dados de relatórios é uma base de dados relacional que mantém um registo do estado mais recente dos Mojaloop objetos e os disponibiliza através de uma interface de consulta eficiente. \
 \
-Na implementação deste esforço da workstream, será utilizada uma réplica dedicada da base de dados do Central Ledger para a elaboração de relatórios. Isto não se enquadra totalmente no modelo arquitetónico, uma vez que uma base de dados pertencente ao contexto delimitado de relatórios não deve ter dependências externas. Uma réplica da base de dados do Central Ledger depende do esquema do Central Ledger e, por conseguinte, apresenta uma dependência externa. 
+Na implementação deste esforço da workstream, será utilizada uma réplica dedicada da base de dados do Central Ledger para a elaboração de relatórios. Isto não se enquadra totalmente no modelo arquitetónico, uma vez que uma base de dados pertencente ao contexto delimitado de relatórios não deve ter dependências externas. Uma réplica da base de dados do Central Ledger depende do schema do Central Ledger e, por conseguinte, apresenta uma dependência externa. 
 ::: aviso Dívida Técnica
 Isto deve ser reconhecido como **dívida técnica** que deverá ser liquidada à medida que a arquitetura de referência for sendo construída. 
 :::
 Existem duas abordagens que podem ser adotadas para liquidar esta dívida técnica:
-  - Alterar a chamada à réplica para uma função de **sincronização de dados unidirecional**, o que desacoplaria os esquemas das duas bases de dados.
-  - Recriar uma **base de dados relacional** com um novo design, que seja atualizada com base nos tópicos «Kafka» subscritos.
+  - Alterar a chamada à réplica para uma função de **sincronização de dados unidirecional**, o que desacoplaria os schemas das duas bases de dados.
+  - Recriar uma **base de dados relacional** com um novo design, que seja atualizada com base nos tópicos Kafka subscritos.
 
 A melhor abordagem dependerá do estado da versão atual Mojaloop no momento em que esta dívida for liquidada. \
 \
@@ -41,7 +41,7 @@ Atualmente, apenas os dados necessários para permitir o rastreio de ponta a pon
 
 Embora o contexto delimitado se refira à elaboração de relatórios e à auditoria, este projeto apenas começa a abordar a parte da definição relativa à elaboração de relatórios. A conceção atual é independente de outros contextos delimitados, o que está em conformidade com a arquitetura de referência. 
 
-(Não existe uma separação total, uma vez que o atual projeto utiliza uma réplica da base de dados como base de dados de relatórios. A dívida técnica e os próximos passos para resolver esta situação estão descritos acima.)
+(Não existe uma separação total, uma vez que o atual projeto utiliza uma réplica da base de dados como base de dados de relatórios. A dívida técnica e os PRsóximos passos para resolver esta situação estão descritos acima.)
 
 
 É importante ter em conta a forma como este contexto delimitado irá evoluir à medida que for sendo implementada uma parte cada vez maior do projeto da arquitetura de referência.
@@ -76,13 +76,13 @@ A fim de acompanhar eficazmente uma transferência de ponta a ponta, foram defin
 
 | Número de transferências por código de erro  |
 
-| Número de transferências por pagador DFSP |
+| Número de transferências por DFSP pagador |
 
-| Número de transferências por beneficiário DFSP |
+| Número de transferências por DFSP beneficiário |
 
-| Montante da transferência por moeda por pagador DFSP |
+| Montante da transferência por moeda por DFSP pagador |
 
-| Montante da transferência por moeda por beneficiário DFSP |
+| Montante da transferência por moeda por DFSP beneficiário |
 
 :::::::::
 
@@ -141,13 +141,13 @@ A fim de acompanhar eficazmente uma transferência de ponta a ponta, foram defin
 
 | Montante | O montante da transferência |
 
-| Pagador DFSP  | |
+| DFSP pagador  | |
 
 | Tipo de identificação do pagador  | |
 
 | Pagador | |
 
-| Beneficiário DFSP | |
+| DFSP beneficiário | |
 
 | Tipo de identificação do beneficiário | |
 
@@ -196,9 +196,9 @@ A fim de acompanhar eficazmente uma transferência de ponta a ponta, foram defin
 
 | Dados do pagador | O identificador único do pagador (normalmente, um MSISDN, ou seja, um número de telemóvel) |
 
-| Pagador DFSP | |
+| DFSP pagador | |
 
-| Beneficiário DFSP | |
+| DFSP beneficiário | |
 
 | Beneficiário | |
 
@@ -226,7 +226,7 @@ A fim de acompanhar eficazmente uma transferência de ponta a ponta, foram defin
 
 | TransferID | |
 
-| ID da citação | |
+| QuoteID | |
 
 | Página inicial - ID de transferência | |
 
@@ -246,7 +246,7 @@ A fim de acompanhar eficazmente uma transferência de ponta a ponta, foram defin
 
 :::::::::
 
-## Fluxo de trabalho empresarial
+## Fluxo de trabalho de negócio
 
 Apresentamos aqui um fluxo de trabalho empresarial que descreve a forma como os casos de uso são acionados.
 
@@ -254,11 +254,11 @@ Apresentamos aqui um fluxo de trabalho empresarial que descreve a forma como os 
 
 ## Ferramentas selecionadas
 
-### Base de dados de eventos: MongoDB
+### Repositório de dados de eventos: MongoDB
 
 A base de dados MongoDB foi escolhida porque:
 
-   - O MongoDB é atualmente utilizado e deployado em Mojaloop e constitui uma ferramenta de código aberto reconhecida que, opcionalmente, conta com empresas de referência capazes de prestar apoio empresarial, caso tal seja necessário.
+   - O MongoDB é atualmente utilizado no Mojaloop, com deployment feito, e constitui uma ferramenta de código aberto reconhecida que, opcionalmente, conta com empresas de referência capazes de prestar apoio empresarial, caso tal seja necessário.
 
    - O MongoDB irá satisfazer os nossos requisitos para este projeto.
 
@@ -267,10 +267,10 @@ A base de dados MongoDB foi escolhida porque:
 
 ### API: GraphQL
 
-Para além do sistema de relatórios existente API, será também realizado o deployment de um GraphQL API. Este novo API contará com a funcionalidade adicional de poder aceder à base de dados de relatórios de eventos, quer como dados complementares, quer como dados de consulta autónomos. 
+Para além da API de relatórios existente, será também feito o deployment de uma API GraphQL. Esta nova API contará com a funcionalidade adicional de poder aceder à base de dados de relatórios de eventos, quer como dados complementares, quer como dados de consulta autónomos. 
 
 
-A implementação do GraphQL API foi adicionada pelas seguintes razões:
+A implementação da API GraphQL foi adicionada pelas seguintes razões:
    - Uma implementação mais natural da modelação RBAC
    - Maior facilidade para combinar dados de diferentes fontes num único recurso
    - A implementação da solução de relatórios existente resultava em instruções SQL muito complexas, cuja criação e manutenção exigiam conhecimentos especializados. A divisão dos dados num recurso mais natural e na subsequente instrução SQL simplifica tanto a instrução SQL como a utilização desse recurso.
@@ -283,20 +283,20 @@ A implementação do GraphQL API foi adicionada pelas seguintes razões:
    - Combinação de fontes de dados numa única consulta (por exemplo, MySQL com o MongoDB)
    - Não é necessário recorrer a recuperações aninhadas
    - Não é necessário recorrer a múltiplas recuperações
-   - Não é necessário utilizar a versão API. A versão API permite naturalmente a compatibilidade retroativa entre versões. 
-   - Autodocumentação API
+   - Não é necessário utilizar a versãa API. A versãa API permite naturalmente a compatibilidade retroativa entre versões. 
+   - Autodocumentaçãa API
 
 **Introdução de uma nova tecnologia**
-A introdução de uma nova tecnologia na comunidade acarreta, de facto, alguns riscos e a necessidade de aprender e manter essa nova tecnologia. Foi feita uma tentativa para reduzir o impacto desta situação através da implementação do API, utilizando uma abordagem genérica ou baseada em modelos, minimizando assim os conhecimentos de GraphQL necessários para a implementação. Além disso, foi fornecido um exemplo de consulta GraphQL.
+A introdução de uma nova tecnologia na comunidade acarreta, de facto, alguns riscos e a necessidade de aprender e manter essa nova tecnologia. Foi feita uma tentativa para reduzir o impacto desta situação através da implementação da API com uma abordagem genérica ou baseada em modelos, minimizando assim os conhecimentos de GraphQL necessários para a implementação. Além disso, foi fornecido um exemplo de consulta GraphQL.
 
 A atual implementação do GraphQL é fácil de utilizar para os programadores.
 
 **Implementação de relatórios REST**
-Existe uma REST implementação de relatórios API que foi doada à Mojaloop comunidade. É possível implementar esta funcionalidade em paralelo com a implementação GraphQL API, caso tal se revele necessário.
+Existe uma REST implementação de relatórios API que foi doada à Mojaloop comunidade. É possível implementar esta funcionalidade em paralelo com a implementaçãa API GraphQL, caso tal se revele necessário.
 
-### GraphQL API — explicação sobre a implementação de recursos genéricos
+### API GraphQL - explicação da implementação de recursos genéricos
 
-No cerne da implementação deste contexto delimitado encontra-se uma implementação genérica que associa um repositório de dados de relatórios e uma consulta a um recurso de dados GraphQL que possui a sua própria autorização RBAC. Ou seja, é possível adicionar um novo recurso personalizado a este «API» procedendo da seguinte forma:
+No cerne da implementação deste contexto delimitado encontra-se uma implementação genérica que associa um repositório de dados de relatórios e uma consulta a um recurso de dados GraphQL que possui a sua própria autorização RBAC. Ou seja, é possível adicionar um novo recurso personalizado a esta API procedendo da seguinte forma:
 
 
 1. Definir o tipo de armazenamento de dados
@@ -349,7 +349,7 @@ O objetivo do repositório de dados de eventos é proporcionar um armazenamento 
 
 Para alcançar este objetivo com o mínimo de alterações na estrutura da mensagem original, decidiu-se processar a mensagem em categorias e armazenar essas categorias como metadados adicionais no interior da mensagem, os quais podem ser consultados posteriormente. As mensagens que não se enquadram nessas categorias não são armazenadas e, por conseguinte, são filtradas.
 
-Eis um exemplo dos metadados que são adicionados à mensagem «JSON»:
+Eis um exemplo dos metadados que são adicionados à mensagem JSON:
 
 ```json{7-12}
 {
@@ -368,17 +368,17 @@ Eis um exemplo dos metadados que são adicionados à mensagem «JSON»:
     }
 }
 ```
-Em que «`"eventType"`» pode ser um dos seguintes:
+Em que `"eventType"` pode ser um dos seguintes:
 :::::: col-wrapper
 ::: col-third
 :::
 
 ::: col-third
 
-| tipo de evento    |
+| eventType |
 
 | ------- |
-|Citação |
+|Cotação |
 
 |Transferência |
 
@@ -411,7 +411,7 @@ Apenas Kafka mensagens do tipo `'audit'` serão consideradas para gravação, ou
 :::
 :::::::::
 
-## Mensagens de «transferência» que se encontram armazenadas
+## Mensagens de «transferência» que são armazenadas
 
 **ml-api-adapter**
 
@@ -432,7 +432,7 @@ Apenas Kafka mensagens do tipo `'audit'` serão consideradas para gravação, ou
 
 :::::::::
 
-## Mensagens «citando» que estão armazenadas
+## Mensagens de «cotação» que são armazenadas
 
 **quoting-service**
 :::::: col-wrapper
@@ -503,7 +503,7 @@ Apenas Kafka mensagens do tipo `'audit'` serão consideradas para gravação, ou
 :::
 :::::::::
 
-## Mensagens de «liquidação» que se encontram armazenadas
+## Mensagens de «liquidação» que são armazenadas
 
 **central-settlement**
 :::::: col-wrapper
@@ -535,7 +535,7 @@ Apenas Kafka mensagens do tipo `'audit'` serão consideradas para gravação, ou
 
 | createSettlement |
 
-| fecharJanelaDeLiquidação |
+| closeSettlementWindow |
 
 | ... |
 :::
@@ -554,11 +554,11 @@ Apenas Kafka mensagens do tipo `'audit'` serão consideradas para gravação, ou
 | ---- | 
 | ParticipantsErrorByIDPut |
 
-| ParticipantesPorID |
+| ParticipantsByIDPut |
 
-| Erros dos participantes por tipo e ID |
+| ParticipantsErrorByTypeAndIDPut |
 
-| Erros dos participantes por tipo de sub-ID e IDPut |
+| ParticipantsErrorBySubIdTypeAndIDPut |
 
 | ParticipantsSubIdByTypeAndIDGet |
 
@@ -570,25 +570,25 @@ Apenas Kafka mensagens do tipo `'audit'` serão consideradas para gravação, ou
 
 | ParticipantsByTypeAndIDGet |
 
-| ParticipantesPorTipoEID |
+| ParticipantsByTypeAndIDPut |
 
-| ParticipantesPorIDeTipoPublicação |
+| ParticipantsByIDAndTypePost |
 
-| Eliminar participantes por tipo e ID |
+| ParticipantsByTypeAndIDDelete |
 
-| Publicações dos participantes |
+| ParticipantsPost |
 
 | PartiesByTypeAndIDGet |
 
 | PartiesByTypeAndIDPut |
 
-| Erros de Partes por Tipo e ID |
+| PartiesErrorByTypeAndIDPut |
 
 | PartiesBySubIdTypeAndIDGet |
 
 | PartiesSubIdByTypeAndIDPut |
 
-| Erro de Partes por SubIdType e IDPut |
+| PartiesErrorBySubIdTypeAndIDPut |
 
 :::
 
@@ -612,7 +612,7 @@ Apenas Kafka mensagens do tipo `'audit'` serão consideradas para gravação, ou
 | metadata.trace.service |
 
 | ---- |
-| participantes da publicação |
+| postParticipants |
 
 | getPartiesByTypeAndID |
 
@@ -641,7 +641,7 @@ Apenas Kafka mensagens do tipo `'audit'` serão consideradas para gravação, ou
 | ----- |
 | forwardAuthorizationMessage |
 
-| erro de autorização de reencaminhamento |
+| forwardAuthorizationError |
 
 | ... |
 :::
@@ -652,7 +652,7 @@ Apenas Kafka mensagens do tipo `'audit'` serão consideradas para gravação, ou
 
 #### Explorador Kafka
 
-O software [«kowl»](https://github.com/cloudhut/kowl), da cloudhut, é uma ferramenta útil para explorar todas as Kafka mensagens num Mojaloop cluster. Podemos deployá-lo no mesmo namespace que os Mojaloop serviços principais.
+O software [«kowl»](https://github.com/cloudhut/kowl), da cloudhut, é uma ferramenta útil para explorar todas as mensagens do Kafka num cluster Mojaloop. Pode fazer-se o seu deploy no mesmo namespace que os serviços nucleares do Mojaloop.
 
 
 O ficheiro de valores personalizados para o deployment do OSS encontra-se neste [repository](https://github.com/mojaloop/deploy-config/tree/deploy/PI15.2/mojaloop/kowl-kafka-ui).
@@ -670,15 +670,15 @@ Abra o ficheiro URL, cuja configuração se encontra na secção `ingress` do fi
 **Personalização adicional**
 Para obter informações sobre como adicionar mais personalizações, consulte a [configuração de referência](https://github.com/cloudhut/kowl/blob/master/docs/config/kowl.yaml)] fornecida pela cloudhut.
 
-#### Percurso ideal do TTK
+#### Golden path do TTK
 
-Os casos de teste do «golden path» do TTK foram concebidos para explorar todos os resultados de teste possíveis aquando do envio de transferências. Trata-se, portanto, de uma ferramenta importante que pode ser utilizada para verificar se a funcionalidade está preparada para todas as eventualidades. Ou seja, podemos utilizar o TTK integrado para executar diferentes casos de teste, tais como o «happy path» P2P, cenários negativos, casos de uso relacionados com a liquidação, entre outros.
+Os casos de teste do «golden path» do TTK foram concebidos para explorar todos os resultados de teste possíveis aquando do envio de transferências. Trata-se, portanto, de uma ferramenta importante que pode ser utilizada para verificar se a funcionalidade está preparada para todas as eventualidades. Ou seja, podemos utilizar o TTK integrado para executar diferentes casos de teste, tais como o happy path P2P, cenários negativos, casos de uso relacionados com a liquidação, entre outros.
 
 
 ## Serviço de processamento de eventos
 
 
-O serviço de processamento de eventos é responsável por subscrever Kafka tópicos e filtrar os eventos por tipo de evento. O tipo de evento divide-se, por sua vez, em várias partes, dependendo do serviço a partir do qual os eventos foram produzidos. Os eventos filtrados serão então processados em função do contexto da estrutura do evento, e serão criados metadados de relatório.
+O serviço de processamento de eventos é responsável por subscrever tópicos do Kafka e filtrar os eventos por tipo de evento. O tipo de evento divide-se, por sua vez, em várias partes, dependendo do serviço a partir do qual os eventos foram produzidos. Os eventos filtrados serão então processados em função do contexto da estrutura do evento, e serão criados metadados de relatório.
 
 Exemplo:
 
@@ -700,10 +700,10 @@ Exemplo:
 }
 ```
 
-| tipo de evento	| Origem do evento |
+| eventType | Origem do evento |
 | ------- | ------- |
-| Citação | quoting-service |
+| Cotação | quoting-service |
 | Transferência | ml-api-adapter |
 | Liquidação	| central-settlement |
 
-O serviço de processamento de eventos subscreve o fluxo de eventos «Kafka» para criar um repositório relacionado com a transferência de eventos, que pode ser consultado através do fluxo operacional «API». Isto está em conformidade com a arquitetura de referência.
+O serviço de processamento de eventos subscreve o fluxo de eventos Kafka para criar um repositório relacionado com a transferência de eventos, que pode ser consultado através do fluxo operacional API. Isto está em conformidade com a arquitetura de referência.

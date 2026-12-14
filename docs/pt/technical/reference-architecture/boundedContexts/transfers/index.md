@@ -2,7 +2,7 @@
 i18n_source_sha: cb839102af606813b475f0d995b237c18e15e862
 ---
 
-# Transferências BC
+# BC de Transferências
 
 O Centro de Operações de Transferências (Transfers BC) é responsável pela coordenação dos pedidos de transferência. Trabalha em conjunto com vários outros Centros de Operações (BCs), nomeadamente os Centros de Liquidações, de Programação, de Gestão do Ciclo de Vida dos Participantes, de Contas e Saldos e o FSPIOP.
 
@@ -13,7 +13,7 @@ Os termos seguintes são utilizados neste BC, também conhecido como domínio.
 | Termo | Descrição |
 |---|---|
 | **Contas** | Refere-se às contas utilizadas em todas as operações de transferência. São utilizadas para registar posições de crédito e débito, quer de forma temporária, no caso das contas destinadas a fins de transferência, quer de forma permanente, no caso das atualizações finais de transferência nas contas dos participantes. |
-| **Participante/Ator** | Refere-se normalmente a DFSP partes (pagador/beneficiário) que utilizam Mojaloop. |
+| **Participante/Ator** | Refere-se normalmente às partes pagador/beneficiário do DFSP que utilizam o Mojaloop. |
 | **IGS** | Método de liquidação de transferências — Liquidação Bruta Imediata. Este processo é normalmente utilizado em ambientes de elevado volume, como o retalho, e é aplicado a contas individuais e partilhadas. Em ambientes de contas partilhadas, o sistema tem a capacidade de atualizar os saldos dos participantes, atualizando o valor proporcional da participação de cada participante no total dos fundos disponíveis na conta |
 | **DNS** | Método de liquidação de transferências — Liquidação Líquida Diferida. Este processo é frequentemente utilizado em ambientes em que um grupo de participantes realiza uma única transferência que requer a liquidação a todos os participantes. Um exemplo típico poderá incluir um cenário em que as matérias-primas são vendidas pelo Participante A ao Participante B para a fabricação de um produto acabado, o qual é posteriormente vendido pelo Participante B de volta ao Participante A. O switch calcula o valor proporcional a que cada participante da transação tem direito e liquida esse montante quando a janela de liquidação encerra. |
 
@@ -46,7 +46,7 @@ O fluxo de trabalho proporcionado por esta UC permite que o BC efetue uma transf
 ![Use Case - Perform Transfer with Payee Confirmation](../../../../../technical/reference-architecture/boundedContexts/transfers/assets/ML2RA_Trf_ucPerformTrfPayeeConfirm_Mar22a-P1-2.png)
 >Diagrama de fluxo de trabalho da UC: Efetuar transferência com confirmação do beneficiário
 
-### Transferência de consulta (GET)
+### Consultar (GET) transferência
 
 #### Descrição
 
@@ -57,7 +57,7 @@ O fluxo de trabalho proporcionado por esta UC permite ao BC implementar um méto
 ![Use Case - Query (GET) Transfer](../../../../../technical/reference-architecture/boundedContexts/transfers/assets/ML2RA_Trf_ucQueryTrfGET_Mar22a.png)
 >Diagrama de fluxo da UC: Transferência de consulta (GET)
 
-### Efetuar transferência - Duplicar POST (Reenviar)
+### Efetuar transferência - POST duplicado (reenviar)
 
 #### Descrição
 
@@ -68,7 +68,7 @@ O fluxo de trabalho proporcionado por esta UC permite ao BC implementar um méto
 ![Use Case - Perform Transfer - Duplicate POST (Resend)](../../../../../technical/reference-architecture/boundedContexts/transfers/assets/ML2RA_Trf_ucPerformTrfDuplicPostResend_Mar22a.png)
 >Diagrama de fluxo de trabalho da UC: Efetuar transferência - Duplicar POST (reenviar)
 
-### Efetuar transferência - POST duplicado (Ignorar)
+### Efetuar transferência - POST duplicado (ignorar)
 
 #### Descrição
 
@@ -79,9 +79,9 @@ O fluxo de trabalho proporcionado por esta UC permite ao BC implementar um méto
 ![Use Case - Perform Transfer - Duplicate POST (Ignore)](../../../../../technical/reference-architecture/boundedContexts/transfers/assets/ML2RA_Trf_ucPerformTrfDuplicPostIgnor_Mar22a.png)
 >Diagrama de fluxo de trabalho da UC: Efetuar transferência - Duplicar POST (Ignorar)
 
-## Variações dos casos de uso fora do percurso ideal
+## Variações dos casos de uso fora do Happy Path
 
-### Efetuar transferência - O FSP do beneficiário rejeita a transferência
+### Efetuar transferência - O FSP beneficiário rejeita a transferência
 
 #### Descrição
 
@@ -92,18 +92,18 @@ O fluxo de trabalho proporcionado por esta UC permite ao BC implementar um proce
 ![Use Case - Perform Transfer - PayeeFSP Rejects Transfer](../../../../../technical/reference-architecture/boundedContexts/transfers/assets/ML2RA_Trf_ucPerformTrfPayeeFspReject_Mar22a.png)
 >Diagrama de fluxo de trabalho da UC: Efetuar transferência — O PayeeFSP rejeita a transferência
 
-### Executar transferência - Tempo limite (Preparação)
+### Efetuar transferência - Timeout (Prepare)
 
 #### Descrição
 
-O fluxo de trabalho proporcionado por esta UC permite que o BC aplique um método para encerrar um pedido de «Transferência Prepare» sempre que seja excedido um limite de tempo de espera.
+O fluxo de trabalho proporcionado por esta UC permite que o BC aplique um método para encerrar um pedido Transfer Prepare sempre que seja excedido um limite de tempo de espera.
 
 #### Diagrama de fluxo
 
 ![Use Case - Perform Transfer - Timeout (Prepare)](../../../../../technical/reference-architecture/boundedContexts/transfers/assets/ML2RA_Trf_ucPerformTrfTimeoutPrepare_Mar22a.png)
 >Diagrama de fluxo de trabalho da UC: Efetuar transferência - Tempo limite (Preparação)
 
-### Executar transferência - Tempo limite (pré-confirmada)
+### Efetuar transferência - Timeout (pré-Commit)
 
 #### Descrição
 
@@ -114,7 +114,7 @@ O fluxo de trabalho proporcionado por esta UC permite que o BC implemente um mé
 ![Use Case - Perform Transfer - Timeout (Pre-Committed)](../../../../../technical/reference-architecture/boundedContexts/transfers/assets/ML2RA_Trf_ucPerformTrfTimeoutPreCommit_Mar22b-P1-2.png)
 >Diagrama de fluxo de trabalho da UC: Efetuar transferência - Tempo limite (pré-confirmado)
 
-### Executar transferência - Tempo limite (após a confirmação)
+### Efetuar transferência - Timeout (pós-Commit)
 
 #### Descrição
 
@@ -125,7 +125,7 @@ O fluxo de trabalho proporcionado por esta UC permite que o BC implemente um mé
 ![Use Case - Perform Transfer - Timeout (Post-Committed)](../../../../../technical/reference-architecture/boundedContexts/transfers/assets/ML2RA_Trf_ucPerformTrfTimeoutPostCommit_Mar22a.png)
 >Diagrama de fluxo de trabalho da UC: Efetuar transferência - Tempo limite (após a confirmação)
 
-### Efetuar transferência - Duplicar POST (sem correspondências)
+### Efetuar transferência - POST duplicado (sem correspondência)
 
 #### Descrição
 
@@ -136,7 +136,7 @@ O fluxo de trabalho proporcionado por esta UC permite que o BC implemente um mé
 ![Use Case - Perform Transfer - Duplicate POST (None Matching)](../../../../../technical/reference-architecture/boundedContexts/transfers/assets/ML2RA_Trf_ucPerformTrfTimeoutDuplicPostNoMatch_Mar22a.png)
 >Diagrama de fluxo de trabalho da UC: Efetuar transferência - Duplicar POST (sem correspondências)
 
-### Efetuar transferência - Pagador FSP: liquidez insuficiente
+### Efetuar transferência - Liquidez insuficiente do FSP pagador
 
 #### Descrição
 
@@ -144,10 +144,10 @@ O fluxo de trabalho proporcionado por esta UC permite ao BC implementar um méto
 
 #### Diagrama de fluxo
 
-![Use Case - Perform Transfer - Payer FSP Insufficient Liquidity](../../../../../technical/reference-architecture/boundedContexts/transfers/assets/ML2RA_Trf_ucPayerFspInsufficientLiquid_Mar22a.png)
->Diagrama de fluxo de trabalho da UC: Efetuar transferência — Pagador FSP: liquidez insuficiente
+![Use Case - Perform Transfer - FSP pagador Insufficient Liquidity](../../../../../technical/reference-architecture/boundedContexts/transfers/assets/ML2RA_Trf_ucPayerFspInsufficientLiquid_Mar22a.png)
+>Diagrama de fluxo de trabalho da UC: Efetuar transferência — FSP pagador: liquidez insuficiente
 
-### Executar transferência - Falha na validação da preparação da transferência (participante pagador inválido)
+### Efetuar transferência - Falha na validação do Transfer Prepare (participante pagador inválido)
 
 #### Descrição
 
@@ -158,7 +158,7 @@ O fluxo de trabalho disponibilizado por esta UC permite ao BC implementar um mé
 ![Use Case - Perform Transfer - Transfer Prepare Validation Failure (Invalid Payer Participant)](../../../../../technical/reference-architecture/boundedContexts/transfers/assets/ML2RA_Trf_ucTransferPrepValidationFail-InvalidPayer_Mar22a.png)
 >Diagrama de fluxo de trabalho da UC: Executar transferência - Falha na validação da preparação da transferência (participante do pagador inválido)
 
-### Executar transferência - Falha na validação da preparação da transferência (participante beneficiário inválido)
+### Efetuar transferência - Falha na validação do Transfer Prepare (participante beneficiário inválido)
 
 #### Descrição
 
@@ -169,7 +169,7 @@ O fluxo de trabalho proporcionado por esta UC permite ao BC implementar um méto
 ![Use Case - Perform Transfer - Transfer Prepare Validation Failure (Invalid Payee Participant)](../../../../../technical/reference-architecture/boundedContexts/transfers/assets/ML2RA_Trf_ucTransferPrepValidationFail-InvalidPayee_Mar22a.png)
 >Diagrama de fluxo de trabalho da UC: Executar transferência - Falha na validação da preparação da transferência (participante beneficiário inválido)
 
-### Transferência de consulta (GET) — Falha na validação (participante pagador inválido)
+### Consultar (GET) transferência - Falha na validação (participante pagador inválido)
 
 #### Descrição
 
@@ -180,7 +180,7 @@ O fluxo de trabalho proporcionado por esta UC permite ao BC implementar um méto
 ![Use Case - Query (GET) Transfer - Validation Failure (Invalid Payer Participant)]()
 > Diagrama UC a confirmar -->
 
-### Transferência de consulta (GET) — Falha na validação (participante beneficiário inválido)
+### Consultar (GET) transferência - Falha na validação (participante beneficiário inválido)
 
 #### Descrição
 
@@ -191,7 +191,7 @@ O fluxo de trabalho proporcionado por esta UC permite ao BC implementar um méto
 ![Use Case - Query (GET) Transfer - Validation Failure (Invalid Payee Participant)]() 
 > Diagrama UC a confirmar -->
 
-### Transferência de consulta (GET) — Falha na validação (identificador da transferência não encontrado)
+### Consultar (GET) transferência - Falha na validação (identificador da transferência não encontrado)
 
 #### Descrição
 
@@ -219,23 +219,23 @@ O Mojaloop utiliza dois modelos canónicos para gerir as transferências de fund
       * Contas
         * Débito
           * accountId
-          * tipo de conta
-          * moeda
+          * accountType
+          * currency
         * Crédito
           * accountId
-          * tipo de conta
-          * moeda
+          * accountType
+          * currency
     * Beneficiário
       * ParticipantId
       * Contas
         * Débito
           * accountId
-          * tipo de conta
-          * moeda
+          * accountType
+          * currency
         * Crédito
           * accountId
-          * tipo de conta
-          * moeda
+          * accountType
+          * currency
   * Montante (Montante para a transferência)
     * valor (número)
     * moeda (código ISO da moeda)
@@ -243,7 +243,7 @@ O Mojaloop utiliza dois modelos canónicos para gerir as transferências de fund
   * ilpPacket
   * Extensões
 
-### Modelo canónico global
+### Modelo canónico de transferências em massa
 
 * Transferências
   * bulkId
@@ -253,7 +253,7 @@ O Mojaloop utiliza dois modelos canónicos para gerir as transferências de fund
 
 ## Considerações finais
 
-* Não deve ser permitido que o pagador FSP interrompa unilateralmente uma transferência por expiração do prazo (independentemente do seu prazo de validade), devendo, em vez disso, respeitar as decisões do switch relativas à expiração do prazo.
+* Não deve ser permitido que o FSP pagador interrompa unilateralmente uma transferência por expiração do prazo (independentemente do seu prazo de validade), devendo, em vez disso, respeitar as decisões do switch relativas à expiração do prazo.
 * A validação das condições criptográficas e do seu cumprimento seria gerida pelo Transfers BC, uma vez que se trata de uma componente fundamental do processo de «transferência» (ou seja: a função não é específica da linguagem FSPIOP)
 * O BC de Transferências aplicará o mesmo padrão de validação que o BC de Cotações e Partes para validar os participantes, a fim de determinar a capacidade de uma Conta para efetuar transações ou se um participante está definido como mutuamente exclusivo.
 * O Transfers BC é a única «fonte de verdade» para todas as transferências, sendo, por conseguinte, responsável por manter o(s) estado(s) das transferências.
@@ -262,4 +262,4 @@ O Mojaloop utiliza dois modelos canónicos para gerir as transferências de fund
 <!-- Footnotes themselves at the bottom. -->
 <!--## Notes -->
 
-[^1]: Interfaces comuns: [Mojaloop Lista de interfaces comuns](../../commonInterfaces.md)
+[^1]: Interfaces comuns: [Lista de Interfaces Comuns do Mojaloop](../../commonInterfaces.md)

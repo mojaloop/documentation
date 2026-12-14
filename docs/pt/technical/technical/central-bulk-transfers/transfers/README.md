@@ -2,7 +2,7 @@
 i18n_source_sha: 36adeecc54ff532fd45dc4f70948198110d67be2
 ---
 
-# Mojaloop Operações de transferência em massa
+# Operações de transferências em massa do Mojaloop
 
 Processos operacionais que constituem o núcleo do processo operacional de transferência;
 

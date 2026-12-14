@@ -2,7 +2,7 @@
 i18n_source_sha: 68642b23fc4cc09a86395b261ad23e44f575b5c2
 ---
 
-# Segurança BC
+# BC de Segurança
 
 ## Visão geral
 
@@ -14,7 +14,7 @@ Termos com um significado específico e geralmente aceite no âmbito do Contexto
 
 | Módulo | Descrição |
 |---|---|
-| **Prestadores de serviços de criptomoedas** | Adaptador que prestará serviços criptográficos e serviços de gestão de chaves |
+| **Fornecedores de serviços criptográficos (Crypto providers)** | Adaptador que prestará serviços criptográficos e serviços de gestão de chaves |
 | **IAM** | Gestão de Identidade e Acesso. Adaptador que prestará serviços de gestão de utilizadores, menus, perfis, funções e permissões.  |
 | **AuthN** | Módulo de autenticação. Requer o nome de utilizador e a palavra-passe e devolve um token JWT  |
 | **AuthZ** | Módulo de autorização. Requer JWT e um certificado (chave pública). Verifica JWT FUNÇÕES e a assinatura  |
@@ -23,7 +23,7 @@ Termos com um significado específico e geralmente aceite no âmbito do Contexto
 
 ## Casos de uso
 
-### Início de sessão de utilizador/operador do BC (Autenticação)
+### Início de sessão de utilizador/operador no BC (AuthN)
 
 #### Descrição
 
@@ -34,19 +34,19 @@ A função de início de sessão requer que o ID do utilizador e uma chave secre
 ![Use Case - BC User / Operator Login (AuthN)](../../../../../technical/reference-architecture/boundedContexts/security/assets/ML2RA_SecAuth-ucUserOpsLogin(AuthN)_Apr22_1829.png)
 > Diagrama de fluxo de trabalho da UC: Início de sessão do utilizador/operador BC (AuthN)
 
-### Modelo de Autorização BC (AuthZ)
+### Modelo de autorização do BC (AuthZ)
 
 #### Descrição
 
-O IAM irá fornecer associações entre utilizadores/grupos, funções e privilégios. Cada BC terá também uma lista de funções relacionadas. Quando uma função ou microsserviço API
-é chamado, a assinatura JWT é verificada utilizando a chave pública e a função indicada em JWT é comparada com a função associada ao BC. Se a verificação da assinatura e da função forem bem-sucedidas, a função ou microsserviço API é executado.
+O IAM irá fornecer associações entre utilizadores/grupos, funções e privilégios. Cada BC terá também uma lista de funções relacionadas. Quando uma função ou microsserviça API
+é chamado, a assinatura JWT é verificada utilizando a chave pública e a função indicada em JWT é comparada com a função associada ao BC. Se a verificação da assinatura e da função forem bem-sucedidas, a função ou microsserviça API é executado.
 
 #### Diagrama de fluxo
 
 ![Use Case - BC Authorization Model (AuthZ)](../../../../../technical/reference-architecture/boundedContexts/security/assets/ML2RA_SecAuth-ucAuthModel_Apr22_1829.png)
 > Diagrama de fluxo de trabalho da UC: Modelo de autorização BC (AuthZ)
 
-### BC Bootstrap
+### Bootstrap do BC
 
 #### Descrição
 
@@ -57,7 +57,7 @@ Na fase de inicialização, o BC enviará a lista de privilégios possíveis. Is
 ![Use Case - BC Bootstrap](../../../../../technical/reference-architecture/boundedContexts/security/assets/ML2RA_SecAuth-ucBcBootstrap-OncePerNewVer_Apr22_1829.png)
 > Diagrama de fluxo de trabalho da UC: BC Bootstrap
 
-### BC Startup
+### Arranque do BC
 
 #### Descrição
 
@@ -94,6 +94,5 @@ Para utilizar o token de acesso, o cliente deve definir o cabeçalho «Authoriza
 <!-- Footnotes themselves at the bottom. -->
 <!--## Notes
 
-[^1]: Interfaces comuns: [Mojaloop
-Lista de interfaces comuns](../../commonInterfaces.md)
+[^1]: Interfaces comuns: [Lista de Interfaces Comuns do Mojaloop](../../commonInterfaces.md)
 -->

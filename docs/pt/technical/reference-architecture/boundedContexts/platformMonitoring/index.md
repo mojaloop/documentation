@@ -2,7 +2,7 @@
 i18n_source_sha: 1fa059c566d847d7d578ea3dca5ffeb09fe008ec
 ---
 
-# {name} a.C.
+# BC {name}
 
 {visão geral}
 
@@ -22,6 +22,6 @@ Termos com um significado específico e geralmente aceite no Contexto Delimitado
 > imagem de exemplo - substituir
 
 <!-- Footnotes themselves at the bottom. -->
-## Notes
+## Notas
 
-[^1]: Interfaces comuns: [Mojaloop Lista de interfaces comuns](../../commonInterfaces.md)
+[^1]: Interfaces comuns: [Lista de Interfaces Comuns do Mojaloop](../../commonInterfaces.md)

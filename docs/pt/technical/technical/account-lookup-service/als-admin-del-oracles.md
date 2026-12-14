@@ -2,7 +2,7 @@
 i18n_source_sha: 3dd7369f3a99226faa810a6c1209fd6d70219691
 ---
 
-# ELIMINAR Oracles
+# DELETE Oracles
 
 Conceção para a eliminação de um endpoint Oracle por um operador do hub.
 

@@ -2,9 +2,9 @@
 i18n_source_sha: d42df67ffe7c3a6ebb38511f86a17e91b3187b3d
 ---
 
-# Mojaloop Hub Current Components - PI18
+# Componentes atuais do Hub Mojaloop - PI18
 
-O diagrama de componentes que se segue apresenta a composição dos serviços «Mojaloop» e a sua arquitetura de microsserviços para a fase anterior ao PI18:
+O diagrama de componentes que se segue apresenta a composição dos serviços Mojaloop e a sua arquitetura de microsserviços para a fase anterior ao PI18:
 
 ![Mojaloop Architecture Overview PI18](../../../../technical/technical/overview/assets/diagrams/architecture/Arch-Mojaloop-overview-PI18.svg)
 

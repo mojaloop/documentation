@@ -2,7 +2,7 @@
 i18n_source_sha: c2e2462ca13ef27b8edfdc584d61969dad7699c6
 ---
 
-# Povoações na Colúmbia Britânica
+# BC de Liquidações
 
 O BC de Liquidações é essencial para a liquidação das transferências dos Participantes, quer se utilize o método de Liquidação Líquida Diferida, quer o de Liquidação Bruta Imediata. É responsável pela criação de janelas de liquidação, pela identificação e deployment do método de liquidação necessário (DNS/IGS), pela liquidação, encerramento e atualização de lotes, bem como pelo registo de todos os depósitos e levantamentos nas contas da razão geral apropriadas no BC «Contas e Saldos».
 
@@ -15,7 +15,7 @@ Os termos seguintes são utilizados neste BC, também conhecido como domínio.
 | **DNS** | Liquidação líquida diferida |
 | **IGS/RTGS** | Liquidação Bruta Imediata/Liquidação Bruta em Tempo Real |
 | **Operador** | Pessoa ou sistema que emite instruções/pedidos |
-| **Participante** | FSP/PISP ou FSP Clientes |
+| **Participante** | FSP/PISP ou cliente do FSP |
 | **Conta** | Conta da razão geral (Crédito/Débito) |
 
 ## Visão geral das funcionalidades
@@ -45,7 +45,7 @@ Método que permite a liquidação imediata de lotes.  Isto é útil em ambiente
 ![Use Case - Immediate Gross Settlement (IGS)](../../../../../technical/reference-architecture/boundedContexts/settlements/assets/ML2RA_SET-ucInstantGrossSettle_Mar22-a.png)
 >Diagrama de fluxo de trabalho da UC: Liquidação bruta imediata
 
-### Liquidação do acordo
+### Abortar liquidação
 
 #### Descrição
 Método que permite à BC de Liquidação interromper uma liquidação, conforme necessário, revertendo as contas de liquidação dos participantes, atualizando o estado de liquidação das janelas de liquidação e atualizando o estado da liquidação.
@@ -65,7 +65,7 @@ Método que permite ao BC de Liquidação criar ou atualizar o método de liquid
 ![Use Case - Create/Update the Settlement Model (DNS/IGS)](../../../../../technical/reference-architecture/boundedContexts/settlements/assets/settleCreateUpdateModel_20210827.png)
 >
 
-### Modelo de liquidação inicial (arranque) através da configuração
+### Bootstrap (arranque) do modelo de liquidação através da configuração
 
 #### Descrição
 Método que configura o Método de Liquidação (DNS/IGS) com base na configuração de arranque do sistema. Útil nos casos em que todos os Modelos de Liquidação são idênticos, como, por exemplo, todos DNS ou todos IGS.
@@ -88,4 +88,4 @@ O sistema cria contas de liquidação para novos participantes, a fim de permiti
 <!-- Footnotes themselves at the bottom. -->
 <!-- ## Notes -->
 
-[^1]: Interfaces comuns: [Mojaloop Lista de interfaces comuns](../../commonInterfaces.md)
+[^1]: Interfaces comuns: [Lista de Interfaces Comuns do Mojaloop](../../commonInterfaces.md)

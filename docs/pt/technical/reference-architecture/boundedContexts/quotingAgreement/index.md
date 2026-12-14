@@ -2,7 +2,7 @@
 i18n_source_sha: f330347b51c11a4b0a5890158cdb872ad43e7a52
 ---
 
-# Cotações/Acordos BC
+# BC de Cotações/Acordos
 
 O Contexto Delimitado «Orçamentos e Acordos» fornece aos participantes cotações para a realização de transferências e regista as respostas de aceitação ou rejeição dos participantes.
 
@@ -21,7 +21,7 @@ Os termos seguintes são utilizados neste BC, também conhecido como domínio.
 
 ## Casos de uso
 
-### Calcular cotação - Cenário ideal
+### Calcular cotação - Happy Path
 
 #### Descrição
 
@@ -41,7 +41,7 @@ Processo para obter e fornecer os detalhes de uma cotação existente ao(s) part
 
 ![Use Case - Example REPLACE ME](../../../../../technical/reference-architecture/boundedContexts/quotingAgreement/assets/qtaGetQuoteHappyPath.png)
 
-### Calcular Cotação - Pedido de Cotação Inválido
+### Calcular cotação - Pedido de cotação inválido
 
 #### Descrição
 
@@ -51,17 +51,17 @@ Processo que permite ao sistema invalidar pedidos de cotação, através da moni
 
 ![Use Case - Calculate Quote - Invalid Quote Request](../../../../../technical/reference-architecture/boundedContexts/quotingAgreement/assets/qtaCalculateQuoteInvalidQuoteRequest_20210825.png)
 
-### Calcular Cotação - FSPs inválidos
+### Calcular cotação - FSPs inválidos
 
 #### Descrição
 
-Processo que permite ao sistema invalidar FSP pedidos de cotação nos quais FSP dos dados não correspondem à cotação original, quer para um, quer para ambos os participantes.
+Processo que permite ao sistema invalidar pedidos de cotação de FSPs nos quais os dados do FSP não correspondem à cotação original, quer para um, quer para ambos os participantes.
 
 #### Diagrama de fluxo
 
 ![Use Case - Calculate Quote - Invalid FSPs](../../../../../technical/reference-architecture/boundedContexts/quotingAgreement/assets/qtaCalculateQuoteInvalidFSPs_20210825.png)
 
-### Calcular Cotação - Foram detetadas regras inválidas do scheme no pedido
+### Calcular cotação - Regras do scheme inválidas detetadas no pedido
 
 #### Descrição
 
@@ -71,7 +71,7 @@ Processo que permite ao sistema invalidar pedidos de cotação nos casos em que 
 
 ![Use Case - Calculate Quote - Invalid Scheme Rules detected in Request](../../../../../technical/reference-architecture/boundedContexts/quotingAgreement/assets/qtaCalculateQuoteInvalidSchemeRulesRequest_20210825.png)
 
-### Calcular Cotação - Foram detetadas regras de scheme inválidas na resposta
+### Calcular cotação - Regras do scheme inválidas detetadas na resposta
 
 #### Descrição
 
@@ -81,7 +81,7 @@ Processo que permite ao sistema invalidar respostas a cotações nos casos em qu
 
 ![Use Case - Calculate Quote - Invalid Scheme Rules detected in response](../../../../../technical/reference-architecture/boundedContexts/quotingAgreement/assets/qtaCalculateQuoteInvalidSchemeRulesResponse_20210825.png)
 
-## Modelo de Citação Canónica
+## Modelo canónico de cotação
 
 O modelo canónico armazena os seguintes detalhes das cotações no BC «Cotações e Acordos»:
 
@@ -114,11 +114,11 @@ O modelo canónico armazena os seguintes detalhes das cotações no BC «Cotaç�
 ## Considerações finais
 
 - Não foram observados problemas graves no projeto global do BC e da Arquitetura de Referência.
-- Precisamos de compreender melhor/esclarecer o padrão «GET» via «POST»:
-  - Um evento «GET» deve ser um simples «GET» RESTful, ou o sistema tem de permitir o «GET» proveniente de publicações duplicadas?
-  - Somos obrigados a responder a pedidos «GET» que incluam FSP detalhes numa data posterior?
+- Precisamos de compreender melhor/esclarecer o padrão GET via POST:
+  - Um evento GET deve ser um simples GET RESTful, ou o sistema tem de permitir o GET proveniente de publicações duplicadas?
+  - Somos obrigados a responder a pedidos GET que incluam FSP detalhes numa data posterior?
 
 <!--## Notes -->
 
 <!-- Footnotes themselves at the bottom. -->
-[^1]: Common Interfaces: [Mojaloop Common Interface List](../../commonInterfaces.md)
+[^1]: Interfaces comuns: [Lista de Interfaces Comuns do Mojaloop](../../commonInterfaces.md)

@@ -2,7 +2,7 @@
 i18n_source_sha: 5accc7ec13dd7476c3337da388c97877f2623ab4
 ---
 
-# SDK Testes do adaptador scheme e do cluster K8S local
+# Testes do SDK Scheme Adapter com um cluster K8S local
 
 Uma documentação detalhada destinada aos dfsps que pretendam testar o deployment do cluster mojaloop com o adaptador scheme e um serviço de backend simulado.
 
@@ -16,19 +16,19 @@ Uma documentação detalhada destinada aos dfsps que pretendam testar o deployme
 
 ## Configuração e arranque de serviços
 
-### Mojaloop. Deployment do cluster K8S local
-Por favor, siga a ligação abaixo para deployar o seu próprio cluster no sistema local.
+### Deployment do cluster K8S local do Mojaloop
+Siga a ligação abaixo para fazer o deploy do seu próprio cluster no sistema local.
 https://mojaloop.io/documentation/deployment-guide/
 
 Recomenda-se um sistema operativo baseado em Linux, sendo necessários, no mínimo, 16 GB de RAM e um processador de 4 núcleos.
 
-Após a instalação, preencha, por favor, o questionário «`OSS-New-Deployment-FSP-Setup.postman_collection`», disponível em https://github.com/mojaloop/postman
+Após a instalação, preencha, por favor, o questionário `OSS-New-Deployment-FSP-Setup.postman_collection`, disponível em https://github.com/mojaloop/postman
 
 Em seguida, certifique-se de que os oráculos e os endpoints estão configurados corretamente e de que a «Golden Path Collection» pode ser executada com sucesso.
 
-### DFSP serviço de backend simulado e SDK adaptador de scheme
-A versão do adaptador do scheme «SDK» deve ser superior a 8.6.0
-O passo seguinte inicia automaticamente o adaptador do scheme a partir do ficheiro `docker-compose`.
+### Serviço DFSP Mock Backend e SDK Scheme Adapter
+A versão do SDK Scheme Adapter deve ser superior a 8.6.0
+O passo seguinte inicia automaticamente o Scheme Adapter a partir do ficheiro `docker-compose`.
 
 Por favor, descarregue o seguinte repositório
 https://github.com/mojaloop/sdk-mock-dfsp-backend
@@ -113,9 +113,9 @@ Adicione a configuração «extra_hosts» à configuração do «scheme-adapter2
 
 O endereço 172.17.0.1 corresponde à interface de rede predefinida «docker0» no Linux; no entanto, certifique-se de que é válido na sua configuração e altere-o, se necessário.
 
-### Início
+### Iniciar
 
-Inicie o backend e o adaptador de scheme utilizando o seguinte comando.
+Inicie o backend e o Scheme Adapter utilizando o seguinte comando.
 ```
 cd src
 docker-compose up -d
@@ -123,14 +123,14 @@ docker-compose up -d
 
 ## Testes
 
-### Configurar novoFSP 
+### Configurar um novo FSP
 Descarregue os seguintes ficheiros:
 * [Mojaloop-Local.postman_environment_modified.json](../../../../../../technical/technical/sdk-scheme-adapter/usage/scheme-adapter-and-local-k8s/assets/postman_files/Mojaloop-Local.postman_environment_modified.json) — variáveis de ambiente modificadas que apontam para a sua configuração local
 * [OSS-Custom-FSP-Onboarding-SchemeAdapter-Setup.postman_collection.json](../../../../../../technical/technical/sdk-scheme-adapter/usage/scheme-adapter-and-local-k8s/assets/postman_files/OSS-Custom-FSP-Onboaring-SchemeAdapter-Setup.postman_collection.json) - passos para configurar um novo FSP
 
 A variável SCHEME_ADAPTER_ENDPOINT no ficheiro de ambiente deve apontar para o seu deployment local do scheme-adapter. No macOS, esta configuração já está definida como http://host.docker.internal:4000. Se estiver a utilizar o Linux, edite o ficheiro de ambiente de forma a que SCHEME_ADAPTER_ENDPOINT aponte para a sua interface docker0 (normalmente 172.17.0.1 — consulte as observações no passo anterior).
 
-No Postman, selecione o ficheiro de ambiente e execute a coleção personalizada no Postman para provisionar um novo «FSP» denominado «safsp». Os endpoints para o «safsp» serão definidos para o «URL» do adaptador de scheme que está configurado no ficheiro de ambiente.
+No Postman, selecione o ficheiro de ambiente e execute a coleção personalizada no Postman para provisionar um novo FSP denominado «safsp». Os endpoints para o «safsp» serão definidos para o URL do Scheme Adapter que está configurado no ficheiro de ambiente.
 
 ### Adicione o MSISDN de destino ao simulador de beneficiário que está a ser executado no K8S. Execute os seguintes comandos
 ```
@@ -182,8 +182,8 @@ curl -X POST \
 ```
 
 ### Tente enviar dinheiro
-Tente enviar fundos a partir de «safsp» (Mock DFSP) para um MSISDN que se encontre em «payeedfsp» (Simulador no K8S) através do adaptador de esquema.
-Execute o seguinte comando «curl» para enviar um comando ao serviço Mock DFSP.
+Tente enviar fundos a partir de «safsp» (Mock DFSP) para um MSISDN que se encontre em «payeedfsp» (Simulador no K8S) através do Scheme Adapter.
+Execute o seguinte comando curl para enviar um comando ao serviço Mock DFSP.
 ```
 curl -X POST \
   http://localhost:23000/send \

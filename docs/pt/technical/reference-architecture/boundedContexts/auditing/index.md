@@ -2,7 +2,7 @@
 i18n_source_sha: 76b8654c8f9e781900909073adf3270309ae3cd1
 ---
 
-# Auditoria na Colúmbia Britânica
+# BC de Auditoria
 
 O Auditing BC é responsável por manter um registo imutável de todas as transações que ocorrem no switch. A arquitetura é composta por cinco componentes principais:
 
@@ -12,7 +12,7 @@ O Auditing BC é responsável por manter um registo imutável de todas as transa
 * Sistema de Gestão de Chaves
 * Provedor Criptográfico[^1] Modular
 
-Os utilizadores autorizados podem consultar o BC de Auditoria através da Operação API, disponibilizada para esse efeito, para obterem detalhes sobre eventos passíveis de auditoria.
+Os utilizadores autorizados podem consultar o BC de Auditoria através da Operaçãa API, disponibilizada para esse efeito, para obterem detalhes sobre eventos passíveis de auditoria.
 
 ## Termos
 
@@ -30,18 +30,18 @@ Termos com um significado específico e geralmente aceite no Contexto Delimitado
 
 ## Casos de uso
 
-### Auditoria à BC Startup
+### Arranque do BC de Auditoria
 
 #### Descrição
 
-O BC de Auditoria de Arranque UC é acionado durante o arranque (intervalos ou eventos) e obtém todas as chaves públicas utilizadas pelos vários BC participantes do switch a partir do BC de Segurança que presta serviços KMS a todos os BC participantes do switch.
+O BC de Auditoria de Arranque UC é acionado durante o arranque (intervalos ou eventos) e obtém todas as chaves públicas utilizadas pelos vários BCs participantes do switch a partir do BC de Segurança que presta serviços KMS a todos os BCs participantes do switch.
 
 #### Diagrama de fluxo
 
 ![Use Case - Auditing BC Startup](../../../../../technical/reference-architecture/boundedContexts/auditing/assets/ML2RA_Audit_ucAuditingBCStartup_Mar22_1450.png)
 > Diagrama de fluxo de trabalho da UC: Auditoria do arranque do BC
 
-### Auditoria de sincronização/RPC
+### Auditoria síncrona/RPC
 
 #### Descrição
 
@@ -64,8 +64,8 @@ A UC de Auditoria Baseada em Eventos é acionada quando um BC participante inclu
 > Diagrama de fluxo de trabalho da UC: Auditoria baseada em eventos
 
 <!-- Footnotes themselves at the bottom. -->
-## Notes
+## Notas
 
 [^1]: O termo «criptográfico» refere-se às técnicas e metodologias algorítmicas utilizadas pelos sistemas para impedir que sistemas ou pessoas não autorizadas acedam, identifiquem ou utilizem dados armazenados. Para mais informações, consulte o artigo da Wikipédia que acompanha este texto: [Criptografia, da Wikipédia, a enciclopédia livre](https://en.wikipedia.org/wiki/Cryptography)
 
-[^2]: Interfaces comuns: [Mojaloop Lista de interfaces comuns](../../refarch/commonInterfaces.md)
+[^2]: Interfaces comuns: [Lista de Interfaces Comuns do Mojaloop](../../refarch/commonInterfaces.md)

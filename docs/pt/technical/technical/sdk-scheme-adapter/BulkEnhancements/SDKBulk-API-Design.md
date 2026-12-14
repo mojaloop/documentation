@@ -2,8 +2,8 @@
 i18n_source_sha: 638edcb54a2e6de5878d5c0bb9a9269b9ce604fb
 ---
 
-# SDK Suporte para transferências em massa - API
-Foram adicionadas melhorias ao adaptador do scheme «Payer SDK» ao endpoint «API» no endpoint /BulkTransactions. 
+# Suporte do SDK para transferências em massa - API
+Foram adicionadas melhorias ao Scheme Adapter «Payer SDK» ao endpoint API no endpoint /BulkTransactions. 
 - **POST** /bulkTransactions 
 - **PUT** /bulkTransactions 
 - **PUT** /bulkTransactions - callback
@@ -12,14 +12,14 @@ A definição de «Outbound OpenAPI» pode ser consultada [aqui](https://github.
 A definição de «Inbound OpenAPI» pode ser consultada [aqui](https://github.com/mojaloop/api-snippets/blob/master/sdk-scheme-adapter/v2_0_0/inbound/openapi.yaml).
 
 
-## Diagrama de sequência técnica
+## Diagrama de sequência técnico
 ![Technical Bulk Transfer Sequence Diagram](https://raw.githubusercontent.com/mojaloop/sdk-scheme-adapter/master/docs/design-bulk-transfers/assets/api-sequence-diagram.svg)
 
 ## Tabelas de erros para transferências em massa
 [Tabela de códigos de erro](./assets/sequence/BULK-ERRORCODES.md)]
 
 ### Fase de Descoberta
-Todos os erros detetados durante esta fase serão acumulados no mojaloop-connector e serão adicionados ao objeto «`lastError`», sendo posteriormente devolvidos ao pagador FSP, juntamente com todas as outras transferências bem-sucedidas ou com falha envolvidas no pedido de transferência em massa.
+Todos os erros detetados durante esta fase serão acumulados no mojaloop-connector e serão adicionados ao objeto `lastError`, sendo posteriormente devolvidos ao FSP pagador, juntamente com todas as outras transferências bem-sucedidas ou com falha envolvidas no pedido de transferência em massa.
 
 O mojaloop-connector funcionará como um canal de passagem para todos os erros devolvidos pelo switch
 
@@ -46,10 +46,10 @@ O mojaloop-connector funcionará como um canal de passagem para todos os erros d
 | Erro interno do servidor	                                                 | 2001        | 503              |  Erro de processamento                                         |
 | Parte responsável pela resolução do tempo limite	                                               | 2004        | 503              |  Erro de processamento                                         |
 | Erro genérico de validação                                               | 3100        | 400              |  Erro na validação do pedido                                 |
-| Partido não encontrado	                                                       | 3204        | 202              |  Erro de processamento                                         |
+| Parte não encontrada	                                                       | 3204        | 202              |  Erro de processamento                                         |
 
 ### Fase de Acordo
-Todos os erros detetados durante esta fase serão acumulados no mojaloop-connector e serão adicionados ao objeto «`lastError`», sendo posteriormente devolvidos ao pagador FSP, juntamente com todas as outras transferências bem-sucedidas ou com falha envolvidas no pedido de transferência em massa.
+Todos os erros detetados durante esta fase serão acumulados no mojaloop-connector e serão adicionados ao objeto `lastError`, sendo posteriormente devolvidos ao FSP pagador, juntamente com todas as outras transferências bem-sucedidas ou com falha envolvidas no pedido de transferência em massa.
 
 O mojaloop-connector funcionará como um canal de passagem para todos os erros devolvidos pelo switch
 
@@ -88,8 +88,8 @@ O mojaloop-connector funcionará como um canal de passagem para todos os erros d
 | Payload demasiado grande       	                                             | 3104        | 400              |  Erro na validação do pedido                                 |
 | Assinatura inválida       	                                             | 3105        | 403              |  Erro proibido                                          |
 | Erro no destino FSP       	                                         | 3201        | 404              |  Erro «Não encontrado»                                          |
-| Não foi encontrado o ID do pagador FSP       	                                         | 3202        | 404              |  Erro «Não encontrado»                                          |
-| Não foi encontrado o ID do beneficiário FSP       	                                         | 3203        | 404              |  Erro «Não encontrado»                                          |
+| Não foi encontrado o ID do FSP pagador       	                                         | 3202        | 404              |  Erro «Não encontrado»                                          |
+| Não foi encontrado o ID do FSP beneficiário       	                                         | 3203        | 404              |  Erro «Não encontrado»                                          |
 | Não foi encontrado o ID da cotação          	                                         | 3205        | 404              |  Erro «Não encontrado»                                          |
 | Não foi encontrado o ID da cotação em massa          	                                     | 3209        | 404              |  Erro «Não encontrado»                                          |
 | Erro genérico de validade expirada                                                  | 3300        | 503              |  Erro de processamento                                         |
@@ -100,10 +100,10 @@ O mojaloop-connector funcionará como um canal de passagem para todos os erros d
 | Erro de autorização do pagador                                                 | 4300        | 403              |  Erro proibido                                          |
 | Erro de bloqueio do pagador genérico                                            | 4400        | 403              |  Erro proibido                                          |
 | Erro genérico relativo ao beneficiário                                                    | 5000        | 503              |  Erro de processamento                                         |
-| Beneficiário FSP: liquidez insuficiente                                       | 5001        | 503              |  Erro de processamento                                         |
+| FSP beneficiário: liquidez insuficiente                                       | 5001        | 503              |  Erro de processamento                                         |
 | Rejeição de beneficiário genérico                                                | 5100        | 403              |  Erro proibido                                          |
 | O beneficiário rejeitou a cotação                                                   | 5101        | 503              |  Erro de processamento                                         |
-| Beneficiário FSP: tipo de transação não permitido                                 | 5102        | 503              |  Erro de processamento                                         |
+| FSP beneficiário: tipo de transação não permitido                                 | 5102        | 503              |  Erro de processamento                                         |
 | O beneficiário rejeitou a cotação                                                   | 5103        | 503              |  Erro de processamento                                         |
 | Moeda do beneficiário não permitida                                             | 5106        | 503              |  Erro de processamento                                         |
 | Erro no limite do beneficiário                                                      | 5200        | 503              |  Erro de processamento                                         |
@@ -113,7 +113,7 @@ O mojaloop-connector funcionará como um canal de passagem para todos os erros d
 
 
 ### Fase de transferência
-Todos os erros detetados durante esta fase serão acumulados no mojaloop-connector e serão adicionados ao objeto «`lastError`», sendo posteriormente devolvidos ao pagador FSP, juntamente com todas as outras transferências bem-sucedidas ou com falha envolvidas no pedido de transferência em massa.
+Todos os erros detetados durante esta fase serão acumulados no mojaloop-connector e serão adicionados ao objeto `lastError`, sendo posteriormente devolvidos ao FSP pagador, juntamente com todas as outras transferências bem-sucedidas ou com falha envolvidas no pedido de transferência em massa.
 
 O mojaloop-connector funcionará como um canal de passagem para todos os erros devolvidos pelo switch
 
@@ -145,13 +145,13 @@ O mojaloop-connector funcionará como um canal de passagem para todos os erros d
 | O pedido de transação expirou                                            | 3301        | 503              |  Erro de processamento                                         |
 | A transferência expirou                                                       | 3303        | 503              |  Erro de processamento                                         |
 | Erro genérico relativo ao beneficiário                                                    | 5000        | 400              |  Erro de processamento                                         |
-| Beneficiário FSP: liquidez insuficiente                                       | 5001        | 400              |  Erro de processamento                                         |
+| FSP beneficiário: liquidez insuficiente                                       | 5001        | 400              |  Erro de processamento                                         |
 | Rejeição de beneficiário genérico                                                | 5100        | 400              |  Erro de processamento                                         |
 | O beneficiário rejeitou a cotação                                                   | 5101        | 400              |  Erro de processamento                                         |
-| Beneficiário FSP: tipo de transação não permitido                                 | 5102        | 400              |  Erro de processamento                                         |
-| O beneficiário n.º FSP rejeitou a cotação                                               | 5103        | 400              |  Erro de processamento                                         |
+| FSP beneficiário: tipo de transação não permitido                                 | 5102        | 400              |  Erro de processamento                                         |
+| O FSP beneficiário rejeitou a cotação | 5103        | 400              |  Erro de processamento                                         |
 | O beneficiário rejeitou a transação                                             | 5104        | 400              |  Erro de processamento                                         |
-| O beneficiário FSP rejeitou a transação                                         | 5105        | 400              |  Erro de processamento                                         |
+| O FSP beneficiário rejeitou a transação                                         | 5105        | 400              |  Erro de processamento                                         |
 | Moeda do beneficiário não permitida                                             | 5106        | 400              |  Erro de processamento                                         |
 | Erro no limite do beneficiário                                                      | 5200        | 400              |  Erro de processamento                                         |
 | Erro de autorização do beneficiário                                                 | 5300        | 403              |  Erro de processamento                                         |

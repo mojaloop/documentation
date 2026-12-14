@@ -2,9 +2,9 @@
 i18n_source_sha: b2c5c062d8610ee5bac0a4dbf7d988853e27ec86
 ---
 
-# Terceiros, aAPI a.C.
+# BC da API de Terceiros
 
-O Terceiro Contexto Delimitado (BC) «API a.C.» foi implementado com a Arquitetura de Referência «Mojaloop 2.0» para permitir que Operadores de Terceiros «PISP» (normalmente aplicações) interajam com a plataforma. Tenha em atenção que, salvo indicação em contrário, todas as referências a BC dizem respeito aos vários «Mojaloop» componentes ou Contextos Delimitados (BCs).
+O BC da API de Terceiros foi implementado com a Arquitetura de Referência Mojaloop 2.0 para permitir que operadores PISP terceiros (normalmente aplicações) interajam com a plataforma. Tenha em atenção que, salvo indicação em contrário, todas as referências a BC dizem respeito aos vários componentes ou Contextos Delimitados (BCs) do Mojaloop.
 
 ## Termos
 
@@ -22,23 +22,23 @@ Os seguintes termos comuns são utilizados no presente BC:
 
 | Cenários | Descrição |
 | --------- | ----------- |
-| [Ligação](#cenarios-de-ligacao) | PISP Atividades de limpeza e manutenção |
-| [Transferência](#cenarios-de-transferencia) | PISP Atividades de início da transferência |
+| [Ligação](#cenarios-de-ligacao) | Atividades de manutenção do PISP |
+| [Transferência](#cenarios-de-transferencia) | Atividades de início de transferência do PISP |
 
 ## Cenários de ligação
 
-### PISP Obter DFSPs permitidos
+### O PISP obtém os DFSPs compatíveis
 
 #### Descrição
 
-O fluxo de trabalho proporcionado por esta UC permite que o Switch processe pedidos autorizados do Utilizador n.º PISP para obter uma lista de DFSP titulares de conta permitidos pelo sistema.
+O fluxo de trabalho proporcionado por esta UC permite que o Switch processe pedidos de Utilizadores PISP autorizados para obter uma lista dos titulares de contas DFSP permitidos pelo sistema.
 
 #### Diagrama de fluxo
 
 ![Use Case - PISP Gets supported DFSPs](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaL_ucPispGetSupportedDFSPs_Feb22a.png)
->Diagrama de fluxo de trabalho da UC: PISP Obtenha os DFSPs permitidos
+>Diagrama de fluxo de trabalho da UC: O PISP obtém os DFSPs compatíveis
 
-### PISP Obtém a lista de contas para um DFSP + Identificador
+### O PISP obtém a lista de contas para um DFSP + identificador
 
 #### Descrição
 
@@ -49,31 +49,31 @@ O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situ
 ![Use Case - PISP Gets list of accounts for a DFSP + Identifier](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaL-ucPispGetDfspAccList&Id_Feb22-a.png)
 >Diagrama de fluxo de trabalho da UC: PISP Obter a lista de contas para um DFSP + Identificador
 
-### PISP Pedido de consentimento
+### Pedido de consentimento do PISP
 
 #### Descrição
 
-O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situações em que um Utilizador PISP autorizado notifique o seu Titular de Conta DFSP da sua intenção de associar uma ou mais das suas contas a um PISP através de um Pedido de Consentimento. O pedido é processado através de um processo fora de banda [Emitir Consent](#dfsp-emissao-de-consentimento) após a receção de uma resposta a um pedido de confirmação de autorização.  O resultado deste processo é o estabelecimento de uma relação de confiança entre o PISP Utilizador, o PISP e o DFSP Titular da Conta.  O switch atualiza os dados das contas dos participantes em conformidade.
+O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situações em que um Utilizador PISP autorizado notifique o seu Titular de Conta DFSP da sua intenção de associar uma ou mais das suas contas a um PISP através de um Pedido de Consentimento. O pedido é processado através de um processo fora de banda [Emitir Consent](#emissao-de-consentimento-pelo-dfsp) após a receção de uma resposta a um pedido de confirmação de autorização.  O resultado deste processo é o estabelecimento de uma relação de confiança entre o PISP Utilizador, o PISP e o DFSP Titular da Conta.  O switch atualiza os dados das contas dos participantes em conformidade.
 
 #### Diagrama de fluxo
 
 ![Use Case - PISP Consent Request](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaL_ucPispConsentRequest_Feb22a.png)
->Diagrama de fluxo de trabalho da UC: Pedido de consentimento n.º PISP
+>Diagrama de fluxo de trabalho da UC: Pedido de consentimento do PISP
 
-### DFSP. Emissão de consentimento
+### Emissão de consentimento pelo DFSP
 
 #### Descrição
 
 O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situações em que um Titular de Conta DFSP responde a um Pedido de Consentimento recebido de um Utilizador PISP autorizado e autenticado. O Titular de Conta DFSP emite um pedido ao PISP, através do Switch, para que o Utilizador PISP crie uma Credencial de identificação no seu dispositivo.  Após a receção da credencial de identificação, verificada pelo Titular da Conta DFSP emissor, tanto os registos da Conta do Switch como os do Titular da Conta DFSP são atualizados com a Credencial do Utilizador PISP e as contas associadas, e o Utilizador PISP é notificado de que a(s) sua(s) Conta(s) do Titular da Conta DFSP foi(foram) associada(s) com sucesso ao seu perfil PISP.
 
-***Nota:*** *A Questão de Consentimento surge em resposta a um Pedido de Consentimento apresentado por um Utilizador PISP autorizado para associar uma ou mais das suas Contas de Titular de Conta DFSP ao seu perfil PISP, seguindo o fluxo de trabalho indicado no [PISP Pedido de Consentimento](#pisp-pedido-de-consentimento) UC acima*
+***Nota:*** *A Questão de Consentimento surge em resposta a um Pedido de Consentimento apresentado por um Utilizador PISP autorizado para associar uma ou mais das suas Contas de Titular de Conta DFSP ao seu perfil PISP, seguindo o fluxo de trabalho indicado no [PISP Pedido de Consentimento](#pedido-de-consentimento-do-pisp) UC acima*
 
 #### Diagrama de fluxo
 
 ![Use Case - DFSP Issue Consent](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaL_ucDfspIssueConsent_Feb22a_P1&2.png)
 >Diagrama de fluxo da UC - DFSP. Consentimento para a emissão
 
-### Desvincular contas: Autenticação hospedada no hub
+### Desvincular contas: autenticação alojada no hub
 
 #### Descrição
 
@@ -84,22 +84,22 @@ O fluxo de trabalho proporcionado por esta UC permite que o Switch processe um p
 ![Use Case - Unlink Accounts - Hub Hosted Auth](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaL_ucUnlinkAccounts-HubHostAuth_Feb22-a_P1&2.png)
 >Diagrama de fluxo de trabalho da UC: Desvincular contas - Autenticação hospedada no hub
 
-### Ligar contas - Falha na deteção da conta
+### Vincular contas - Falha na descoberta de contas
 
 #### Descrição
 
-O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situações em que um Utilizador PISP autorizado inicie um pedido para associar uma Conta DFSP ao seu Perfil PISP utilizando um par DFSP/Identifier inválido não reconhecido pelo DFSP. O DFSP envia uma mensagem de erro ao switch, que notifica o PISP adequado, e o destinatário recebe uma mensagem a indicar que deve tentar outro par DFSP/Indentifier.
+O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situações em que um Utilizador PISP autorizado inicie um pedido para associar uma Conta DFSP ao seu Perfil PISP utilizando um par DFSP/Identifier inválido não reconhecido pelo DFSP. O DFSP envia uma mensagem de erro ao switch, que notifica o PISP adequado, e o Utilizador recebe uma mensagem a indicar que deve tentar outro par DFSP/Indentifier.
 
 #### Diagrama de fluxo
 
 ![Use Case - Link Accounts - Account Discovery Failure](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaL-ucLinkAccnts-AccntDiscoveryFail_Mar22-a.png)
 >Diagrama de fluxo de trabalho da UC: Vincular contas - Falha na deteção de contas
 
-### Associar contas - DFSP rejeitou o pedido de consentimento
+### Vincular contas - O DFSP rejeita o pedido de consentimento
 
 #### Descrição
 
-O fluxo de trabalho proporcionado por esta UC permite que o Switch trate corretamente as situações em que um Utilizador PISP autorizado solicita que uma ou mais contas sejam associadas ao seu Perfil PISP pelo Titular da Conta DFSP.  Caso o DFSP Titular da Conta recuse o consentimento para que a vinculação prossiga, por qualquer motivo — por exemplo, se uma conta selecionada não for permitida a vinculação —, este enviará uma mensagem ao switch indicando uma condição de erro.  O switch notifica o PISP responsável e o PISP destinatário e recebe uma mensagem, na aplicação ou por outro meio, para repetir o seu pedido, uma vez que o pedido anterior de vinculação de conta falhou.
+O fluxo de trabalho proporcionado por esta UC permite que o Switch trate corretamente as situações em que um Utilizador PISP autorizado solicita que uma ou mais contas sejam associadas ao seu Perfil PISP pelo Titular da Conta DFSP.  Caso o titular de contas DFSP recuse o consentimento para que a vinculação prossiga, por qualquer motivo — por exemplo, se uma conta selecionada não permitir a vinculação —, este enviará uma mensagem ao switch indicando uma condição de erro.  O switch notifica o PISP adequado e o Utilizador PISP recebe uma mensagem, na aplicação ou por outro meio, para repetir o seu pedido, uma vez que o pedido anterior de vinculação de conta falhou.
 
 #### Diagrama de fluxo
 
@@ -117,7 +117,7 @@ O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situ
 ![Use Case - Credential Registration Error](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaL-ucCredentialRegError_Mar22-a_P1&2.png)
 >Diagrama de fluxo de trabalho da UC: Erro no registo de credenciais
 
-### Desvincular contas - Não foi encontrado consentimento
+### Desvincular contas - Consentimento não encontrado
 
 #### Descrição
 
@@ -128,11 +128,11 @@ O fluxo de trabalho fornecido por esta UC permite que o Switch trate de situaç�
 ![Use Case - Unlink Accounts - Consent not found](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaL-ucUnlinkAccnts-ConsentNotFound_Mar22a.png)
 >Diagrama de fluxo de trabalho da UC: Desvincular contas — Consentimento não encontrado
 
-### O DSPF rejeita o token OTP/de autenticação com valor PISP
+### O DFSP rejeita o OTP/token de autenticação do PISP
 
 #### Descrição
 
-O fluxo de trabalho fornecido por esta UC permite que o Switch trate de situações em que um Utilizador PISP autorizado solicite que uma ou mais das suas Contas de Titular de Conta DFSP sejam associadas ao seu Perfil PISP.  O pedido é encaminhado pelo switch para o DFSP Titular da Conta, que emite um fluxo de login via OTP/Web ao PISP Utilizador para efeitos de verificação, o qual é devolvido através do PISP ao switch e, posteriormente, ao DFSP Titular da Conta para consentimento.  Nos casos em que o token de resposta seja alterado ou tenha expirado, o DFSP Titular da Conta emite uma mensagem de condição de erro para o switch e o PISP Utilizador é notificado de que o DFSP pedido de vinculação da conta falhou.
+O fluxo de trabalho fornecido por esta UC permite que o Switch trate de situações em que um Utilizador PISP autorizado solicite que uma ou mais das suas Contas de Titular de Conta DFSP sejam associadas ao seu Perfil PISP.  O pedido é encaminhado pelo switch para o titular de contas DFSP, que emite um fluxo de login via OTP/Web ao Utilizador PISP para efeitos de verificação, o qual é devolvido através do PISP ao switch e, posteriormente, ao titular de contas DFSP para consentimento.  Nos casos em que o token de resposta seja alterado ou tenha expirado, o titular de contas DFSP emite uma mensagem de condição de erro para o switch e o Utilizador PISP é notificado de que o pedido de vinculação da conta DFSP falhou.
 
 #### Diagrama de fluxo
 
@@ -152,7 +152,7 @@ O fluxo de trabalho proporcionado por esta UC permite que o switch trate de situ
 
 ## Cenários de transferência
 
-***Nota:*** *Com o objetivo de tornar esta descrição do fluxo de trabalho mais concisa, o leitor deve ter em conta que o BC «TerceirosAPI» e o BC «Pagamentos Iniciados por Terceiros» funcionam em conjunto para manter as Informações dos Participantes. A interação entre os dois BC não será especificamente referida, mas é a seguinte: sempre que o BC «Terceiro API» atualizar o estado da transação e as informações dos participantes não estiverem armazenadas em cache, o BC «Pagamentos Iniciados por Terceiros» solicitará as informações dos participantes em falta ao BC «Gestão do Ciclo de Vida dos Participantes» e enviá-las-á ao BC «Terceiro API» para inclusão nas informações da transação a serem apresentadas aos sistemas DFSP/PISP/
+***Nota:*** *Com o objetivo de tornar esta descrição do fluxo de trabalho mais concisa, o leitor deve ter em conta que o BC da API de Terceiros e o BC «Pagamentos Iniciados por Terceiros» funcionam em conjunto para manter as Informações dos Participantes. A interação entre os dois BCs não será especificamente referida, mas é a seguinte: sempre que o BC da API de Terceiros atualizar o estado da transação e as informações dos participantes não estiverem armazenadas em cache, o BC «Pagamentos Iniciados por Terceiros» solicitará as informações dos participantes em falta ao BC «Gestão do Ciclo de Vida dos Participantes» e enviá-las-á ao BC da API de Terceiros para inclusão nas informações da transação a serem apresentadas aos sistemas DFSP/PISP/
 
 ### Pedido de transação iniciado por terceiros
 
@@ -171,7 +171,7 @@ Algumas aplicações sugeridas da Iniciação de Pagamentos por Terceiros (UC) i
 ![Use Case - Third Party Initiated Transaction Request](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaT-ucThirdPartyInitTransactReq_Mar22-a_P1P2P3bP4.png)
 >Diagrama de fluxo de trabalho da UC: Pedido de transação iniciado por terceiros
 
-### PISP Pedido de transação em massa
+### Pedido de transação em massa do PISP
 
 #### Descrição
 
@@ -180,20 +180,20 @@ O fluxo de trabalho proporcionado por esta UC permite que o Switch autorize os U
 #### Diagrama de fluxo
 
 ![Use Case - Example REPLACE ME](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaT-ucThirdPartyInitTransactReq_Mar22-a_P1P2P3bP4.png)
->Diagrama de fluxo de trabalho da UC: PISP. Pedido de transação em massa
+>Diagrama de fluxo de trabalho da UC: Pedido de transação em massa do PISP
 
 ### Pagar a um PISP - PISP como beneficiário
 
 #### Descrição
 
-O fluxo de trabalho proporcionado por esta UC permite que o switch autorize os utilizadores «DFSP» a iniciar e executar pagamentos a favor de PISPs, na qualidade de beneficiários, através do switch. O fluxo de trabalho permite pagamentos tanto para um único beneficiário como para vários PISP beneficiários.
+O fluxo de trabalho proporcionado por esta UC permite que o switch autorize os utilizadores DFSP a iniciar e executar pagamentos a favor de PISPs, na qualidade de beneficiários, através do switch. O fluxo de trabalho permite pagamentos tanto para um único beneficiário como para vários PISPs beneficiários.
 
 #### Diagrama de fluxo
 
 ![Use Case - Pay to a PISP - PISP as a Payee](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaT-ucPayToPisp-PispAsPayee_Mar22-b_P1-2.png)
 >Diagrama de fluxo de trabalho da UC: Pagamento a um PISP - PISP como beneficiário
 
-### Falha na solicitação de transação com terceiros - Erro na pesquisa da entidade
+### Falha no pedido de transação de terceiros - Pesquisa de parte incorreta
 
 #### Descrição
 
@@ -204,18 +204,18 @@ O fluxo de trabalho previsto por esta UC permite que o switch trate os casos em 
 ![Use Case - Example REPLACE ME](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaT-ucTransactReqFail-BadPartyLookup_Mar22-b.png)
 >Diagrama de fluxo de trabalho da UC: Falha na solicitação de transação com terceiros — Erro na pesquisa da entidade
 
-### Falha na solicitação de transação de terceiros - Solicitação de transação inválida
+### Falha no pedido de transação de terceiros - Pedido de transação incorreto
 
 #### Descrição
 
-O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situações em que um Utilizador PISP autorizado inicie um Pedido de Transação de Terceiros, confirme corretamente os dados do Beneficiário, mas o Beneficiário DFSP não consiga localizar um Acordo válido para a transação.  O switch rejeita o pedido e envia uma notificação ao utilizador que o originou, indicando a falha e as ações de seguimento sugeridas.
+O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situações em que um Utilizador PISP autorizado inicie um Pedido de Transação de Terceiros, confirme corretamente os dados do Beneficiário, mas o DFSP beneficiário não consiga localizar um Acordo válido para a transação.  O switch rejeita o pedido e envia uma notificação ao utilizador que o originou, indicando a falha e as ações de seguimento sugeridas.
 
 #### Diagrama de fluxo
 
 ![Use Case - Third Party Transaction Request Failed - Bad Transaction Request](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaT-ucTransactReqFail-BadTransactReq_Mar22-b.png)
 >Diagrama de fluxo de trabalho da UC: Falha na solicitação de transação de terceiros — Solicitação de transação inválida
 
-### Falha na solicitação de transação de terceiros - Falha a jusante FSPIOP
+### Falha no pedido de transação de terceiros - Falha FSPIOP a jusante
 
 #### Descrição
 O fluxo de trabalho proporcionado por esta UC permite que o Switch lide com situações em que um Utilizador PISP autorizado solicita e confirma um pedido de transação que, ao ser encaminhado para o Titular da Conta DFSP, falha por algum motivo durante o processo de cotação. O Switch é alertado para a falha e envia uma notificação ao Utilizador PISP através da sua Aplicação/Processo PISP.
@@ -225,7 +225,7 @@ O fluxo de trabalho proporcionado por esta UC permite que o Switch lide com situ
 ![Use Case - Third Party Transaction Request Failed - downstream FSPIOP failure](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaT-ucTransactReqFail-DownStreamFspiopFail_Mar22-b-P1-2.png)
 >Diagrama de fluxo de trabalho da UC: Falha no pedido de transação de terceiros — Falha a jusante FSPIOP
 
-### Falha na solicitação de transação de terceiros — a autorização não era válida
+### Falha no pedido de transação de terceiros - A autorização era inválida
 
 #### Descrição
 
@@ -240,18 +240,18 @@ O fluxo de trabalho proporcionado por esta UC permite que o switch trate de situ
 
 #### Descrição
 
-O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situações em que um Utilizador PISP inicia e confirma uma transação através do seu PISP, mas depois se recusa a concluí-la após receber a aceitação da cotação e o pedido de assinatura do Titular da Conta DFSP.  Assim que a transação for recusada, o «PISP» notifica o «DFSP» Titular da Conta através do switch, que procede ao cancelamento da transação e envia uma notificação de confirmação de cancelamento da transação ao «PISP» de origem.
+O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situações em que um Utilizador PISP inicia e confirma uma transação através do seu PISP, mas depois se recusa a concluí-la após receber a aceitação da cotação e o pedido de assinatura do Titular da Conta DFSP.  Assim que a transação for recusada, o PISP notifica o titular de contas DFSP através do switch, que procede ao cancelamento da transação e envia uma notificação de confirmação de cancelamento da transação ao PISP de origem.
 
 #### Diagrama de fluxo
 
 ![Use Case - Third Party Transaction Request Rejected by user](../../../../../technical/reference-architecture/boundedContexts/thirdPartyApi/assets/ML2RA_3PaT-ucTransactReqFail-rejectedByUser_Mar22-a-P1-3.png)
 >Diagrama de fluxo de trabalho da UC: Pedido de transação de terceiros rejeitado pelo utilizador
 
-### Falha na solicitação de transação de terceiros - tempo de espera DFSP
+### Falha no pedido de transação de terceiros - Timeout do DFSP
 
 #### Descrição
 
-O fluxo de trabalho proporcionado por esta UC permite que o switch trate de situações em que um Utilizador PISP inicia e confirma uma transação através do seu PISP, mas depois não responde ao pedido de aceitação da cotação e à solicitação de assinatura do Titular da Conta DFSP dentro de um período de tempo limite pré-determinado.  Assim que o tempo limite for excedido, o «PISP» notifica o «DFSP» Titular da Conta, através do switch, de que a resposta necessária não foi recebida, e o «DFSP» cancela a transação, enviando uma notificação ao «PISP» Utilizador a informá-lo de que o seu pedido de transação falhou.
+O fluxo de trabalho proporcionado por esta UC permite que o switch trate de situações em que um Utilizador PISP inicia e confirma uma transação através do seu PISP, mas depois não responde ao pedido de aceitação da cotação e à solicitação de assinatura do Titular da Conta DFSP dentro de um período de tempo limite pré-determinado.  Assim que o tempo limite for excedido, o PISP notifica o titular de contas DFSP, através do switch, de que a resposta necessária não foi recebida, e o DFSP cancela a transação, enviando uma notificação ao Utilizador PISP a informá-lo de que o seu pedido de transação falhou.
 
 #### Diagrama de fluxo
 
@@ -261,6 +261,5 @@ O fluxo de trabalho proporcionado por esta UC permite que o switch trate de situ
 <!-- Footnotes themselves at the bottom. -->
 <!--## Notes
 
-[^1]: Interfaces comuns: [Mojaloop
-Lista de interfaces comuns](../../commonInterfaces.md)
+[^1]: Interfaces comuns: [Lista de Interfaces Comuns do Mojaloop](../../commonInterfaces.md)
 -->

@@ -2,9 +2,9 @@
 i18n_source_sha: f54ac4856b09e4e958799ffcfbe2f2fab3409796
 ---
 
-# Mojaloop Componentes do Hub Legacy - PI5
+# Componentes legados do Hub Mojaloop - PI5
 
-O diagrama de componentes que se segue apresenta a composição dos serviços «Mojaloop» e a sua arquitetura de microsserviços para a versão anterior ao PI5: 
+O diagrama de componentes que se segue apresenta a composição dos serviços Mojaloop e a sua arquitetura de microsserviços para a versão anterior ao PI5: 
 
 ![Mojaloop Architecture Overview PI5](../../../../technical/technical/overview/assets/diagrams/architecture/Arch-Mojaloop-overview-PI5.svg)
 

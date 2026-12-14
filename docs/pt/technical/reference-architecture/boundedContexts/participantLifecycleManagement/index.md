@@ -2,14 +2,14 @@
 i18n_source_sha: 63416fc0eb173f6f0d091736a33d102d9377addc
 ---
 
-# Gestão do ciclo de vida dos participantes BC
+# BC de Gestão do Ciclo de Vida do Participante
 
-A principal preocupação do Contexto Delimitado do Ciclo de Vida do Participante diz respeito a tudo o que se relaciona com a gestão de um Participante no Ambiente «Mojaloop». Ao definirmos o Contexto Delimitado da Gestão do Ciclo de Vida do Participante, há alguns conceitos-chave que devem ser claramente definidos.
+A principal preocupação do Contexto Delimitado do Ciclo de Vida do Participante diz respeito a tudo o que se relaciona com a gestão de um Participante no Ambiente Mojaloop. Ao definirmos o Contexto Delimitado da Gestão do Ciclo de Vida do Participante, há alguns conceitos-chave que devem ser claramente definidos.
 
-#### Processo «Criador-Verificador»
-O Processo «Criador-Verificador» estabelece a verificação por 6 pares de olhos e garante que nenhuma ação de gravação ocorra sem ser validada por alguém com as permissões adequadas. Estas permissões são definidas pelo Contexto Delimitado de Gestão do Ciclo de Vida dos Participantes, mas são configuráveis e atribuíveis conforme necessário pelas Regras do Scheme. Recomenda-se que os utilizadores/funções que são destinatários das permissões de criador não sejam destinatários das permissões de verificador e que estas últimas sejam atribuídas a utilizadores/funções diferentes. Continuará a ser possível atribuir ambas as responsabilidades aos mesmos utilizadores/funções, mas tal anula a segurança proporcionada pelo processo «criador-verificador», que era permitido pelo sistema.
+#### Processo maker/checker
+O Processo «Criador-Verificador» estabelece a verificação por 6 pares de olhos e garante que nenhuma ação de gravação ocorra sem ser validada por alguém com as permissões adequadas. Estas permissões são definidas pelo Contexto Delimitado de Gestão do Ciclo de Vida dos Participantes, mas são configuráveis e atribuíveis conforme necessário pelas Regras do Scheme. Recomenda-se que os utilizadores/funções que recebem as permissões de maker não recebam as permissões de checker e que estas últimas sejam atribuídas a utilizadores/funções diferentes. Continuará a ser possível atribuir ambas as responsabilidades aos mesmos utilizadores/funções, mas tal anula a segurança proporcionada pelo processo maker/checker que o sistema foi construído para permitir.
 
-#### Estados participantes
+#### Estados do participante
 A gestão do estado dos participantes permite aos operadores administrativos controlar as permissões de um determinado participante com base no seu estado. Durante a fase de configuração da plataforma, o Contexto Delimitado de Gestão do Ciclo de Vida dos Participantes prevê que os estados dos participantes sejam definidos e configurados com funções e/ou permissões. Os estados dos participantes podem, em seguida, ser atribuídos a um determinado participante através do processo de Gestão do Estado dos Participantes.
 
 ## Termos
@@ -18,7 +18,7 @@ Termos com um significado específico e geralmente aceite no Contexto Delimitado
 
 | Termo        | Descrição  |
 | ----------- | ------------ |
-| **Participante** | Prestadores de serviços financeiros que se registem no ecossistema «Mojaloop». Permitindo que o referido «FSP» possa efetuar transações com outros participantes |
+| **Participante** | Prestadores de serviços financeiros que se registem no ecossistema Mojaloop. Permitindo que o referido FSP possa efetuar transações com outros participantes |
 | **Criador**       | Representante responsável pela criação de estruturas de dados através da utilização de pedidos.   |
 | **Checker**     | Representante responsável pela aprovação e aceitação dos dados cuja criação tenha sido solicitada. |
 
@@ -31,11 +31,11 @@ Consulte a página sobre interfaces comuns para saber como estas interações oc
 
 ## Casos de uso
 
-### Criar participante (registo em uma única etapa)
+### Criar participante (registo num único passo)
 
 #### Descrição
 
-O fluxo de trabalho disponibilizado por esta UC permite que o BC utilize um processo através do qual crie um participante no ecossistema «Mojaloop», o que normalmente requer todas as informações relativas ao participante e as contas iniciais necessárias.
+O fluxo de trabalho disponibilizado por esta UC permite que o BC utilize um processo através do qual crie um participante no ecossistema Mojaloop, o que normalmente requer todas as informações relativas ao participante e as contas iniciais necessárias.
 
 #### Diagrama de fluxo
 
@@ -90,7 +90,7 @@ O fluxo de trabalho proporcionado por esta UC permite que o BC recorra a um proc
 ![Use Case - Get Participant](../../../../../technical/reference-architecture/boundedContexts/participantLifecycleManagement/assets/ML2RA_PLM-ucGetParticipant_Apr22-a_1429.png)
 >Diagrama de fluxo de trabalho da UC: Obter participante
 
-### Adicionar contas de participantes
+### Adicionar contas do participante
 
 #### Descrição
 
@@ -142,7 +142,7 @@ O fluxo de trabalho proporcionado por esta UC permite que o BC recorra a um proc
 ![Use Case - Liquidity Limit Exceeded](../../../../../technical/reference-architecture/boundedContexts/participantLifecycleManagement/assets/ML2RA_PLM-ucLiquidityLimitedExceeded_Apr22-a_1429.png)
 >Diagrama de fluxo de trabalho da UC: Limite de liquidez excedido
 
-### Limiar de liquidez e redefinição do limite
+### Reposição do limiar e do limite de liquidez
 
 #### Descrição
 
@@ -170,18 +170,18 @@ O fluxo de trabalho proporcionado por esta UC permite que o BC recorra a um proc
 
 -   Participante
     -   id
-    -   participanteAlias
+    -   participantAlias
     -   endpointURL
-    -   estado
+    -   state
     -   Contas[]
-        -   ID da conta
-        -   tipo de conta da razão geral
-        -   moeda da conta
+        -   accountID
+        -   ledgerAccountType
+        -   accountCurrency
         -   isActive
         -   warningThreshold
         -   limite
-            -   tipo
-            -   valor
+            -   type
+            -   value
 
 ## Considerações finais
 
@@ -193,4 +193,4 @@ O fluxo de trabalho proporcionado por esta UC permite que o BC recorra a um proc
 
 ## Notas
 
-[^1]: Interfaces comuns: [Mojaloop Lista de interfaces comuns](../../boundedContexts/commonInterfaces.md)
+[^1]: Interfaces comuns: [Lista de Interfaces Comuns do Mojaloop](../../boundedContexts/commonInterfaces.md)

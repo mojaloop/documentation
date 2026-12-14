@@ -72,7 +72,7 @@ A implementação da arquitetura inspirada no DDD para a versão Mojaloop inclui
   Normalmente, o Espaço do Problema inclui três categorias que indicam, em termos gerais, como — ou o que — será utilizado para resolver um problema específico, às quais foi adicionada uma quarta categoria para os Requisitos Não Funcionais (NFRs) —
 
   * Núcleo — soluções cuja conclusão depende de compilações internas.
-  * Soluções permitidas — que podem ser implementadas utilizando produtos já disponíveis no mercado —, por exemplo, o início de sessão seguro.
+  * Soluções de suporte (Supporting) — que podem ser implementadas utilizando produtos já disponíveis no mercado —, por exemplo, o início de sessão seguro.
   * Genérico — soluções que podem utilizar produtos já disponíveis no mercado, mas que requerem programação adicional para a sua implementação, e não apenas integração — por exemplo, geração de relatórios e autenticação
   * Requisitos não funcionais (NFRs) — soluções necessárias para dar resposta a necessidades comuns, mas que não contribuem diretamente para o valor do produto
 
@@ -84,7 +84,7 @@ A implementação da arquitetura inspirada no DDD para a versão Mojaloop inclui
 
   Muitas vezes, a correspondência entre Contextos Delimitados e Subdomínios não será de um para um.  Uma vez que os subdomínios pertencem ao Espaço do Problema e os Contextos Delimitados ao Espaço da Solução, é perfeitamente possível que surjam situações em que um subdomínio seja resolvido por mais do que um Contexto Delimitado, ou em que um Contexto Delimitado possa resolver vários subdomínios.
 
-  Normalmente, e certamente no ambiente «Mojaloop», as soluções são concebidas e implementadas sem conhecimento das dependências específicas da infraestrutura ou de outros mecanismos internos de outros Contextos Delimitados. Esta abordagem contribui para a segurança, nomeadamente ao garantir que cada Contexto Delimitado tenha conhecimento apenas do seu próprio ambiente e das suas interfaces.  As comunicações entre Contextos Delimitados são todas realizadas através de APIs e de mensagens seguras.  Exemplos de Contextos Delimitados (BCs) do ambiente «Mojaloop» incluem Contas e Saldos, Transferências e Transações, etc.
+  Normalmente, e certamente no ambiente Mojaloop, as soluções são concebidas e implementadas sem conhecimento das dependências específicas da infraestrutura ou de outros mecanismos internos de outros Contextos Delimitados. Esta abordagem contribui para a segurança, nomeadamente ao garantir que cada Contexto Delimitado tenha conhecimento apenas do seu próprio ambiente e das suas interfaces.  As comunicações entre Contextos Delimitados são todas realizadas através de APIs e de mensagens seguras.  Exemplos de Contextos Delimitados (BCs) do ambiente Mojaloop incluem Contas e Saldos, Transferências e Transações, etc.
 
 * **_Linguagem Ubíqua_** é uma abordagem destinada a promover uma linguagem explícita e de compreensão comum, utilizada por todos — desde os utilizadores finais até aos programadores — na descrição de problemas e soluções. Existem dois objetivos principais para uma Linguagem Ubíqua:
 
@@ -95,7 +95,7 @@ A implementação da arquitetura inspirada no DDD para a versão Mojaloop inclui
 
 ### Princípios SOLID
 
-Para além da arquitetura DDD, a abordagem arquitetónica do «Mojaloop» também se inspirou nos princípios SOLID:
+Para além da arquitetura DDD, a abordagem arquitetónica do Mojaloop também se inspirou nos princípios SOLID:
 
 * A responsabilidade única e as interfaces internas permitem implementar domínios adicionais, tais como o ISO, sem necessidade de alterar a arquitetura central
 * As entidades de software devem ser ampliadas, mas nunca modificadas. A regra é: nunca alterar o código principal; amplie sempre através de módulos ou nós adicionais
@@ -104,7 +104,7 @@ Para além da arquitetura DDD, a abordagem arquitetónica do «Mojaloop» també
 * Crie dependências com base em abstrações, e não em concretizações
 
 <!-- Footnotes themselves at the bottom. -->
-### Notes
+### Notas
 
 [^1]: Leitura complementar: [Domain-driven design. Da Wikipédia, a enciclopédia livre](https://en.wikipedia.org/wiki/Domain-driven_design)
 

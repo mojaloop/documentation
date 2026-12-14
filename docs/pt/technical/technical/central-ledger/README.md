@@ -2,15 +2,15 @@
 i18n_source_sha: 103a61da42c413d100a62b89d79b1bd6080d4da3
 ---
 
-# Serviços do Central Ledger
+# Serviços do Central-Ledger
 
-O Central Ledger consiste numa série de serviços que facilitam a compensação e a liquidação de transferências entre os DFSP, incluindo as seguintes funções:
+O Central Ledger consiste numa série de serviços que facilitam a compensação e a liquidação de transferências entre os DFSPs, incluindo as seguintes funções:
 
 * Intermediação de mensagens em tempo real para a compensação de fundos
 * Manutenção de posições líquidas para uma liquidação líquida diferida
-* Atribuição de comissões ao nível do esquema e de comissões de transferência externa
+* Propagação de comissões ao nível do scheme e de comissões externas à transferência
 
-## 1. Conceção do processo do Central Ledger
+## 1. Conceção dos processos do Central Ledger
 
 ### 1.1 Visão geral da arquitetura
 
@@ -22,10 +22,10 @@ O Central Ledger consiste numa série de serviços que facilitam a compensação
 ### 2.1 Arquitetura de transferências de ponta a ponta para a v1.1
 ![Transfers Architecture for Mojaloop FSP Interoperability API v1.1](../../../../technical/technical/central-ledger/assets/diagrams/architecture/Transfers-Arch-End-to-End-v1.1.svg)
 
-### 2.2 Arquitetura de transferências de ponta a ponta para a versão 1.0
+### 2.2 Arquitetura de transferências de ponta a ponta para a v1.0
 ![Transfers Architecture for Mojaloop FSP Interoperability API v1.0](../../../../technical/technical/central-ledger/assets/diagrams/architecture/Transfers-Arch-End-to-End-v1.0.svg)
 
-## 3. Conceção de bases de dados
+## 3. Conceção da base de dados
 
 ### Nota
 
@@ -47,10 +47,10 @@ Resumo das tabelas específicas do processo de transferência;
 
 As tabelas restantes no ERD abaixo são tabelas de referência (azuis) ou específicas da liquidação (vermelhas) e estão incluídas como dependências diretas ou indiretas, a fim de ilustrar a relação entre as entidades específicas da transferência e as tabelas de transferência.
 
-A definição do esquema da base de dados do **Central Ledger** [Definição do esquema da base de dados do Central Ledger](../../../../technical/technical/central-ledger/assets/database/central-ledger-ddl-MySQLWorkbench.sql).
+A definição do schema da base de dados do **Central Ledger** [Definição do schema da base de dados do Central-Ledger](../../../../technical/technical/central-ledger/assets/database/central-ledger-ddl-MySQLWorkbench.sql).
 
 ![Central-Ledger Database Diagram](../../../../technical/technical/central-ledger/assets/database/central-ledger-schema.png)
 
-## 4. Especificação API
+## 4. Especificação da API
 
 Consulte o **Central Ledger API** na secção [API Specifications](../../../../technical/api/README.md#central-ledger-api).

@@ -2,7 +2,7 @@
 i18n_source_sha: c78539207addd49b110cf9375fd8f82074d5fa1c
 ---
 
-# Oráculos POST
+# POST Oracles
 
 Conceção para a criação de um Oracle endpoint por um operador do hub.
 

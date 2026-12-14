@@ -15,7 +15,7 @@ Este é um guia básico sobre como visualizar/atualizar com sucesso o ficheiro c
 * No separador «Projetos», clique com o botão direito do rato e crie um «Novo Diagrama ER».
 * Atribua um nome ao diagrama e selecione «central-ledger db» no assistente.
 
-* Copie o ficheiro «`central-ledger-schema-DBeaver.erd`» do módulo de documentação para «`DBeaverData/workspace/General/Diagrams`» na sua localização de armazenamento do DBeaver
-* Aceda ao ficheiro ERD recém-criado utilizando um editor de texto, procure por «`data-source id`» e copie o seu valor, que se assemelha a «`mysql5-171ea991174-1218b6e1bf273693`».
-* Utilize um editor de texto para aceder ao ficheiro «`central-ledger-schema-DBeaver.erd`» no diretório «ER Diagrams» e substitua o valor «`data-source id`» por aquele que copiou do ficheiro «erd» recém-criado.
-* O «`central-ledger-schema-DBeaver.erd`» deverá agora apresentar as tabelas tal como no «`central-ledger-schema.png`»
+* Copie o ficheiro `central-ledger-schema-DBeaver.erd` do módulo de documentação para `DBeaverData/workspace/General/Diagrams` na sua localização de armazenamento do DBeaver
+* Aceda ao ficheiro ERD recém-criado utilizando um editor de texto, procure por `data-source id` e copie o seu valor, que se assemelha a `mysql5-171ea991174-1218b6e1bf273693`.
+* Utilize um editor de texto para aceder ao ficheiro `central-ledger-schema-DBeaver.erd` no diretório «ER Diagrams» e substitua o valor `data-source id` por aquele que copiou do ficheiro «erd» recém-criado.
+* O `central-ledger-schema-DBeaver.erd` deverá agora apresentar as tabelas tal como no `central-ledger-schema.png`
