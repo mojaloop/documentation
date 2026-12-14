@@ -104,10 +104,10 @@ Probar un método distinto de compartir el estado, usando una versión ligera de
   - ¿Qué cambió: de 150 a 300 TPS?
 
 - Cómo procesamos los mensajes
-- Handler de posición (ejecutado en modo mixto, aleatorio 
+- Handler de posición (ejecutado en modo mixto, aleatorio)
   - Medición de la latencia
 
-1. 5 s para que la base de datos procese, X s para que Kafka procese
+1. 5 segundos para que la base de datos procese, X segundos para que Kafka procese
 2. ¿Cómo medir esto?
 
 ### Metas 
@@ -118,7 +118,7 @@ Probar un método distinto de compartir el estado, usando una versión ligera de
 4. Observar las contenciones en torno a la base de datos
 5. Base de datos compartida, 600MS sin errores
   - La contención está totalmente en la base de datos
-  - El cuello de botella es la base de datos (distribuir los sistemas para que se ejecuten de forma independiente 
+  - El cuello de botella es la base de datos (distribuir los sistemas para que se ejecuten de forma independiente) 
 
 
 
@@ -131,7 +131,7 @@ Probar un método distinto de compartir el estado, usando una versión ligera de
 1. Contención del handler del sistema 
     - Dónde se puede escalar el sistema
 1. Si hay cambios de arquitectura que tengamos que hacer, podemos explorarlo
-    - Coherencia para cada DFSP
+    - Consistencia para cada DFSP
     - Hilos de los flujos de información: pregunta abierta
 
 1. Resultados sesgados de una única base de datos para todos los DFSP     
@@ -153,12 +153,12 @@ Probar un método distinto de compartir el estado, usando una versión ligera de
  
 ### Problemas conocidos
 
-1. Recursos de CPU de carga en las máquinas (node esperando sin hacer nada): reoptimizar el código
+1. Carga de recursos de CPU en las máquinas (node esperando sin hacer nada): reoptimizar el código
 2. Los tiempos de procesamiento aumentan con el tiempo
 
 ## Optimización
  1. Monolítico distribuido - PRISM - eliminar las lecturas redundantes
- 2. Combinar los handlers: prepare+posición y fulfil+posición
+ 2. Combinar los handlers: prepare+position y fulfil+position
 
 ### ¿Qué estamos intentando arreglar?
   1. ¿Podemos escalar el sistema?    
