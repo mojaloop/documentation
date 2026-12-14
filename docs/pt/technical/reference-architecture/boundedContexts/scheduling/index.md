@@ -95,7 +95,7 @@ O BC de Programação deve cumprir os seguintes requisitos:
 
 * O BC deve registar as ações de criação, leitura e eliminação
 
-    * As atualizações serão facilitadas através das ações «Eliminar/Criar», conforme indicado na lista [Casos de Uso – UCs disponíveis UCs](#use-cases)]
+    * As atualizações serão facilitadas através das ações «Eliminar/Criar», conforme indicado na lista [Casos de Uso – UCs disponíveis UCs](#casos-de-uso)]
 
 * Lotes de tarefas
 

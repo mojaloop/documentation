@@ -26,18 +26,18 @@ Baseia-se na sessão de engenharia n.º Mojaloop Foundation *Infraestrutura para
 
 ### Índice
 
-1. [Na nuvem ou no local?](#1-cloud-or-on-premises)
-2. [Fundamentos físicos: locais, energia e rede](#2-physical-foundations-sites-power-and-network)
-3. [Dimensionamento do hardware: 500, 1 000 e 2 000 TPS](#3-sizing-the-hardware-500-1000-and-2000-tps)
-4. [Armazenamento e replicação: o que não deve comprar](#4-storage-and-replication-what-not-to-buy)
-5. [Escolha da plataforma](#5-platform-choice)
-6. [Alta disponibilidade, RPO e RTO](#6-high-availability-rpo-and-rto)
-7. [Utilização da plataforma](#7-operating-the-platform)
-8. [Perspetivas futuras: TigerBeetle](#8-looking-ahead-tigerbeetle)
-9. [Lista de verificação de aquisições](#9-procurement-checklist)
-10. [Questões a resolver no âmbito do seu programa](#10-questions-to-settle-within-your-scheme)
-11. [Glossário](#glossary)
-12. [Referências](#references)
+1. [Na nuvem ou no local?](#_1-na-nuvem-ou-no-local)
+2. [Fundamentos físicos: locais, energia e rede](#_2-infraestruturas-fisicas-instalacoes-energia-e-rede)
+3. [Dimensionamento do hardware: 500, 1 000 e 2 000 TPS](#_3-dimensionamento-do-hardware-500-1000-e-2000-tps)
+4. [Armazenamento e replicação: o que não deve comprar](#_4-armazenamento-e-replicacao-o-que-nao-deve-adquirir)
+5. [Escolha da plataforma](#_5-escolha-da-plataforma)
+6. [Alta disponibilidade, RPO e RTO](#_6-alta-disponibilidade-rpo-e-rto)
+7. [Utilização da plataforma](#_7-utilizacao-da-plataforma)
+8. [Perspetivas futuras: TigerBeetle](#_8-perspetivas-para-o-futuro-tigerbeetle)
+9. [Lista de verificação de aquisições](#_9-lista-de-verificacao-para-a-contratacao-publica)
+10. [Questões a resolver no âmbito do seu programa](#_10-questoes-a-resolver-no-ambito-do-seu-scheme)
+11. [Glossário](#glossario)
+12. [Referências](#referencias)
 
 ---
 
@@ -108,7 +108,7 @@ Esta única decisão determina, em grande medida, o seu RPO, o seu RTO e parte d
 | Dois locais: principal + recuperação de desastres assíncrona | Perda do site, com failover manual | Segundos de atraso na replicação | Minutos a horas (uma decisão humana) | As transferências em curso necessitam de reconciliação |
 | Três locais: dois ativos + testemunha de quórum | Perda do site, automaticamente | 0 (transferências confirmadas) | De alguns segundos a cerca de 1 minuto (deteção de falhas no site) | Requer uma baixa latência entre locais (RTT de alguns ms); cada commit contribui para isso |
 
-**Um site com três domínios de falha** (racks diferentes, zonas de alimentação diferentes) resiste à perda de um nó, de um rack, de um switch ou de uma fonte de alimentação. O RPO é zero para transferências confirmadas. Não há interrupção de serviço, apenas uma breve paragem de alguns segundos a cerca de um minuto para o tráfego que se encontrava no nó em falha. Isso inclui a base de dados, uma vez que o projeto de produção recomendado utiliza um Percona XtraDB Cluster de três nós ([Secção 6](#6-high-availability-rpo-and-rto)). A perda de todo o site constitui uma interrupção de serviço.
+**Um site com três domínios de falha** (racks diferentes, zonas de alimentação diferentes) resiste à perda de um nó, de um rack, de um switch ou de uma fonte de alimentação. O RPO é zero para transferências confirmadas. Não há interrupção de serviço, apenas uma breve paragem de alguns segundos a cerca de um minuto para o tráfego que se encontrava no nó em falha. Isso inclui a base de dados, uma vez que o projeto de produção recomendado utiliza um Percona XtraDB Cluster de três nós ([Secção 6](#_6-alta-disponibilidade-rpo-e-rto)). A perda de todo o site constitui uma interrupção de serviço.
 
 **Dois locais, um primário e outro de recuperação de desastres (DR), com replicação assíncrona,** garantem a continuidade da atividade em caso de perda de um local. No entanto:
 - **O RPO corresponde ao atraso na replicação,** normalmente de alguns segundos. Com a replicação assíncrona, o local primário confirma uma transferência antes de a alteração chegar ao local de recuperação de desastres (DR). Se todo o local primário for perdido, as transferências confirmadas que ainda se encontrem nessa janela serão perdidas com ele.

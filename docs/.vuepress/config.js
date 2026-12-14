@@ -2400,6 +2400,7 @@ module.exports = {
             ['contributing/critical-change-process', 'Processo de alteração crítica'],
             ['contributing/new-contributor-checklist', 'Lista de verificação para novos contribuidores'],
             ['contributing/pr-guidance', 'Orientações para pull requests'],
+            ['contributing/triaging-bugs', 'Triagem de erros'],
             ['contributing/code-of-conduct', 'Código de conduta'],
             ['contributing/signing-the-cla', 'Assinar o CLA'],
             ['contributing/cvd', 'Divulgar vulnerabilidades de segurança'],
@@ -2414,7 +2415,6 @@ module.exports = {
             ['standards/invariants', 'Invariantes do Mojaloop'],
             ['standards/versioning', 'Versionamento'],
             ['standards/creating-new-features', 'Criar novas funcionalidades'],
-            ['standards/triaging-bugs', 'Triagem de erros'],
             ['standards/ai_policy', 'Política de IA'],
           ]
         },

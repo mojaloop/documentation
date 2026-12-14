@@ -353,11 +353,8 @@ O Pagador FSP envia um pedido POST de transferências [^9] (POST /transfers) par
 
 Muitos casos de uso estipulam que a estrutura e a semântica do pedido devem ser validadas aquando da receção de um evento proveniente de um Contexto Delimitado interno. Isto não ocorre caso a caso, mas constitui sim um requisito a cumprir durante a fase de construção da Arquitetura de Referência. O que pretendemos transmitir ao demonstrar isto é que, internamente, todos os eventos e recursos disponíveis devem ser padronizados e verificados.
 
-[^1]: [Mojaloop
-Lista de Interfaces Comuns](../../commonInterfaces.md)
-[^2]: [Open API
-para FSP
-Documentação](https://docs.mojaloop.io/mojaloop-specification/)
+[^1]: [Lista de Interfaces Comuns do Mojaloop](../../commonInterfaces.md)
+[^2]: [Documentação da Open API for FSP Interoperability Specification](https://docs.mojaloop.io/mojaloop-specification/)
 [^3]: [Publicar Cotação - Definição](https://docs.mojaloop.io/mojaloop-specification/fspiop-api/documents/API%20Definition%20v1.1.html#6532-post-quotes)
 [^4]: [Obter Cotação - Definição](https://docs.mojaloop.io/mojaloop-specification/fspiop-api/documents/API%20Definition%20v1.1.html#6531-get-quotesid)
 [^5]: [Publicar Participante - Definição](https://docs.mojaloop.io/mojaloop-specification/fspiop-api/documents/API%20Definition%20v1.1.html#6233-post-participantstypeid)

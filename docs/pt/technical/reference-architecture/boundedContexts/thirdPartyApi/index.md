@@ -22,8 +22,8 @@ Os seguintes termos comuns são utilizados no presente BC:
 
 | Cenários | Descrição |
 | --------- | ----------- |
-| [Ligação](#linking-scenarios) | PISP Atividades de limpeza e manutenção |
-| [Transferência](#transfer-scenarios) | PISP Atividades de início da transferência |
+| [Ligação](#cenarios-de-ligacao) | PISP Atividades de limpeza e manutenção |
+| [Transferência](#cenarios-de-transferencia) | PISP Atividades de início da transferência |
 
 ## Cenários de ligação
 
@@ -53,7 +53,7 @@ O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situ
 
 #### Descrição
 
-O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situações em que um Utilizador PISP autorizado notifique o seu Titular de Conta DFSP da sua intenção de associar uma ou mais das suas contas a um PISP através de um Pedido de Consentimento. O pedido é processado através de um processo fora de banda [Emitir Consent](#dfsp-issue-consent) após a receção de uma resposta a um pedido de confirmação de autorização.  O resultado deste processo é o estabelecimento de uma relação de confiança entre o PISP Utilizador, o PISP e o DFSP Titular da Conta.  O switch atualiza os dados das contas dos participantes em conformidade.
+O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situações em que um Utilizador PISP autorizado notifique o seu Titular de Conta DFSP da sua intenção de associar uma ou mais das suas contas a um PISP através de um Pedido de Consentimento. O pedido é processado através de um processo fora de banda [Emitir Consent](#dfsp-emissao-de-consentimento) após a receção de uma resposta a um pedido de confirmação de autorização.  O resultado deste processo é o estabelecimento de uma relação de confiança entre o PISP Utilizador, o PISP e o DFSP Titular da Conta.  O switch atualiza os dados das contas dos participantes em conformidade.
 
 #### Diagrama de fluxo
 
@@ -66,7 +66,7 @@ O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situ
 
 O fluxo de trabalho proporcionado por esta UC permite que o Switch trate de situações em que um Titular de Conta DFSP responde a um Pedido de Consentimento recebido de um Utilizador PISP autorizado e autenticado. O Titular de Conta DFSP emite um pedido ao PISP, através do Switch, para que o Utilizador PISP crie uma Credencial de identificação no seu dispositivo.  Após a receção da credencial de identificação, verificada pelo Titular da Conta DFSP emissor, tanto os registos da Conta do Switch como os do Titular da Conta DFSP são atualizados com a Credencial do Utilizador PISP e as contas associadas, e o Utilizador PISP é notificado de que a(s) sua(s) Conta(s) do Titular da Conta DFSP foi(foram) associada(s) com sucesso ao seu perfil PISP.
 
-***Nota:*** *A Questão de Consentimento surge em resposta a um Pedido de Consentimento apresentado por um Utilizador PISP autorizado para associar uma ou mais das suas Contas de Titular de Conta DFSP ao seu perfil PISP, seguindo o fluxo de trabalho indicado no [PISP Pedido de Consentimento](#pisp-consent-request) UC acima*
+***Nota:*** *A Questão de Consentimento surge em resposta a um Pedido de Consentimento apresentado por um Utilizador PISP autorizado para associar uma ou mais das suas Contas de Titular de Conta DFSP ao seu perfil PISP, seguindo o fluxo de trabalho indicado no [PISP Pedido de Consentimento](#pisp-pedido-de-consentimento) UC acima*
 
 #### Diagrama de fluxo
 

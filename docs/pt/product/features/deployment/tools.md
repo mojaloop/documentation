@@ -42,7 +42,7 @@ O HELM Deploy fornece capacidades de deployment prontas para produção através
 > **🔗 Documentação técnica:**  
 > - [Guia de deployment do Mojaloop (em inglês)](../../../../technical/technical/deployment-guide/README.md) - Documentação completa do deployment com HELM
 > - [Guia de estratégia de atualização (em inglês)](../../../../technical/technical/deployment-guide/upgrade-strategy-guide.md) - Procedimentos de atualização do HELM  
-> - [Resolução de problemas de deployment (em inglês)](../../../../technical/technical/deployment-guide/deployment-troubleshooting.md) - Problemas comuns e soluções
+> - [Resolução de problemas de deployment](../../../technical/technical/deployment-guide/deployment-troubleshooting.md) - Problemas comuns e soluções
 
 ### Requisitos de infraestrutura
 

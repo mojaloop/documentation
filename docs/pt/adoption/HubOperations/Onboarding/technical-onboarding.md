@@ -139,7 +139,7 @@ O MCM Client está incorporado no Payment Manager, ao passo que o MCM Server se 
 
 Para compreender em detalhe o que implica ligar um DFSP a um ambiente Mojaloop, é importante analisar mais de perto os requisitos de segurança do Mojaloop.
 
-Esta secção descreve os protocolos que protegem a comunicação entre os DFSPs e o Hub Mojaloop. Para orientações sobre a avaliação do hardware e do ambiente de alojamento no domínio do DFSP, consulte [Orientações de arquitetura de segurança para a infraestrutura dos DFSPs (em inglês)](../../../../product/features/dfsp-infrastructure-security.md).
+Esta secção descreve os protocolos que protegem a comunicação entre os DFSPs e o Hub Mojaloop. Para orientações sobre a avaliação do hardware e do ambiente de alojamento no domínio do DFSP, consulte [Orientações de arquitetura de segurança para a infraestrutura dos DFSPs](../../../product/features/dfsp-infrastructure-security.md).
 
 O Mojaloop exige a implementação das seguintes medidas de segurança para proteger os dados trocados entre os DFSPs:
 

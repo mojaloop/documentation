@@ -1,5 +1,5 @@
 ---
-i18n_source_sha: afb76ba6884d13bab87c8252355a81d4a503da1e
+i18n_source_sha: 7ac12c5967dafa445038b4955eeaed5cda92cdb5
 ---
 
 # Perguntas Frequentes
@@ -153,7 +153,7 @@ _Assim que um Pagador FSP envia uma transação financeira a um Beneficiário FS
 
 No entanto, *Reembolsos* é um caso de uso permitido pela versão API.
 
-### 26. Erro no ffg. com a instalação do microk8s: «MountVolume.SetUp falhou»?
+### 26. Erro durante a instalação do Kubernetes: «MountVolume.SetUp failed»?
 
 Pareceria ser um problema de espaço, mas foram atribuídos mais de 100 GiB de armazenamento EBS.
 O problema resolveu-se por si só ao fim de 45 minutos. A implementação inicial do projeto mojaloop pode demorar algum tempo a estabilizar-se.

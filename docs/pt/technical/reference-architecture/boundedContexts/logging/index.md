@@ -20,6 +20,5 @@ Os Contextos Delimitados devem publicar os eventos num formato definido e utiliz
 <!-- Footnotes themselves at the bottom. -->
 ## Notes
 
-[^1]: [Mojaloop
-Lista de Interfaces Comuns](../../refarch/commonInterfaces.md)
+[^1]: [Lista de Interfaces Comuns do Mojaloop](../../refarch/commonInterfaces.md)
 [^2]: [Auditoria do Contexto Delimitado](../auditing/index.md)

@@ -1,5 +1,5 @@
 ---
-i18n_source_sha: 0929fb7d0297b146c9fce43bcc10e45e506670e9
+i18n_source_sha: af2d7dab82fbabcd303b511290df0e6e5e7708d7
 ---
 
 # Resolução de problemas de deployment
@@ -88,11 +88,11 @@ Certifique-se de que está a deployar o Mojaloop Helm charts v10.x ou versões a
 
 3. Tenha em atenção que o deployment do Mojaloop através do Helm pode demorar alguns minutos a iniciar-se pela primeira vez, dependendo dos recursos disponíveis e das especificações do sistema. Este processo poderá demorar entre 2 e 10 minutos.
 
-### 2.3. MicroK8s — Problemas de conectividade
+### 2.3. Problemas de conectividade da rede de pods
 
 #### 2.3.1 Descrição
 
-Os meus pods não conseguem aceder à Internet nem comunicar entre si (mas o meu computador anfitrião do MicroK8s consegue).
+Os meus pods não conseguem aceder à Internet nem comunicar entre si (mas o meu computador anfitrião do Kubernetes consegue).
 
 Um exemplo disso é o facto de os registos do Central Ledger indicarem que existe um erro no transporte do Broker, conforme se pode ver no exemplo seguinte:
 
@@ -119,11 +119,14 @@ ou, se utilizar o ufw:
 sudo ufw default allow routed
 ```
 
-O comando «inspect» do MicroK8s pode ser utilizado para verificar a configuração da firewall:
+Para verificar a configuração atual da firewall no anfitrião:
 
 ```bash
-microk8s.inspect
+sudo iptables -S FORWARD
+sudo ufw status verbose
 ```
+
+A distribuição de Kubernetes utilizada também pode disponibilizar a sua própria ferramenta de diagnóstico (por exemplo, `k3s check-config` para o K3s).
 
 ## 3. Problemas com o Ingress
 

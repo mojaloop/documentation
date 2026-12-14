@@ -8,12 +8,12 @@ Este documento fornece orientações sobre a ordem em que os repositórios NodeJ
 
 ## Índice
 
-- [Sequência de atualização do repositório NodeJS](#nodejs-repository-update-sequence)]
-  - [Índice](#table-of-contents)
-  - [Categorias do repositório](#repository-categories)
-  - [Processo de atualização](#update-process)
-  - [Requisitos de teste](#testing-requirements)
-  - [Mojaloop Sequência de Repo](#mojaloop-repo-sequence)
+- [Sequência de atualização do repositório NodeJS](#mojaloop-sequencia-de-atualizacao-do-repositorio)]
+  - [Índice](#indice)
+  - [Categorias do repositório](#categorias-do-repositorio)
+  - [Processo de atualização](#processo-de-atualizacao)
+  - [Requisitos de teste](#requisitos-de-ensaio)
+  - [Mojaloop Sequência de Repo](#mojaloop-sequencia-de-repo)
 
 ## Categorias do repositório
 
