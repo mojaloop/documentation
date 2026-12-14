@@ -2,7 +2,7 @@
 i18n_source_sha: 6709b144a36be3b9bbc9caeeca4a035e18906443
 ---
 
-# Citação do POST
+# POST da cotação
 
 Pedido de cotação para um projeto por parte de um FSP.
 

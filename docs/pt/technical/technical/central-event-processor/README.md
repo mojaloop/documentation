@@ -2,7 +2,7 @@
 i18n_source_sha: 45b2203f86b11b55c62e60735121ddff82401ef0
 ---
 
-# Serviço do Processador Central de Eventos
+# Central Event Processor Service
 
 O serviço Central Event Processor (CEP) permite monitorizar um conjunto pré-definido/configurado de regras ou padrões de negócio.
 

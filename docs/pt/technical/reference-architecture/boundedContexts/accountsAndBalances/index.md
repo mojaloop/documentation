@@ -2,9 +2,9 @@
 i18n_source_sha: 4503991da1c09789524a4d7a6008d6519068daec
 ---
 
-# Contas e Saldos BC
+# BC de Contas e Saldos
 
-O BC de Contas e Saldos funciona como a «razão geral» do sistema. Interage principalmente com os BC de Liquidações, de Ciclo de Vida dos Participantes e de Transferências, e é um subsistema dirigido, o que significa que depende dos BC que o utilizam como «sistema financeiro de registo» para a contabilidade financeira.
+O BC de Contas e Saldos funciona como a «razão geral» do sistema. Interage principalmente com os BCs de Liquidações, de Ciclo de Vida dos Participantes e de Transferências, e é um subsistema dirigido, o que significa que depende dos BCs que o utilizam como «sistema financeiro de registo» para a contabilidade financeira.
 
 **Nota:**
 
@@ -71,7 +71,7 @@ Consultar os limites de liquidez CR/DR a partir de [Gestão do Ciclo de Vida dos
 ![Use Case - PLCM BC](../../../../../technical/reference-architecture/boundedContexts/participantLifecycleManagement/assets/ML2RA_PLM-ucLiquidityCoverQuery_Apr22-a_1429.png)
 >Diagrama de fluxo de trabalho da UC: Consultas relativas à cobertura de liquidez
 
-### Consultar lançamentos contábeis
+### Consultar lançamentos contabilísticos
 
 #### Descrição
 
@@ -105,21 +105,21 @@ Inserção de lançamentos contabilísticos a partir do [BC](../settlements/inde
 
 - Conta
   - accountId
-  - tipo de conta da razão geral
+  - ledgerAccountType
   - ledgerAccountState
-  - limite de débito
-  - limite de crédito
-  - saldo a débito
-  - saldo credor
+  - debitLimit
+  - creditLimit
+  - debitBalance
+  - creditBalance
 - Registo no diário
   - journalEntryId
   - debitAccountId
   - creditAccountId
-  - tipo de lançamento contábil
-  - montante da transferência
+  - journalEntryType
+  - transferAmount
   - transferTimestamp
 
 <!-- Footnotes themselves at the bottom. -->
 <!-- ## Notes -->
 
-[^1]: Interfaces comuns: [Mojaloop Lista de interfaces comuns](../../commonInterfaces.md)
+[^1]: Interfaces comuns: [Lista de Interfaces Comuns do Mojaloop](../../commonInterfaces.md)

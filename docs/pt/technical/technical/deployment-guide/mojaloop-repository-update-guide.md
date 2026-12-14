@@ -2,22 +2,22 @@
 i18n_source_sha: d4aa81c5d30e3863a304694786f1951c2ac5d986
 ---
 
-# Mojaloop Sequência de atualização do repositório
+# Sequência de atualização dos repositórios do Mojaloop
 
-Este documento fornece orientações sobre a ordem em que os repositórios NodeJS Mojaloop devem ser atualizados aquando do lançamento de novas funcionalidades e/ou da manutenção Mojaloop. Isto é importante para garantir que cada um dos serviços que fazem parte de uma release Mojaloop utilize a dependência correta do repositório Mojaloop. Esta é a atualização relativa à versão Mojaloop RC v17; à medida que a Mojaloop evolui, esta informação deverá ser atualizada com novos componentes (e eliminar os componentes que forem removidos).
+Este documento fornece orientações sobre a ordem em que os repositórios NodeJS do Mojaloop devem ser atualizados aquando do lançamento de novas funcionalidades e/ou da manutenção do Mojaloop. Isto é importante para garantir que cada um dos serviços que fazem parte de uma release do Mojaloop utiliza a dependência correta dos repositórios do Mojaloop. Esta é a atualização relativa ao Mojaloop RC v17; à medida que o Mojaloop evolui, esta informação deverá ser atualizada com novos componentes (e eliminar os componentes que forem removidos).
 
 ## Índice
 
-- [Sequência de atualização do repositório NodeJS](#nodejs-repository-update-sequence)]
-  - [Índice](#table-of-contents)
-  - [Categorias do repositório](#repository-categories)
-  - [Processo de atualização](#update-process)
-  - [Requisitos de teste](#testing-requirements)
-  - [Mojaloop Sequência de Repo](#mojaloop-repo-sequence)
+- [Sequência de atualização dos repositórios NodeJS](#sequencia-de-atualizacao-dos-repositorios-do-mojaloop)
+  - [Índice](#indice)
+  - [Categorias de repositórios](#categorias-de-repositorios)
+  - [Processo de atualização](#processo-de-atualizacao)
+  - [Requisitos de teste](#requisitos-de-teste)
+  - [Sequência de repositórios do Mojaloop](#sequencia-de-repositorios-do-mojaloop)
 
-## Categorias do repositório
+## Categorias de repositórios
 
-A seguir, apresentam-se as categorias dos Mojaloop repositórios NodeJS:
+A seguir, apresentam-se as categorias dos repositórios NodeJS do Mojaloop:
 
 1. **Bibliotecas dos Serviços Centrais**
    - `central-services-shared`
@@ -95,7 +95,7 @@ A seguir, apresentam-se as categorias dos Mojaloop repositórios NodeJS:
    - Verificar a funcionalidade de ponta a ponta
    - Verifique se há impactos no desempenho (roadmap, após a v17)
 
-## Requisitos de ensaio
+## Requisitos de teste
 
 Para cada repositório, siga as instruções de teste indicadas no ficheiro README e execute:
 
@@ -106,68 +106,68 @@ Para cada repositório, siga as instruções de teste indicadas no ficheiro READ
 
 2. **Testes de integração**
    - Teste com serviços dependentes
-   - Verifique a compatibilidade com a versão API
+   - Verifique a compatibilidade com a versãa API
    - Verifique o tratamento de eventos
 
 3. **Testes de ponta a ponta**
-   - Executar o conjunto de ferramentas de teste «Mojaloop»
+   - Executar o conjunto de ferramentas de teste Mojaloop
    - Verificar os fluxos de transações
    - Testar cenários de erro
 
 
-## Mojaloop. Sequência de Repo
+## Sequência de repositórios do Mojaloop
 
-A tabela seguinte apresenta uma visão detalhada de Mojaloop repositórios e das respetivas dependências. Esta informação é fundamental para compreender a ordem correta das atualizações ao lidar com alterações nas dependências ou vulnerabilidades.
+A tabela seguinte apresenta uma visão detalhada dos repositórios do Mojaloop e das respetivas dependências. Esta informação é fundamental para compreender a ordem correta das atualizações ao lidar com alterações nas dependências ou vulnerabilidades.
 
 | Sequência | Repo | Dependências |
 |---|---|---|
-| 1 | trechos de API |  |
-| 2 | ml-número |  |
-| 3 | biblioteca-de-bases-de-dados |  |
-| 4 | registador-de-serviços-centrais |  |
-| 5 | métricas-dos-serviços-centrais |  |
-| 6 | gestão-de-erros-dos-serviços-centrais |  |
+| 1 | api-snippets |  |
+| 2 | ml-number |  |
+| 3 | database-lib |  |
+| 4 | central-services-logger |  |
+| 5 | central-services-metrics |  |
+| 6 | central-services-error-handling |  |
 | 7 | ml-testing-toolkit-shared-lib |  |
 | 8 | logging-bc-public-types-lib |  |
-| 9 | plataforma-biblioteca-partilhada-tipos-de-mensagens-biblioteca |  |
+| 9 | platform-shared-lib-messaging-types-lib |  |
 | 10 | elastic-apm-node |  |
 | 11 | elastic-apm-node-opentracing |  |
-| 12 | object-store-libp | registador-de-serviços-centrais |
-| 13 | área-de-serviços-centrais |  |
-| 14 | serviços-centrais-de-saúde | gestão-de-erros-dos-serviços-centrais, registo-de-erros-dos-serviços-centrais |
+| 12 | object-store-libp | central-services-logger |
+| 13 | central-services-stream |  |
+| 14 | central-services-health | central-services-error-handling, central-services-logger |
 | 15 | event-sdk | central-services-stream, central-services-logger, central-services-stream |
 | 16 | inter-scheme-proxy-cache-lib | central-services-logger, central-services-shared, inter-scheme-proxy-cache-lib, central-services-error-handling, central-services-logger, central-services-metrics, event-sdk |
-| 17 | ml-schema-transformer-lib | gestão-de-erros-dos-serviços-centrais, registo-dos-serviços-centrais, recursos-partilhados-dos-serviços-centrais, componentes-padrão-do-SDK, biblioteca-de-transformação-de-esquemas-de-ML |
-| 18 | sdk-componentes-padrão |  |
-| 19 | serviços-centrais-partilhados |  |
-| 20 | plataforma-biblioteca-partilhada-nodejs-cliente-kafka-lib |  |
+| 17 | ml-schema-transformer-lib | central-services-error-handling, central-services-logger, central-services-shared, sdk-standard-components, ml-schema-transformer-lib |
+| 18 | sdk-standard-components |  |
+| 19 | central-services-shared |  |
+| 20 | platform-shared-lib-nodejs-kafka-client-lib |  |
 | 21 | logging-bc-client-lib |  |
-| 22 | **account-lookup-service** | gestão-de-erros-dos-serviços-centrais, integridade-dos-serviços-centrais, registo-dos-serviços-centrais, métricas-dos-serviços-centrais, componentes-partilhados-dos-serviços-centrais, fluxo-dos-serviços-centrais, biblioteca-de-bases-de-dados, SDK-de-eventos, biblioteca-de-cache-de-proxy-entre-esquemas, componentes-padrão-do-SDK, componentes-padrão-do-SDK, registador-de-serviços-centrais, partilhado-de-serviços-centrais, fluxo-de-serviços-centrais |
+| 22 | **account-lookup-service** | central-services-error-handling, central-services-health, central-services-logger, central-services-metrics, central-services-shared, central-services-stream, database-lib, event-sdk, inter-scheme-proxy-cache-lib, sdk-standard-components, sdk-standard-components, central-services-logger, central-services-shared, central-services-stream |
 | 23 | **als-consent-oracle** | api-snippets, central-services-health, central-services-shared, sdk-standard-components, central-services-error-handling, central-services-logger, central-services-metrics, event-sdk |
 | 24 | **als-oracle-pathfinder** | central-services-logger, central-services-shared |
 | 25 | **auth-service** | api-snippets, central-services-health, central-services-shared, event-sdk, sdk-standard-components, central-services-error-handling, central-services-logger, central-services-metrics, event-sdk |
-| 26 | **bulk-api-adapter** | gestão-de-erros-dos-serviços-centrais, integridade-dos-serviços-centrais, registo-dos-serviços-centrais, métricas-dos-serviços-centrais, recursos-partilhados-dos-serviços-centrais, fluxo-dos-serviços-centrais, SDK-de-eventos, biblioteca-de-armazenamento-de-objetos |
-| 27 | **central-event-processor** | gestão-de-erros-dos-serviços-centrais, estado-dos-serviços-centrais, registo-dos-serviços-centrais, métricas-dos-serviços-centrais, recursos-partilhados-dos-serviços-centrais, fluxo-dos-serviços-centrais, SDK-de-eventos |
-| 28 | **central-ledger** | gestão-de-erros-dos-serviços-centrais, integridade-dos-serviços-centrais, registo-dos-serviços-centrais, métricas-dos-serviços-centrais, recursos-partilhados-dos-serviços-centrais, fluxo-dos-serviços-centrais, biblioteca-de-bases-de-dados, SDK-de-eventos, biblioteca-de-cache-do-proxy-entre-schemes, número-ml, biblioteca-de-armazenamento-de-objetos |
-| 29 | **central-settlement** | central-ledger, base-de-dados-dos-serviços-centrais, gestão-de-erros-dos-serviços-centrais, integridade-dos-serviços-centrais, registo-dos-serviços-centrais, recursos-partilhados-dos-serviços-centrais, fluxo-dos-serviços-centrais, SDK-de-eventos, número-ml |
-| 30 | **notificador por e-mail** | gestão-de-erros-dos-serviços-centrais, integridade-dos-serviços-centrais, registo-dos-serviços-centrais, métricas-dos-serviços-centrais, recursos-partilhados-dos-serviços-centrais, fluxo-dos-serviços-centrais, SDK-de-eventos |
+| 26 | **bulk-api-adapter** | central-services-error-handling, central-services-health, central-services-logger, central-services-metrics, central-services-shared, central-services-stream, event-sdk, object-store-lib |
+| 27 | **central-event-processor** | central-services-error-handling, central-services-health, central-services-logger, central-services-metrics, central-services-shared, central-services-stream, event-sdk |
+| 28 | **central-ledger** | central-services-error-handling, central-services-health, central-services-logger, central-services-metrics, central-services-shared, central-services-stream, database-lib, event-sdk, inter-scheme-proxy-cache-lib, ml-number, object-store-lib |
+| 29 | **central-settlement** | central-ledger, central-services-database, central-services-error-handling, central-services-health, central-services-logger, central-services-shared, central-services-stream, event-sdk, ml-number |
+| 30 | **email-notifier** | central-services-error-handling, central-services-health, central-services-logger, central-services-metrics, central-services-shared, central-services-stream, event-sdk |
 | 31 | **event-sidecar** | central-services-logger, central-services-metrics, central-services-stream, event-sdk |
-| 32 | **processador de fluxo de eventos** | serviços-centrais-saúde, serviços-centrais-registo, serviços-centrais-métricas, serviços-centrais-partilhados, serviços-centrais-fluxo, nó-elastic-apm, nó-elastic-apm-opentracing, SDK-de-eventos |
-| 33 | **mojaloop-simulator** | registador-de-serviços-centrais |
-| 34 | **ml-api-adapter** | gestão-de-erros-dos-serviços-centrais, integridade-dos-serviços-centrais, registo-dos-serviços-centrais, métricas-dos-serviços-centrais, recursos-partilhados-dos-serviços-centrais, fluxo-dos-serviços-centrais, SDK-de-eventos, componentes-padrão-do-SDK, biblioteca-de-bases-de-dados, biblioteca-de-cache-do-proxy-entre-esquemas |
+| 32 | **event-stream-processor** | central-services-health, central-services-logger, central-services-metrics, central-services-shared, central-services-stream, elastic-apm-node, elastic-apm-node-opentracing, event-sdk |
+| 33 | **mojaloop-simulator** | central-services-logger |
+| 34 | **ml-api-adapter** | central-services-error-handling, central-services-health, central-services-logger, central-services-metrics, central-services-shared, central-services-stream, event-sdk, sdk-standard-components, database-lib, inter-scheme-proxy-cache-lib |
 | 35 | **ml-testing-toolkit** | central-services-logger, central-services-metrics, ml-schema-transformer-lib, ml-testing-toolkit-shared-lib, sdk-standard-components |
 | 36 | **ml-testing-toolkit-client-lib** | central-services-logger, ml-testing-toolkit-shared-lib, sdk-standard-components |
 | 37 | **ml-testing-toolkit-ui** | ml-testing-toolkit-shared-lib |
-| 38 | **quoting-service** | gestão-de-erros-dos-serviços-centrais, integridade-dos-serviços-centrais, registo-dos-serviços-centrais, métricas-dos-serviços-centrais, recursos-partilhados-dos-serviços-centrais, fluxo-dos-serviços-centrais, SDK-de-eventos, biblioteca-de-cache-do-proxy-entre-schemes, número-de-ML, componentes-padrão-do-SDK |
-| 39 | **simulador** (versão antiga, oráculo ALS) | gestão-de-erros-dos-serviços-centrais, registo-dos-serviços-centrais, métricas-dos-serviços-centrais, recursos-partilhados-dos-serviços-centrais, SDK-de-eventos, componentes-padrão-do-SDK |
-| 40 | **sdk-scheme-adapter** | api-snippets, tratamento-de-erros-dos-serviços-centrais, registador-dos-serviços-centrais, métricas-dos-serviços-centrais, recursos-partilhados-dos-serviços-centrais, SDK-de-eventos, componentes-padrão-do-SDK |
-| 41 | **thirdparty-api-svc** | api-snippets, serviços-centrais-partilhados, serviços-centrais-stream, serviços-centrais-gestão-de-erros, serviços-centrais-registo, serviços-centrais-métricas, event-sdk |
-| 42 | **thirdparty-sdk** | api-snippets, tratamento-de-erros-dos-serviços-centrais, métricas-dos-serviços-centrais, recursos-partilhados-dos-serviços-centrais, sdk-scheme-adapter, componentes-padrão-do-SDK |
-| 43 | **transaction-requests-service** | gestão-de-erros-dos-serviços-centrais, integridade-dos-serviços-centrais, registo-dos-serviços-centrais, métricas-dos-serviços-centrais, recursos-partilhados-dos-serviços-centrais, SDK-de-eventos, biblioteca-partilhada-do-kit-de-ferramentas-de-teste-de-ML |
+| 38 | **quoting-service** | central-services-error-handling, central-services-health, central-services-logger, central-services-metrics, central-services-shared, central-services-stream, event-sdk, inter-scheme-proxy-cache-lib, ml-number, sdk-standard-components |
+| 39 | **simulator** (legacy, ALS oracle) | central-services-error-handling, central-services-logger, central-services-metrics, central-services-shared, event-sdk, sdk-standard-components |
+| 40 | **sdk-scheme-adapter** | api-snippets, central-services-error-handling, central-services-logger, central-services-metrics, central-services-shared, event-sdk, sdk-standard-components |
+| 41 | **thirdparty-api-svc** | api-snippets, central-services-shared, central-services-stream, central-services-error-handling, central-services-logger, central-services-metrics, event-sdk |
+| 42 | **thirdparty-sdk** | api-snippets, central-services-error-handling, central-services-metrics, central-services-shared, sdk-scheme-adapter, sdk-standard-components |
+| 43 | **transaction-requests-service** | central-services-error-handling, central-services-health, central-services-logger, central-services-metrics, central-services-shared, event-sdk, ml-testing-toolkit-shared-lib |
 
-### Visualização da sequência de atualizações
+### Visualização da sequência de atualização
 
-O diagrama seguinte ilustra a sequência de atualização recomendada para Mojaloop repositórios, tendo em conta as suas dependências e relações:
+O diagrama seguinte ilustra a sequência de atualização recomendada para os repositórios do Mojaloop, tendo em conta as suas dependências e relações:
 
 ![Repository Update Sequence](../../../../technical/technical/deployment-guide/assets/diagrams/repositoryUpdate/repository-update-sequence.svg)
 

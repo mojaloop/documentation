@@ -33,7 +33,7 @@ Este guia resume os passos necessários para começar a trabalhar como contribui
   - https://github.com/mojaloop/central-ledger/blob/master/Onboarding.md
   - https://github.com/mojaloop/ml-api-adapter/blob/master/Onboarding.md
 
-- (Opcional:) Corra você mesmo um switch completo com Kubernetes https://mojaloop.io/documentation/deployment-guide/ _(nota: se correr localmente, o seu cluster Kubernetes precisará de 8GB ou mais de RAM)_
+- (Opcional:) Execute por conta própria um switch completo com Kubernetes https://mojaloop.io/documentation/deployment-guide/ _(nota: se correr localmente, o seu cluster Kubernetes precisará de 8GB ou mais de RAM)_
 
 ## 2. Encontrar um issue
 

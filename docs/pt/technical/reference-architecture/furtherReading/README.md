@@ -40,7 +40,7 @@ Os recursos abaixo fazem parte das Mojaloop. Reuniões Técnicas organizadas pel
 | Iteração do projeto (PI) | Período | Descrição | Link/URL |
 | --- | --- | --- | --- |
 | PI-13 | Janeiro de 2021 | Mojaloop Atualização sobre desempenho, escalabilidade e arquitetura | [PI-13: Apresentação e gravação](https://community.mojaloop.io/t/mojaloop-performance-scalability-and-architecture-update/240) |
-| PI-14 | Abril de 2021 | Abertura e «Mojaloop» — Arquitetura de Referência e TigerBeetle | [Gravação do PI-14 (YouTube)](https://www.youtube.com/watch?v=UHxULJXIzj8) |
+| PI-14 | Abril de 2021 | Abertura e Mojaloop — Arquitetura de Referência e TigerBeetle | [Gravação do PI-14 (YouTube)](https://www.youtube.com/watch?v=UHxULJXIzj8) |
 | PI-15 | Julho de 2021 | Arquitetura de Referência v1.0 | [Recursos PI-15](https://mojaloopcommunitymeeting.us2.pathable.com/meetings/virtual/ookcbEc6aDZgwyo2n) / [Biblioteca de vídeos PI-15 (YouTube)](https://www.youtube.com/playlist?list=PLSamWCIlxVXujHm4CWfyl6uLzcXJE1Zi_) |
 | PI-16 | Outubro de 2021 | Arquitetura de referência e atualização para a versão 2 | [Agenda PI-16](https://github.com/mojaloop/documentation-artifacts/tree/master/presentations/pi_16_october_2021) / [Biblioteca de Vídeos PI-16](https://mojaloop.io/video/pi-16-mojaloop-community-meeting-technical-sessions-october-2021/) |
 | PI-17 | Janeiro de 2022 | Arquitetura de Referência: Documentação e atualizações da versão seguinte | [Apresentação da Arquitetura de Referência PI-17 (YouTube)](https://youtu.be/kqbEVbglBEM) |

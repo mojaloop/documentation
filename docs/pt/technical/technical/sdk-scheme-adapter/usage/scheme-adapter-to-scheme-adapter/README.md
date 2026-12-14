@@ -2,9 +2,9 @@
 i18n_source_sha: b345958586d80898bb6667895659a812b2e387b4
 ---
 
-# Testes entre adaptadores scheme
+# Testes de Scheme Adapter para Scheme Adapter
 
-Uma documentação detalhada destinada aos dfsps que pretendam testar a transferência de fundos de um adaptador de esquema para outro, utilizando diretamente os serviços de backend simulado e do simulador Mojaloop.
+Uma documentação detalhada destinada aos dfsps que pretendam testar a transferência de fundos de um Scheme Adapter para outro, utilizando diretamente os serviços de backend simulado e do simulador Mojaloop.
 
 ![Overview](../../../../../../technical/technical/sdk-scheme-adapter/usage/scheme-adapter-to-scheme-adapter/scheme-adapter-to-scheme-adapter-overview.png)
 
@@ -18,7 +18,7 @@ Uma documentação detalhada destinada aos dfsps que pretendam testar a transfer
 
 A ideia consiste em executar dois scripts do `docker-compose` em paralelo a partir dos dois serviços acima referidos. Para evitar conflitos, é necessário editar os ficheiros `docker-compose.yml` e especificar os nomes dos contentores.
 
-### Mojaloop Serviço de simulação
+### Serviço Mojaloop Simulator
 
 Por favor, descarregue o repositório do Simulador Mojaloop
 ```
@@ -54,7 +54,7 @@ services:
       - redis1
 ```
 
-* Edite o ficheiro src/sim-backend.env e altere o nome do contentor do adaptador de scheme nesse ficheiro. Consulte as linhas seguintes.
+* Edite o ficheiro src/sim-backend.env e altere o nome do contentor do Scheme Adapter nesse ficheiro. Consulte as linhas seguintes.
 
 ```
 OUTBOUND_ENDPOINT=http://sa_sim1:4001
@@ -96,9 +96,9 @@ curl -X GET "http://localhost:3003/repository/parties" -H "accept: */*"
 
 Vamos passar à configuração de outra instância do adaptador scheme com um backend simulado (DFSP).
 
-### DFSP Serviço de backend simulado
+### Serviço DFSP Mock Backend
 
-O backend de simulação «DFSP» é uma implementação mínima do exemplo «DFSP». De momento, apenas são permitidas funções básicas.
+O backend de simulação DFSP é uma implementação mínima do exemplo DFSP. De momento, apenas as funções básicas têm suporte.
 
 Por favor, descarregue o seguinte repositório
 ```
@@ -156,8 +156,8 @@ docker-compose up -d
 ```
 
 ## Tente enviar dinheiro
-Tente enviar fundos a partir de «payerfsp» (Mock DFSP) para um MSISDN que se encontre em «payeefsp» (Simulador Mojaloop) através do adaptador de esquema.
-Execute o seguinte comando «curl» para enviar um comando ao serviço Mock DFSP.
+Tente enviar fundos a partir de «payerfsp» (Mock DFSP) para um MSISDN que se encontre em «payeefsp» (Simulador Mojaloop) através do Scheme Adapter.
+Execute o seguinte comando curl para enviar um comando ao serviço Mock DFSP.
 ```
 curl -X POST \
   http://localhost:23000/send \

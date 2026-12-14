@@ -166,6 +166,19 @@ Decided while translating `docs/pt/product/**`; binding across the locale from h
 | payload, callback, release, roadmap, framework, pipeline, back office | *not translated* | carga útil | `o payload`, `o callback`, `a framework` |
 | billion | **mil milhões** | bilião | Already in A.5; repeated because `product/**` quotes volumes |
 
+### A.4.2 Terms settled in the `technical` section
+
+Decided while revising `docs/pt/technical/**`; binding across the locale from here on.
+
+| English | Approved | Do not use | Notes |
+| --- | --- | --- | --- |
+| bounded context, BC | **contexto delimitado**, **BC** | a.C., Colúmbia Britânica | The acronym stays `BC` and precedes the name: `BC de Liquidações` |
+| handler, and handler names | *not translated* | manipulador, gestor, processador | `o handler`. `Position Handler Consume` stays as in the sidebar |
+| party (resource, role in a lookup) | **parte** | festa, partido | `GET /parties` stays literal |
+| core banking system | **sistema de core banking** | sistema bancário central | The wrong form means a central bank's system |
+| Helm chart | *not translated* | gráfico Helm | `o Helm chart` |
+| event, interface, package and field names | *not translated* | | `TransferPrepared`, `central-services-logger`, `debitLimit`: identifiers, even outside code spans |
+
 **ISO 20022 element tables.** In `product/features/Iso20022/v1.0/script/*.md`, the `<tr class=required|optional|unsupported>` rows reproduce ISO 20022 data-dictionary definitions and stay in English, as in the `fr` locale. Everything around them is translated, including the legend (`Legenda do tipo de modelo de dados`; `obrigatório` / `opcional` / `não permitido`) and the table headers (`Campo ISO 20022` / `Modelo de dados` / `Descrição`).
 
 **Anchors.** VuePress strips accents when building heading anchors (`Detalhes do cabeçalho` → `#_3-3-1-detalhes-do-cabecalho`). Write in-page and cross-page fragments against that slug; `markdownlint` MD051 reports them because it uses GitHub slugs, which is a known, accepted difference.

@@ -2,9 +2,9 @@
 i18n_source_sha: d992996adb4432391b1d5c0889b468c209bc0bde
 ---
 
-# Implementação operacional do RBAC API
+# Implementação da API operacional de RBAC
 
-## Introdução à implementação operacional do RBAC API
+## Introdução à implementação da API operacional de RBAC
 
 Os objetivos desta implementação consistem em fornecer uma solução RBAC para apoiar as operações do hub e as funções associadas. O presente guia descreve o desenho de alto nível e explica a lógica subjacente ao mesmo.
 
@@ -24,14 +24,14 @@ A conceção de segurança:
 
 1. O Proxy de Identidade e Acesso (Ory Oathkeeper) controla o acesso aos endpoints com base nas autorizações.
 
-1. O Backend API pode, opcionalmente, verificar as permissões através do Keto API.
+1. O Backend API pode, opcionalmente, verificar as permissões através da API do Keto.
 
 1. É possível definir conjuntos de permissões mutuamente exclusivos no sistema para garantir a separação de funções. 
 
 
-## Aplicação do modelo «criador-verificador»
+## Aplicação do maker/checker
 
-Existem duas abordagens que podem ser adotadas para implementar um fluxo de validação do tipo «maker-checker».
+Existem duas abordagens que podem ser adotadas para implementar um fluxo de validação do tipo maker-checker.
 
 1. Aplique esta regra utilizando funções e permissões mutuamente exclusivas através de políticas de segurança. Ou seja, os «criadores» não podem ser simultaneamente «verificadores»
 
@@ -51,7 +51,7 @@ Para suportar esta funcionalidade, o sistema RBAC deve disponibilizar:
 
 ### Indicação do identificador do utilizador
 
-A configuração atual fornece o Identificador do Utilizador no cabeçalho das chamadas «API». 
+A configuração atual fornece o Identificador do Utilizador no cabeçalho das chamadas API. 
 
 O Ory Oathkeeper está configurado para utilizar um mutador «header». Este mutador «header» irá transformar o pedido, permitindo-lhe transmitir as credenciais à aplicação a montante através dos cabeçalhos. Por exemplo, os backends API receberão o seguinte cabeçalho nos pedidos HTTP.
 
@@ -59,11 +59,11 @@ O Ory Oathkeeper está configurado para utilizar um mutador «header». Este mut
 X-User: wso2-uuid
 ```
 
-Vale a pena salientar que os «id_token»JWT também são facilmente permitidos através da modificação da configuração do mutador Ory Oathkeeper. O mutador «id_token» recebe as informações de autenticação (por exemplo, o sujeito) e transforma-as num Web Token assinado JSON, mais especificamente num ID Token OpenID Connect. Os API backends podem verificar o token ao obterem a chave (pública) a partir do /.well-known/jwks.json endpoint fornecido pelo Ory Oathkeeper API.
+Vale a pena salientar que os «id_token» JWT também são facilmente permitidos através da modificação da configuração do mutador Ory Oathkeeper. O mutador «id_token» recebe as informações de autenticação (por exemplo, o sujeito) e transforma-as num JSON Web Token assinado e, mais especificamente, num ID Token OpenID Connect. Os backends da API podem verificar o token obtendo a chave (pública) a partir do endpoint /.well-known/jwks.json fornecido pela API do Ory Oathkeeper.
 
 ### Verificação da autorização
 
-Todas as informações relativas à autorização são mantidas no Ory Keto. O Ory Keto dispõe de um código padrão API que pode ser utilizado para verificar a autorização. 
+Todas as informações relativas à autorização são mantidas no Ory Keto. O Ory Keto dispõe de um código padrãa API que pode ser utilizado para verificar a autorização. 
 
 Ou seja, responde à pergunta: *«Este token de identificação do utilizador tem esta permissão?»*
 
@@ -78,7 +78,7 @@ Será utilizado como Proxy de Identidade e Acesso (IAP), que verificará a auten
 
 2. **Ory Keto** 
 
-Verificará a autorização através de mapeamentos entre sujeito-função e função-permissão. Utiliza uma estrutura flexível de objetos, relações e sujeitos, desenvolvida pela primeira vez na Google, que permite modelar diversos esquemas de autorização, incluindo o Controlo de Acesso Baseado em Funções (RBAC).
+Verificará a autorização através de mapeamentos entre sujeito-função e função-permissão. Utiliza uma estrutura flexível de objetos, relações e sujeitos, desenvolvida pela primeira vez na Google, que permite modelar diversos modelos de autorização, incluindo o Controlo de Acesso Baseado em Funções (RBAC).
 
 3. **Ory Kratos** 
 
@@ -86,7 +86,7 @@ Utilizaremos o Ory Kratos para criar e gerir o objeto de autorização de cookie
 
 4. **OpenID Connect** 
 
-Trata-se da norma escolhida para interagir com um sistema de gestão de identidades. Trata-se de uma norma amplamente permitida e compatível com todas as ferramentas atualmente em uso na comunidade «Mojaloop», ou seja, o WSO2 Identity Server (IS), o Keycloak e o Ory Kratos.
+Trata-se da norma escolhida para interagir com um sistema de gestão de identidades. Trata-se de uma norma com amplo suporte e compatível com todas as ferramentas atualmente em uso na comunidade Mojaloop, ou seja, o WSO2 Identity Server (IS), o Keycloak e o Ory Kratos.
 
 
 ## Visão geral da arquitetura
@@ -109,9 +109,9 @@ Apresentamos, a seguir, uma tabela com os serviços e as funções que desempenh
 |**Ficheiro de recursos de funções Kubernetes**| As funções e as atribuições de funções e permissões| As edições deste ficheiro são controladas através de uma implementação de controlo de versões (por exemplo, GitHub ou GitLab).|
 |**Funções API**|Nada|1. A função «função-utilizador» API controla <br> (lista de utilizadores, lista de funções, lista de funções atribuídas aos utilizadores, adicionar função a um utilizador, remover função de um utilizador)<br> 2. A função «participante-utilizador» API controla <br> (lista de utilizadores, lista de participantes, lista de participantes atribuídos a um utilizador, adicionar participante a um utilizador, remover participante de um utilizador)|
 
-## De que forma é que este projeto se enquadra na arquitetura de referência?
+## De que forma é que esta conceção se alinha com a arquitetura de referência?
 
-Vamos comparar esta implementação do RBAC Operacional API com o contexto delimitado de segurança, tal como definido na arquitetura de referência. Este projeto difere da arquitetura de referência em termos de função, finalidade e abordagem, mas, sempre que apropriado, adotou algumas das ideias de projeto. O objetivo desta implementação do RBAC é adicionar uma camada de segurança aos contextos delimitados operacionais API. O projeto do Contexto Delimitado de Segurança da Arquitetura de Referência foi concebido para dar resposta aos requisitos de desempenho das funções transacionais críticas do «Mojaloop». 
+Vamos comparar esta implementação do RBAC Operacional API com o contexto delimitado de segurança, tal como definido na arquitetura de referência. Este projeto difere da arquitetura de referência em termos de função, finalidade e abordagem, mas, sempre que apropriado, adotou algumas das ideias de projeto. O objetivo desta implementação do RBAC é adicionar uma camada de segurança aos contextos delimitados operacionais API. O projeto do Contexto Delimitado de Segurança da Arquitetura de Referência foi concebido para dar resposta aos requisitos de desempenho das funções transacionais críticas do Mojaloop. 
 
 Eis as áreas gerais em que estes projetos divergem:
 
@@ -127,9 +127,9 @@ Eis as áreas gerais em que estes projetos divergem:
 Existem aspetos do contexto delimitado de segurança que foram adotados nesta implementação do RBAC Operacional API.
 1. Cada contexto delimitado possui o seu próprio conjunto de permissões ou privilégios
 1. A implementação do RBAC gere todas as associações de privilégios aos utilizadores.
-1. As permissões das funções dos utilizadores estão estruturadas de forma a serem facilmente distribuídas dentro de um cluster «Kubernetes».
+1. As permissões das funções dos utilizadores estão estruturadas de forma a serem facilmente distribuídas dentro de um cluster Kubernetes.
 
-## Conformidade com a IaC 4.xxx
+## Alinhamento com a IaC 4.xxx
 
 Apresentamos aqui um diagrama que ilustra como seria a arquitetura de alto nível caso este projeto de implementação do RBAC Operacional API fosse implementado na próxima versão do IaC (versão IaC 4.xxx), que utiliza o Keycloak e o Ambassador/Envoy, entre outras alterações.
 
@@ -142,9 +142,9 @@ Foi realizada uma caracterização do desempenho da implementação do RBAC POC,
 
 ::: dica Em resumo:
 
-O RBAC acrescenta uma sobrecarga de 10 ms por cada API verificação de autorização por chamada. 
+O RBAC acrescenta uma sobrecarga de 10 ms por cada verificação de autorização da API, por chamada. 
 
-Se uma determinada chamada «API» exigir uma chamada de autorização adicional «API», a sobrecarga é de 20 ms.
+Se uma determinada chamada API exigir uma chamada de autorização adicional API, a sobrecarga é de 20 ms.
 
 
 Nas nossas consultas de teste, isto traduziu-se normalmente em:
@@ -154,16 +154,16 @@ Nas nossas consultas de teste, isto traduziu-se normalmente em:
 
 **Detalhes da configuração do teste de caracterização**
 Na mesma infraestrutura de teste, foram efetuadas chamadas cronometradas idênticas para o mesmo backend API, diretamente e através da implementação do RBAC.
-Apresentam-se abaixo os resultados das chamadas de teste efetuadas à função API, com e sem RBAC, e às transferências POST API, com e sem RBAC. A função API possui uma única verificação de autorização, realizada através do Ory Oathkeeper, que invoca o Ory Keto. A transferência API é um grafo QL API que inclui um RBAC adicional
+Apresentam-se abaixo os resultados das chamadas de teste efetuadas à API de funções (Role API), com e sem RBAC, e à API de transferências (POST Transfers API), com e sem RBAC. A API de funções possui uma única verificação de autorização, realizada através do Ory Oathkeeper, que invoca o Ory Keto. A API de transferências é uma API GraphQL que inclui um RBAC adicional
 
 **Estatísticas de pedidos**
 
-| Método |	Nome |	# Pedidos |	# Erros |	Média (ms) |	Mín. (ms) |	Máximo (ms) |	Tamanho médio | (bytes)    RPS |	Falhas/s |
+| Método |	Nome |	# Pedidos |	# Erros |	Média (ms) |	Mín. (ms) |	Máximo (ms) |	Tamanho médio (bytes) | RPS |	Falhas/s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| OBTER |	Função API |	321 |	0 |	248 |	221 |	499 |	604 |	9,0 |	0,0 |
-| OBTER |	Função API RBAC |	320 |	0 |	262 |	232 |	418 |	604 |	8,9 |	0,0 |
-| PUBLICAÇÃO |	TransferênciasAPI |	318 |	0 |	229 |	184 |	373 |	4873 |	8,9 |	0,0 |
-| PUBLICAÇÃO |	Transferências API RBAC |	314 |	0 |	240 |	194 |	406 |	4873 |	8,8 |	0,0 |
+| GET |	Role API |321 |	0 |	248 |	221 |	499 |	604 |	9,0 |	0,0 |
+| GET |	Role API RBAC |320 |	0 |	262 |	232 |	418 |	604 |	8,9 |	0,0 |
+| POST |	Transfers API |318 |	0 |	229 |	184 |	373 |	4873 |	8,9 |	0,0 |
+| POST |	Transfers API RBAC |314 |	0 |	240 |	194 |	406 |	4873 |	8,8 |	0,0 |
 | | **Agregado** |	**1273** |	**0** |	**245** |	**184** |	**499** |	**2723** |	**35,5** |	**0,0** |
 
 
@@ -171,10 +171,10 @@ Apresentam-se abaixo os resultados das chamadas de teste efetuadas à função A
 
 | Método |	Nome |	50.º percentil (ms) |	60.º percentil (ms) |	70.º percentil (ms) |	80.º percentil (ms) |	90.º percentil (ms) |	95.º percentil (ms) |	99.º percentil (ms) |	100.º percentil (ms) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| OBTER |	Função API |	240 |	240 |	240 |	250 |	270 |	290 |	400 |	500 |
-| OBTER |	Função API RBAC |	250 |	260 |	260 |	270 |	290 |	320 |	410 |	420 |
-| PUBLICAÇÃO |	TransferênciasAPI |	220 |	220 |	240 |	250 |	290 |	330 |	360 |	370 |
-| PUBLICAÇÃO |	Transferências API RBAC |	230 |	240 |	250 |	280 |	310 |	330 |	400 |	410 |
+| GET |	Role API |240 |	240 |	240 |	250 |	270 |	290 |	400 |	500 |
+| GET |	Role API RBAC |250 |	260 |	260 |	270 |	290 |	320 |	410 |	420 |
+| POST |	Transfers API |220 |	220 |	240 |	250 |	290 |	330 |	360 |	370 |
+| POST |	Transfers API RBAC |230 |	240 |	250 |	280 |	310 |	330 |	400 |	410 |
 | | **Agregado** |	**240** |	**250** |	**250** |	**260** |	**290** |	**320** |	**400** |	**500** |
 
 ## Iniciar sessão na interface do utilizador
@@ -188,7 +188,7 @@ Este diagrama de sequência ilustra os eventos que ocorrem quando um navegador t
 
 ![Sequence diagram illustrating how a brower logs in](../../../.vuepress/public/frontend.png) 
 
-## Consulta de dados utilizando o micro-frontend operacional BC API
+## Consulta de dados utilizando o micro-frontend da API operacional do BC
 
 O diagrama de sequência que se segue apresenta mais pormenores sobre as interações quando:
 
@@ -201,7 +201,7 @@ O micro-frontend é representado como um cliente.
 
 ![Sequence diagram illustrating how an API client call has its authorization performed](../../../.vuepress/public/client.png) 
 
-Em alguns casos, poderá ser necessário que o API operacional efetue uma verificação de autorização mais detalhada. O diagrama de sequência seguinte descreve a forma como isso é implementado.
+Em alguns casos, poderá ser necessário que a API operacional efetue uma verificação de autorização mais detalhada. O diagrama de sequência seguinte descreve a forma como isso é implementado.
 
 É importante referir que nem todas as APIs operacionais exigirão este nível de autorização e que o controlo Ory Oathkeeper pode ou não ser necessário neste caso de uso.
 
@@ -227,7 +227,7 @@ Existem três formas possíveis de esta exclusão ter sido modelada, nomeadament
 
 Uma vez que esta funcionalidade foi adicionada para permitir a segregação/separação de funções, a forma mais clara de a aplicar consiste em definir uma exclusão de pares de permissões que seja aplicada globalmente. Com todas as outras opções, existe a possibilidade de a exclusão poder ser contornada através da adição de uma nova função inclusiva. 
 
-### Funções sintéticas vs. funções de utilizadores múltiplos
+### Funções sintéticas vs. múltiplas funções por utilizador
 
 Esta implementação do RBAC não utiliza funções sintéticas, mas recorre, em vez disso, à atribuição de várias funções funcionais aos utilizadores.
 
@@ -258,7 +258,7 @@ A release do controlo de alterações e os testes em ambientes de teste podem n�
 
 :::
 
-**Relação «Keto»**
+**Relação Keto**
 Introdução de uma relação que associa duas autorizações que não podem ser detidas em simultâneo.
 ```
 “permission:X excludes permission:Y#allowed”
@@ -267,42 +267,42 @@ Introdução de uma relação que associa duas autorizações que não podem ser
 **Definição de Recurso Personalizado de Exclusão de Permissões**
 Os recursos personalizados de exclusão de permissões são utilizados pelo Controlador de Permissões de Funções, que irá carregar as exclusões no Keto utilizando esta relação. Cada um conterá dois conjuntos de permissões, e a posse de qualquer permissão num conjunto implicará que não é possível possuir nenhuma permissão no outro conjunto. Isto permite diversos cenários flexíveis, e o cenário mais simples de «qualquer pessoa que possa fazer esta ação não pode fazer aquela, e vice-versa» continua a ser fácil de expressar.
 
-**Verificação de Validação do Operador de Permissões de Função API**
-O Controlador de Recursos de Permissões de Função irá fornecer um API que pode ser utilizado para verificar a admissibilidade de uma atualização de permissão de segurança antes de esta ser aplicada. Esse «API» analisará uma alteração proposta a um recurso específico de Permissões de Função e calculará se algum utilizador existente passaria a ter permissões mutuamente exclusivas após essa alteração, devolvendo o resultado. Este «API» poderá ser utilizado pela interface de utilizador administrativa e pelos sistemas de infraestrutura de cibersegurança para efetuar uma «verificação prévia» das alterações, de modo a detetar potenciais problemas.
+**Verificação de Validação do Operador de Permissões de Funçãa API**
+O Controlador de Recursos de Permissões de Função irá fornecer uma API que pode ser utilizado para verificar a admissibilidade de uma atualização de permissão de segurança antes de esta ser aplicada. Esse API analisará uma alteração proposta a um recurso específico de Permissões de Função e calculará se algum utilizador existente passaria a ter permissões mutuamente exclusivas após essa alteração, devolvendo o resultado. Esta API poderá ser utilizado pela interface de utilizador administrativa e pelos sistemas de infraestrutura de cibersegurança para efetuar uma «verificação prévia» das alterações, de modo a detetar potenciais problemas.
 
 **Aplicação de alterações por parte do operador de permissões de funções**
-Quando um recurso de permissão de função é alterado, o operador de permissões de função irá, em primeiro lugar, bloquear a possibilidade de alterar as atribuições de funções aos utilizadores; em seguida, realizará a mesma verificação que a validação API; e, caso o recurso não passe na verificação, não aceitará as alterações desse recurso, mantendo, em vez disso, as atribuições atuais de permissões de função, e apresentará o problema como um erro no Kubernetes API para fins de instrumentação e alertas.
+Quando um recurso de permissão de função é alterado, o operador de permissões de função irá, em primeiro lugar, bloquear a possibilidade de alterar as atribuições de funções aos utilizadores; em seguida, realizará a mesma verificação que a validaçãa API; e, caso o recurso não passe na verificação, não aceitará as alterações desse recurso, mantendo, em vez disso, as atribuições atuais de permissões de função, e apresentará o problema como um erro na API do Kubernetes para fins de instrumentação e alertas.
 
 **Verificação de conflitos na atribuição de funções ao utilizador**
-Quando é atribuída uma função a um utilizador, a atribuição de funções ao utilizador n.º API verificará se a alteração não resulta na existência de duas permissões mutuamente exclusivas para o utilizador. Caso tal aconteça, a alteração será rejeitada e será devolvido um erro.
+Quando é atribuída uma função a um utilizador, a API de atribuição de funções aos utilizadores verificará se a alteração não resulta na existência de duas permissões mutuamente exclusivas para o utilizador. Caso tal aconteça, a alteração será rejeitada e será devolvido um erro.
 
-## Atribuição de funções e de direitos de acesso aos participantes aos utilizadores
+## Atribuição de funções e de acesso a participantes aos utilizadores
 
-Esta funcionalidade está implementada no serviço «Roles API». O diagrama de sequência que se segue descreve a forma como o acesso à função do utilizador e à participação do utilizador é consultado e alterado através do serviço «Roles API». 
+Esta funcionalidade está implementada no serviço Roles API. O diagrama de sequência que se segue descreve a forma como a função do utilizador e o acesso do utilizador a participantes são consultados e alterados através da Roles API. 
 
 ![Sequence diagram illustrating how roles and participant access is assigned to users](../../../.vuepress/public/userroles.png) 
 
-### Funções API
+### API de funções
 
-A tabela seguinte apresenta um resumo dos recursos da função «API».
+A tabela seguinte apresenta um resumo dos recursos da funçãa API.
 
 
 | Categoria | Método HTTP | Endpoint | Descrição | Códigos de erro |
 | --- | --- | --- | --- | --- |
 | **SAÚDE** | | | | |
-| | OBTER | /saúde | Utiliza-se para devolver o estado atual do API | 400, 401, 403, 404, 405, 406, 501, 503 |
-| | OBTER | /métricas | Utiliza-se para devolver métricas para o API | 400, 401, 403, 404, 405, 406, 501, 503 |
+| | GET | /health | Utiliza-se para devolver o estado atual da API | 400, 401, 403, 404, 405, 406, 501, 503 |
+| | GET | /metrics | Utiliza-se para devolver métricas para a API | 400, 401, 403, 404, 405, 406, 501, 503 |
 | **PARTICIPANTES** | | | | |
-| | OBTER | /participantes | Utiliza-se para devolver uma lista de IDs dos participantes | 400, 401, 403, 404, 405, 406, 501, 503 |
+| | GET | /participants | Utiliza-se para devolver uma lista de IDs dos participantes | 400, 401, 403, 404, 405, 406, 501, 503 |
 | **FUNÇÕES** | | | | |
-| | OBTER | /funções | Utiliza-se para devolver uma lista de IDs de funções | 400, 401, 403, 404, 405, 406, 501, 503 |
+| | GET | /roles | Utiliza-se para devolver uma lista de IDs de funções | 400, 401, 403, 404, 405, 406, 501, 503 |
 | **UTILIZADORES** | | | | |
-| | OBTER | /utilizadores | Utiliza-se para devolver uma lista de IDs de utilizador | 400, 401, 403, 404, 405, 406, 501, 503 |
-| | OBTER | /utilizadores/{ID} |  Utiliza-se para indicar um utilizador específico | 400, 401, 403, 404, 405, 406, 501, 503 |
-| | OBTER | /utilizadores/{ID}/participantes | Utiliza-se para devolver uma lista de participantes atribuídos a um utilizador | 400, 401, 403, 404, 405, 406, 501, 503 |
-| | PATCH | /utilizadores/{ID}/participantes | Utiliza-se para atribuir um participante a um utilizador | 400, 401, 403, 404, 405, 406, 501, 503 |
-| | OBTER | /utilizadores/{ID}/funções | Utiliza-se para devolver uma lista das funções atribuídas a um utilizador | 400, 401, 403, 404, 405, 406, 501, 503 |
-| | PATCH | /utilizadores/{ID}/funções | Utiliza-se para atribuir uma função a um utilizador | 400, 401, 403, 404, 405, 406, 501, 503 |
+| | GET | /users | Utiliza-se para devolver uma lista de IDs de utilizador | 400, 401, 403, 404, 405, 406, 501, 503 |
+| | GET | /users/{ID} |  Utiliza-se para indicar um utilizador específico | 400, 401, 403, 404, 405, 406, 501, 503 |
+| | GET | /users/{ID}/participants | Utiliza-se para devolver uma lista de participantes atribuídos a um utilizador | 400, 401, 403, 404, 405, 406, 501, 503 |
+| | PATCH | /users/{ID}/participants | Utiliza-se para atribuir um participante a um utilizador | 400, 401, 403, 404, 405, 406, 501, 503 |
+| | GET | /users/{ID}/roles | Utiliza-se para devolver uma lista das funções atribuídas a um utilizador | 400, 401, 403, 404, 405, 406, 501, 503 |
+| | PATCH | /users/{ID}/roles | Utiliza-se para atribuir uma função a um utilizador | 400, 401, 403, 404, 405, 406, 501, 503 |
 
 
 A especificação detalhada das Funções API pode ser consultada [aqui](https://docs.mojaloop.io/role-assignment-service/
@@ -349,7 +349,7 @@ Esta funcionalidade será mantida e atualizada a partir do módulo «Roles API»
 
 2. A atribuição do acesso de participante a um utilizador. 
 
-Isto refere-se aos relatórios de acesso «DFSP», que só devem ser fornecidos aos participantes configurados.
+Isto refere-se aos relatórios de acesso DFSP, que só devem ser fornecidos aos participantes configurados.
 
 Esta funcionalidade será igualmente mantida através do módulo «Roles API», que irá aceder ao Keto e atualizá-lo em conformidade. 
 
@@ -358,9 +358,9 @@ Esta funcionalidade será igualmente mantida através do módulo «Roles API», 
 Isto será controlado através das alterações num ficheiro GitHub `roleresource.yml`. O operador de permissões de funções Kubernetes é o serviço que irá monitorizar estes ficheiros de funções e recursos e atualizar o Keto para que as atribuições entrem em vigor.
 
 
-### Atribuição de funções e de direitos de acesso aos participantes aos utilizadores no Keto
+### Atribuição de funções e de acesso a participantes aos utilizadores no Keto
 
-A lista de utilizadores (que inclui tanto pessoas como contas de serviço) será obtida a partir do WSO2 Identity Server, e a lista de participantes a partir do API já existente para esse efeito. Em ambos os casos, deverá ser utilizado um identificador permanente e duradouro nas chamadas Keto.
+A lista de utilizadores (que inclui tanto pessoas como contas de serviço) será obtida a partir do WSO2 Identity Server, e a lista de participantes a partir da API já existente para esse efeito. Em ambos os casos, deverá ser utilizado um identificador permanente e duradouro nas chamadas Keto.
 
 
 A lista de funções será codificada de forma estática, e a cada função deverá ser atribuído um identificador curto único, legível e escrevível por pessoas, bem como um nome. A interface do utilizador deverá apresentar tanto o identificador como o nome, uma vez que o identificador será necessário para utilização no operador «função-permissão».
@@ -373,11 +373,11 @@ role:ROLEID#member@USERID and participant:PARTICIPANTID#member@USERID
 
 A reutilização da relação `"member"` não constitui um problema, uma vez que cada relação é específica de um espaço de nomes. Caso exista um termo preferencial para a relação participante-utilizador que não seja `"member"`, esse termo pode ser utilizado em vez deste e deve ser documentado aqui.
 
-Para recuperar a lista de funções ou participantes de um utilizador específico, será utilizada a [Consulta de Tuplas de Relação API](https://www.ory.sh/keto/docs/reference/rest-api#query-relation-tuples), devendo ser fornecidos como parâmetros o namespace, a relação e o sujeito. Isto irá fornecer uma lista de tuplas na resposta, com um token de página seguinte caso existam resultados adicionais, e os identificadores dos participantes ou funções podem ser lidos a partir das tuplas resultantes.
+Para recuperar a lista de funções ou participantes de um utilizador específico, será utilizada a [Consulta de Tuplas de Relaçãa API](https://www.ory.sh/keto/docs/reference/rest-api#query-relation-tuples), devendo ser fornecidos como parâmetros o namespace, a relação e o sujeito. Isto irá fornecer uma lista de tuplas na resposta, com um token de página seguinte caso existam resultados adicionais, e os identificadores dos participantes ou funções podem ser lidos a partir das tuplas resultantes.
 
 Quando uma função ou um participante é adicionado ou removido para um utilizador, podem ser utilizadas as chamadas de tupla de relação [create](https://www.ory.sh/keto/docs/reference/rest-api#create-a-relation-tuple) e [delete](https://www.ory.sh/keto/docs/reference/rest-api#delete-a-relation-tuple), uma vez que está envolvida apenas uma única tupla de cada vez. Se a chamada falhar, mas a falha não for um código HTTP 4xx, deve ser repetida algumas vezes.
 
-Eis um exemplo da chamada «Keto API» utilizada para atribuir funções aos utilizadores.
+Eis um exemplo da chamada Keto API utilizada para atribuir funções aos utilizadores.
 ::: dica Exemplo: Atribuir uma função a um utilizador no Ory Keto
 PATCH /relation-tuples HTTP/1.1
 Content-Type: application/json
@@ -423,7 +423,7 @@ permission:PERMISSIONID#granted@role:ROLEID#member
 
 As operações específicas relativas à alteração de recursos são as seguintes:
 
-1. Recupere as autorizações atualmente atribuídas à função utilizando a [Consulta de Tuplas de Relação API](https://www.ory.sh/keto/docs/reference/rest-api/#query-relation-tuples)].
+1. Recupere as autorizações atualmente atribuídas à função utilizando a [Consulta de Tuplas de Relaçãa API](https://www.ory.sh/keto/docs/reference/rest-api/#query-relation-tuples)].
 
 2. Com base no índice armazenado que associa funções a permissões, calcule as diferenças em relação à lista recuperada.
 
@@ -433,7 +433,7 @@ As operações específicas relativas à alteração de recursos são as seguint
 
 
 
-Eis um exemplo da chamada «Keto API» utilizada para atribuir permissões a funções.
+Eis um exemplo da chamada Keto API utilizada para atribuir permissões a funções.
 ::: dica Exemplo: Atribuir permissão/privilégio a uma função no Ory Keto
 PATCH /relation-tuples HTTP/1.1
 Content-Type: application/json
@@ -479,9 +479,9 @@ Utilizamos o `"excludes"` como o `"relation"` para definir permissões mutuament
 
 :::
 
-### Chamada ao serviço padrão «Keto API» para verificar a autorização
+### Chamada à API padrão do Keto para verificar a autorização
 
-A verificação de se um utilizador possui autorização para um privilégio ou permissão é gerida pelo gateway «API» e, se necessário, pode ser efetuada por cada contexto delimitado.
+A verificação de se um utilizador possui autorização para um privilégio ou permissão é gerida pelo gateway API e, se necessário, pode ser efetuada por cada contexto delimitado.
 
 
 Eis um exemplo da chamada Keto API utilizada para verificar a autorização de um utilizador com base numa permissão/privilégio.
@@ -524,10 +524,10 @@ O gráfico Ory Oathkeeper Helm é descrito em [Gráfico ORY Oathkeeper Helm | k8
 The Ory Oathkeeper deployment Helm deploys two key components into Kubernetes: the Ory Oathkeeper itself and the Ory Oathkeeper Maester. The Ory Oathkeeper does not maintain state and is configured, reloading itself continuously with zero downtime, whenever the configuration is altered. O Ory Oathkeeper Maester é um controlador para o CRD «Rule» e agrupa os objetos «Rule» em Kubernetes num único ficheiro de regras completo, que é carregado pelo Ory Oathkeeper.  Por predefinição, trata-se de um ConfigMap que o Ory Oathkeeper monta, mas também pode ser configurado para funcionar como um sidecar e utilizar uma montagem partilhada.
 
 
-O Ory Oathkeeper expõe duas portas como dois serviços. Um deles é o serviço API e o outro é o serviço Proxy. A longo prazo, iremos utilizar o serviço API, que será consultado pelo Gateway de API.ª geração utilizando a Decisão de Controlo de Acesso API  (ver [REST 5 API | ORY Oathkeeper](https://www.ory.sh/oathkeeper/docs/reference/api/#access-control-decision-api) ) fornecida pelo Ory Oathkeeper, mas, por enquanto, iremos utilizar o serviço Proxy e expô-lo através do Ingress. Os URLs externos para serviços protegidos pelo Ory Oathkeeper serão direcionados para o Ingress do Proxy do Ory Oathkeeper, que, por sua vez, encaminhará o acesso aos serviços internos nesses URLs e aplicará as regras de controlo de acesso.
+O Ory Oathkeeper expõe duas portas como dois serviços. Um deles é o serviço da API e o outro é o serviço de Proxy. A longo prazo, iremos utilizar o serviço da API, que será consultado pelo API Gateway de próxima geração utilizando a Access Control Decision API (ver [REST API | ORY Oathkeeper](https://www.ory.sh/oathkeeper/docs/reference/api/#access-control-decision-api) ) fornecida pelo Ory Oathkeeper, mas, por enquanto, iremos utilizar o serviço Proxy e expô-lo através do Ingress. Os URLs externos para serviços protegidos pelo Ory Oathkeeper serão direcionados para o Ingress do Proxy do Ory Oathkeeper, que, por sua vez, encaminhará o acesso aos serviços internos nesses URLs e aplicará as regras de controlo de acesso.
 
 
-O Ory Oathkeeper será configurado para gerar e assinar um Web Token JSON (JWT) contendo reivindicações que os serviços internos podem verificar e validar, apontando para o Conjunto de Chaves Web JSON (JWKS) que o Ory Oathkeeper irá publicar (o que faz parte da configuração) no endereço bem conhecido URL para o JWKS no serviço API (ver [REST API 6 | ORY Oathkeeper](https://www.ory.sh/oathkeeper/docs/reference/api/#lists-cryptographic-keys)). Se um serviço proceder desta forma, estará a operar sob um regime básico de confiança zero, uma vez que não será possível aceder a esse serviço, a não ser com um token que tenha sido gerado pelo Ory Oathkeeper, e o Ory Oathkeeper só gerará um token se as regras de acesso para o determinado URL permitirem o acesso.
+O Ory Oathkeeper será configurado para gerar e assinar um JSON Web Token (JWT) contendo claims que os serviços internos podem verificar e validar, apontando para o JSON Web Key Set (JWKS) que o Ory Oathkeeper irá publicar (o que faz parte da configuração) no URL bem conhecido do JWKS no serviço da API (ver [REST API | ORY Oathkeeper](https://www.ory.sh/oathkeeper/docs/reference/api/#lists-cryptographic-keys)). Se um serviço proceder desta forma, estará a operar sob um regime básico de confiança zero, uma vez que não será possível aceder a esse serviço, a não ser com um token que tenha sido gerado pelo Ory Oathkeeper, e o Ory Oathkeeper só gerará um token se as regras de acesso para o URL em causa permitirem o acesso.
 
 
 
@@ -556,14 +556,14 @@ Algumas ações de depuração que se revelaram úteis em diversas circunstânci
 
 
 
-### Componentes necessários para além de um gráfico «Helm»
+### Componentes necessários para além de um Helm chart
 
 
-Para além do gráfico «Helm», serão necessárias as seguintes peças:
+Para além do Helm chart, serão necessárias as seguintes peças:
 
 * um segredo JWKS
 
-* valores «Helm» anotados
+* valores Helm anotados
 
 
 
@@ -584,12 +584,12 @@ Para rodar a chave secreta, siga o procedimento seguinte:
 
 1. Adicione um par de chaves pública e privada ao início da matriz no JWKS (certifique-se de que todas as JWKs públicas têm um valor único de `kid` especificado) no segredo. Todas as chaves, com exceção das novas chaves e das primeiras chaves pública e privada anteriores, podem ser removidas. Isto deve-se ao facto de o Ory Oathkeeper assinar sempre com a primeira chave.
 
-2. Aguarde até que todos os pedidos que o Ory Oathkeeper possa ter recebido e autorizado tenham tido o seu valor «JWT» processado pelo serviço de backend. O principal atraso aqui é o tempo necessário para que a atualização do segredo se propague, incluindo o atraso do gestor de segredos até ao segredo atualizado e o atraso do segredo até ao volume atualizado, o que provavelmente não ultrapassa um ou dois minutos; por isso, aguarde esse tempo após o momento indicado no passo 0.
+2. Aguarde até que todos os pedidos que o Ory Oathkeeper possa ter recebido e autorizado tenham tido o seu valor JWT processado pelo serviço de backend. O principal atraso aqui é o tempo necessário para que a atualização do segredo se propague, incluindo o atraso do gestor de segredos até ao segredo atualizado e o atraso do segredo até ao volume atualizado, o que provavelmente não ultrapassa um ou dois minutos; por isso, aguarde esse tempo após o momento indicado no passo 0.
 
 3. Se o antigo segredo estiver a ser removido (isto só é necessário se houver suspeita de uma violação; caso contrário, o passo 1 é suficiente para a rotação periódica de chaves), remova-o agora.
 
 
-#### Valores «Helm» anotados
+#### Valores do Helm anotados
 
 
 
@@ -824,30 +824,30 @@ O Kratos Helm Chart é descrito em [ORY Kratos Helm Chart | k8s](https://k8s.ory
 
 
 
-Para além de uma base de dados, a outra grande diferença no caso do Kratos é que este requer uma interface de utilizador, sob a forma de uma pequena aplicação web que se encarrega de apresentar no navegador o estado atual do que está a acontecer com o Kratos e também de efetuar a comunicação de backend necessária para que isso ocorra de forma segura. No nosso caso, a interface de utilizador que iremos utilizar é muito simples e nunca chega a ser visível — a única função que desempenha é reencaminhar imediatamente para o único Provedor de Identidade (IdP) OIDC que tivermos configurado e receber o callback correspondente. Esta aplicação de interface de utilizador já foi criada e disponibilizada como código aberto no repositório `modusbox`, e realiza releases de imagens Docker públicas no registo Docker GitHub. A interface de utilizador pode ser encontrada em [GitHub - modusbox/kratos-ui-oidcer: Uma interface de utilizador do Kratos para reencaminhar imediatamente para um único provedor OIDC configurado](https://github.com/modusbox/kratos-ui-oidcer), e é uma aplicação Rust muito minimalista com excelente cobertura de testes e uma imagem Docker minúscula (cerca de 5 megabytes, https://github.com/modusbox/kratos-ui-oidcer/pkgs/container/oidcer ). É referida como «Shim» na documentação de conceção acima referida.
+Para além de uma base de dados, a outra grande diferença no caso do Kratos é que este requer uma interface de utilizador, sob a forma de uma pequena aplicação web que se encarrega de apresentar no navegador o estado atual do que está a acontecer com o Kratos e também de efetuar a comunicação de backend necessária para que isso ocorra de forma segura. No nosso caso, a interface de utilizador que iremos utilizar é muito simples e nunca chega a ser visível — a única função que desempenha é reencaminhar imediatamente para o único Provedor de Identidade (IdP) OIDC que tivermos configurado e receber o callback correspondente. Esta aplicação de interface de utilizador já foi criada e disponibilizada como código aberto no repositório `modusbox`, e realiza releases de imagens Docker públicas no registo Docker do GitHub. A interface de utilizador pode ser encontrada em [GitHub - modusbox/kratos-ui-oidcer: Uma interface de utilizador do Kratos para reencaminhar imediatamente para um único provedor OIDC configurado](https://github.com/modusbox/kratos-ui-oidcer), e é uma aplicação Rust muito minimalista com excelente cobertura de testes e uma imagem Docker minúscula (cerca de 5 megabytes, https://github.com/modusbox/kratos-ui-oidcer/pkgs/container/oidcer ). É referida como «Shim» na documentação de conceção acima referida.
 
 Para facilitar a hospedagem, o Kratos e a interface de utilizador devem ser montados em percursos distintos no mesmo domínio que a interface de utilizador principal. Em alternativa, é possível configurá-los num domínio diferente e configurar o Kratos para utilizar cookies entre domínios. O presente documento foi redigido partindo do pressuposto de que se opta pela estratégia do mesmo domínio.
 
 ### Ligar-se à interface de utilizador principal
 
-É necessário criar um cliente no IdP que permita concessões de código de autorização OIDC. Este cliente deve ser configurado para redirecionar para qualquer «URL» na interface de utilizador principal, caso esta suporte caracteres curinga, ou para o «URL» específico para o caminho «`/kratos/self-service/methods/oidc/callback/idp`» (note-se que o último segmento, «`idp`», corresponde ao ID do fornecedor na configuração, pelo que ambos devem ser alterados em conjunto). Este cliente será utilizado na configuração dos valores do gráfico Helm.
+É necessário criar um cliente no IdP que permita concessões de código de autorização OIDC. Este cliente deve ser configurado para redirecionar para qualquer URL na interface de utilizador principal, caso esta permita carateres universais (wildcards), ou para o URL específico para o caminho `/kratos/self-service/methods/oidc/callback/idp` (note-se que o último segmento, `idp`, corresponde ao ID do fornecedor na configuração, pelo que ambos devem ser alterados em conjunto). Este cliente será utilizado na configuração dos valores do Helm chart.
 
 
 Para estabelecer uma ligação com sucesso ao Kratos, a interface de utilizador principal deve funcionar da seguinte forma:
 
-1. Efetue uma solicitação que inclua cookies para o `/kratos/sessions/whoami` (documentado em [HTTP API Documentação | Ory Kratos](https://www.ory.sh/kratos/docs/reference/api/#operation/toSession)), que devolve um código 200 e um objeto contendo metadados do utilizador, caso este esteja com sessão iniciada, ou um código 401, caso não esteja.
+1. Efetue uma solicitação que inclua cookies para o `/kratos/sessions/whoami` (documentado em [HTTP API Documentation | Ory Kratos](https://www.ory.sh/kratos/docs/reference/api/#operation/toSession)), que devolve um código 200 e um objeto contendo metadados do utilizador, caso este esteja com sessão iniciada, ou um código 401, caso não esteja.
 
 2. Se o utilizador não estiver autenticado, reencaminhe-o imediatamente para `/kratos/self-service/registration/browser` ou forneça-lhe um link para essa página. Nota: o número `registration` no URL não é um erro tipográfico. Refere-se ao registo no Kratos, o que os utilizadores do IdP não terão inicialmente. Se o utilizador já existir, o Kratos seguirá automaticamente o fluxo de autenticação.
 
 3. Para terminar a sessão, associe o utilizador ao número `/kratos/self-service/browser/flows/logout`
 
 
-### Valores «Helm» anotados
+### Valores do Helm anotados
 
 Esta configuração pressupõe que o nome do deployment do Helm é `kratos`, que o serviço Kratos está acessível no porto `/kratos/` no mesmo domínio que a interface de utilizador principal e que a interface de utilizador do Kratos está acessível no porto `/auth/` no mesmo domínio que a interface de utilizador principal.
 
 
-O gráfico «Helm» permite, de facto, a criação de ingressos, mas tal não está descrito na documentação.
+O Helm chart permite, de facto, a criação de ingress, mas tal não está descrito na documentação.
 
 ```yaml
 deployment:
@@ -955,7 +955,7 @@ kratos:
 ```
 ### ConfigMap do JSonnet
 
-Nos valores de Kratos Helm, é feita referência a um ConfigMap `kratos-extra-config` que contém o JSonnet (uma linguagem de configuração) que define como transformar as reivindicações do IdP naquilo que o Kratos armazena sobre a pessoa. Esse ConfigMap deve conter uma chave `oidc.jsonnet` com o seguinte conteúdo:
+Nos valores de Kratos Helm, é feita referência a um ConfigMap `kratos-extra-config` que contém o JSonnet (uma linguagem de configuração) que define como transformar as claims do IdP naquilo que o Kratos armazena sobre a pessoa. Esse ConfigMap deve conter uma chave `oidc.jsonnet` com o seguinte conteúdo:
 
 
 ```javascript
@@ -972,7 +972,7 @@ local claims = std.extVar('claims');
 }
 ```
 
-O endereço de e-mail e o assunto provavelmente nunca terão de ser alterados, mas, no caso de alguns IdPs, o nome poderá ser indicado de forma diferente; nesse caso, essa parte do JSonnet terá de ser atualizada. As chaves dentro de «`traits`» são basicamente arbitrárias (embora «`subject`» tenha algumas dependências noutros locais que teriam de ser atualizadas), desde que também sejam atualizadas no esquema da configuração; no entanto, os valores estão restritos à lista de reivindicações prováveis dentro de um token de identificação OIDC e estão descritos na documentação do Kratos. É provável que esta situação não venha a ocorrer.
+As claims email e subject provavelmente nunca terão de ser alterados, mas, no caso de alguns IdPs, o nome poderá ser indicado de forma diferente; nesse caso, essa parte do JSonnet terá de ser atualizada. As chaves dentro de `traits` são basicamente arbitrárias (embora `subject` tenha algumas dependências noutros locais que teriam de ser atualizadas), desde que também sejam atualizadas no schema da configuração; no entanto, os valores estão restritos à lista de claims prováveis dentro de um ID Token OIDC e estão descritos na documentação do Kratos. É provável que esta situação não venha a ocorrer.
 
 ### Deployment e Serviço da Interface do Utilizador
 
@@ -1030,7 +1030,7 @@ spec:
             path: /healthz
             port: 80
 ```
-### Links de referência sobre Ory
+### Ligações de referência do Ory
 
 - **Configuração de sessões de início de sessão.** [documentação aqui](https://www.ory.sh/kratos/docs/guides/login-session)
 

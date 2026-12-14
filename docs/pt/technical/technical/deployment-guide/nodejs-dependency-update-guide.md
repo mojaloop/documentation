@@ -2,7 +2,7 @@
 i18n_source_sha: 53d368de36941d1f020adc40deed5f2f216821ac
 ---
 
-O diagrama seguinte ilustra a sequência de atualização recomendada para Mojaloop repositórios, tendo em conta as suas dependências e relações:
+O diagrama seguinte ilustra a sequência de atualização recomendada para os repositórios do Mojaloop, tendo em conta as suas dependências e relações:
 
 ```mermaid
 graph TD

@@ -2,9 +2,9 @@
 i18n_source_sha: 83d215a6fa70bbe4613cad48f83bfc41fcb75700
 ---
 
-# Infraestrutura de produção Mojaloop
+# Infraestrutura para o Mojaloop em produção
 
-**O que adquirir e como deployá-lo para obter schemas fiáveis e de alto desempenho**
+**O que adquirir e como fazer o seu deploy para obter schemes fiáveis e de alto desempenho**
 
 **Declaração relativa à IA** Este documento inclui conteúdo gerado com a ajuda do Claude Opus 5.5. Todo o conteúdo foi revisto e validado pelo autor.
 
@@ -14,11 +14,11 @@ i18n_source_sha: 83d215a6fa70bbe4613cad48f83bfc41fcb75700
 
 Este guia destina-se a utilizadores da versão Mojaloop, operadores do hub, integradores de sistemas e equipas de aquisições que estejam a planear a infraestrutura para um projeto da versão Mojaloop em produção. Explica quais as decisões relativas à infraestrutura que são importantes, as vantagens e desvantagens subjacentes a cada uma delas e o que a comunidade Mojaloop recomenda, para que possam tomar boas decisões de aquisição e questionar as propostas dos fornecedores com confiança.
 
-Baseia-se na sessão de engenharia n.º Mojaloop Foundation *Infraestrutura para produção Mojaloop*, apresentada no MojaCom32, em Acra, no Gana, em setembro de 2026, e inclui o conteúdo completo das notas do orador.
+Baseia-se na sessão de engenharia da Mojaloop Foundation *Infraestrutura para o Mojaloop em produção*, apresentada no MojaCom32, em Acra, no Gana, em setembro de 2026, e inclui o conteúdo completo das notas do orador.
 
 ### Âmbito
 
-**Âmbito de aplicação:** switches de produção instalados nas instalações, que executam schemes em tempo real, em que o tempo de inatividade implica que os pagamentos não sejam efetuados. O guia aborda a fiabilidade, o desempenho e os SLAs, bem como o que adquirir e como deployar.
+**Âmbito de aplicação:** switches de produção instalados nas instalações, que executam schemes em tempo real, em que o tempo de inatividade implica que os pagamentos não sejam efetuados. O guia aborda a fiabilidade, o desempenho e os SLAs, bem como o que adquirir e como fazer o deploy.
 
 **As mesmas questões, não abordadas separadamente:** os ambientes de pré-produção, tais como os ambientes de teste de transição e de desempenho, partilham a maioria destas questões. Devem refletir fielmente a topologia de produção, especialmente se pretender obter resultados de testes de desempenho em que possa confiar. Por conseguinte, a maior parte deste guia aplica-se também a esses ambientes.
 
@@ -26,24 +26,24 @@ Baseia-se na sessão de engenharia n.º Mojaloop Foundation *Infraestrutura para
 
 ### Índice
 
-1. [Na nuvem ou no local?](#1-cloud-or-on-premises)
-2. [Fundamentos físicos: locais, energia e rede](#2-physical-foundations-sites-power-and-network)
-3. [Dimensionamento do hardware: 500, 1 000 e 2 000 TPS](#3-sizing-the-hardware-500-1000-and-2000-tps)
-4. [Armazenamento e replicação: o que não deve comprar](#4-storage-and-replication-what-not-to-buy)
-5. [Escolha da plataforma](#5-platform-choice)
-6. [Alta disponibilidade, RPO e RTO](#6-high-availability-rpo-and-rto)
-7. [Utilização da plataforma](#7-operating-the-platform)
-8. [Perspetivas futuras: TigerBeetle](#8-looking-ahead-tigerbeetle)
-9. [Lista de verificação de aquisições](#9-procurement-checklist)
-10. [Questões a resolver no âmbito do seu programa](#10-questions-to-settle-within-your-scheme)
-11. [Glossário](#glossary)
-12. [Referências](#references)
+1. [Cloud ou on-premises?](#_1-cloud-ou-on-premises)
+2. [Fundamentos físicos: locais, energia e rede](#_2-fundamentos-fisicos-locais-energia-e-rede)
+3. [Dimensionamento do hardware: 500, 1 000 e 2 000 TPS](#_3-dimensionamento-do-hardware-500-1000-e-2000-tps)
+4. [Armazenamento e replicação: o que não comprar](#_4-armazenamento-e-replicacao-o-que-nao-comprar)
+5. [Escolha da plataforma](#_5-escolha-da-plataforma)
+6. [Alta disponibilidade, RPO e RTO](#_6-alta-disponibilidade-rpo-e-rto)
+7. [Operação da plataforma](#_7-operacao-da-plataforma)
+8. [Perspetivas futuras: TigerBeetle](#_8-perspetivas-futuras-tigerbeetle)
+9. [Lista de verificação de aquisições](#_9-lista-de-verificacao-de-aquisicoes)
+10. [Questões a resolver no âmbito do seu scheme](#_10-questoes-a-resolver-no-ambito-do-seu-scheme)
+11. [Glossário](#glossario)
+12. [Referências](#referencias)
 
 ---
 
-## 1. Na nuvem ou no local?
+## 1. Cloud ou on-premises?
 
-Ambas as opções são válidas. Atualmente, alguns adotantes implementam esquemas «Mojaloop» em tempo real com o switch alojado na nuvem pública, enquanto outros operam inteiramente nos seus próprios centros de dados. A maioria das questões atuais da comunidade diz respeito ao deployment no local, que constitui o foco do resto deste guia.
+Ambas as opções são válidas. Atualmente, alguns adotantes operam schemes Mojaloop em produção com o switch alojado na nuvem pública, enquanto outros operam inteiramente nos seus próprios centros de dados. A maioria das questões atuais da comunidade diz respeito ao deployment no local, que constitui o foco do resto deste guia.
 
 | | Nuvem pública | No local |
 |---|---|---|
@@ -74,7 +74,7 @@ Cinco perguntas:
 
 ---
 
-## 2. Infraestruturas físicas: instalações, energia e rede
+## 2. Fundamentos físicos: locais, energia e rede
 
 ### O centro de dados
 
@@ -108,7 +108,7 @@ Esta única decisão determina, em grande medida, o seu RPO, o seu RTO e parte d
 | Dois locais: principal + recuperação de desastres assíncrona | Perda do site, com failover manual | Segundos de atraso na replicação | Minutos a horas (uma decisão humana) | As transferências em curso necessitam de reconciliação |
 | Três locais: dois ativos + testemunha de quórum | Perda do site, automaticamente | 0 (transferências confirmadas) | De alguns segundos a cerca de 1 minuto (deteção de falhas no site) | Requer uma baixa latência entre locais (RTT de alguns ms); cada commit contribui para isso |
 
-**Um site com três domínios de falha** (racks diferentes, zonas de alimentação diferentes) resiste à perda de um nó, de um rack, de um switch ou de uma fonte de alimentação. O RPO é zero para transferências confirmadas. Não há interrupção de serviço, apenas uma breve paragem de alguns segundos a cerca de um minuto para o tráfego que se encontrava no nó em falha. Isso inclui a base de dados, uma vez que o projeto de produção recomendado utiliza um Percona XtraDB Cluster de três nós ([Secção 6](#6-high-availability-rpo-and-rto)). A perda de todo o site constitui uma interrupção de serviço.
+**Um site com três domínios de falha** (racks diferentes, zonas de alimentação diferentes) resiste à perda de um nó, de um rack, de um switch ou de uma fonte de alimentação. O RPO é zero para transferências confirmadas. Não há interrupção de serviço, apenas uma breve paragem de alguns segundos a cerca de um minuto para o tráfego que se encontrava no nó em falha. Isso inclui a base de dados, uma vez que o projeto de produção recomendado utiliza um Percona XtraDB Cluster de três nós ([Secção 6](#_6-alta-disponibilidade-rpo-e-rto)). A perda de todo o site constitui uma interrupção de serviço.
 
 **Dois locais, um primário e outro de recuperação de desastres (DR), com replicação assíncrona,** garantem a continuidade da atividade em caso de perda de um local. No entanto:
 - **O RPO corresponde ao atraso na replicação,** normalmente de alguns segundos. Com a replicação assíncrona, o local primário confirma uma transferência antes de a alteração chegar ao local de recuperação de desastres (DR). Se todo o local primário for perdido, as transferências confirmadas que ainda se encontrem nessa janela serão perdidas com ele.
@@ -122,7 +122,7 @@ Esta única decisão determina, em grande medida, o seu RPO, o seu RTO e parte d
 - No que diz respeito à base de dados, um pequeno árbitro Galera no local testemunha fornece o voto de desempate.
 - O custo reside no facto de os locais terem de estar próximos: no máximo, alguns milissegundos de tempo de ida e volta (RTT), uma vez que cada commit síncrono implica essa latência.
 
-> **Porque não simplesmente dois sites ativos?** O «Kubernetes» etcd, o quórum de controladores «Kafka» e o Percona XtraDB Cluster necessitam todos de uma maioria para funcionar em segurança. Com dois locais, quando a ligação entre eles falha, nenhum dos lados consegue determinar se o outro sofreu uma falha ou se está simplesmente inacessível. Ou ambos param, ou corre-se o risco de ocorrer uma situação de «split brain» (dois registos a aceitarem transferências em simultâneo). A testemunha desempata, e pode ser de pequena dimensão: apenas precisa de votar, não de transportar tráfego.
+> **Porque não simplesmente dois sites ativos?** O Kubernetes etcd, o quórum de controladores Kafka e o Percona XtraDB Cluster necessitam todos de uma maioria para funcionar em segurança. Com dois locais, quando a ligação entre eles falha, nenhum dos lados consegue determinar se o outro sofreu uma falha ou se está simplesmente inacessível. Ou ambos param, ou corre-se o risco de ocorrer uma situação de «split brain» (dois registos a aceitarem transferências em simultâneo). A testemunha desempata, e pode ser de pequena dimensão: apenas precisa de votar, não de transportar tráfego.
 
 ### Como as escolhas relativas às instalações se refletem nos SLAs e no desempenho
 
@@ -149,14 +149,14 @@ Esta única decisão determina, em grande medida, o seu RPO, o seu RTO e parte d
 1. **Tenha em conta os picos, não a média.** O tráfego de pagamentos apresenta picos: dias de pagamento de salários, fim de mês, feriados religiosos e nacionais. Os picos podem atingir várias vezes a média diária. Se dispuser de dados reais de schemes já existentes no seu mercado, utilize-os.
 2. **Fazer face à perda de um nó durante o pico de tráfego.** Plano N+1: mesmo com um servidor em inatividade, deve continuar a satisfazer o pico de tráfego.
 3. **Mantenha uma margem de segurança.** Não conceba o sistema para funcionar a 95 % da capacidade nos picos; procure que a utilização não ultrapasse cerca de 70 % no pico previsto.
-4. **Separar o processamento dos dados.** Os serviços «Mojaloop» sem estado são executados em nós de trabalho. Os serviços «Kafka» e as bases de dados dispõem de nós de dados dedicados com discos locais (não SAN nem NAS), pelo que um serviço com elevada carga de trabalho não pode privar a base de dados da razão geral de recursos de CPU.
+4. **Separar o processamento dos dados.** Os serviços Mojaloop sem estado são executados em nós de trabalho. Os serviços Kafka e as bases de dados dispõem de nós de dados dedicados com discos locais (não SAN nem NAS), pelo que um serviço com elevada carga de trabalho não pode privar a base de dados da razão geral de recursos de CPU.
 5. **Utilize discos locais rápidos.** NVMe nos nós de dados, com proteção contra falhas de alimentação nas unidades MySQL. A latência de confirmação limita diretamente o TPS.
 6. **Comprove-o no seu equipamento.** As ferramentas comunitárias de teste de desempenho estão disponíveis ao público. Execute-as no equipamento que efetivamente adquirir, antes da entrada em funcionamento e após atualizações significativas.
 
-### O que revelam os testes de desempenho do «Mojaloop»
+### O que revelam os testes de desempenho do Mojaloop
 
-A workstream de desempenho Mojaloop publica tudo no repositório [ml-perf-whitepaper-ws](https://github.com/mojaloop/ml-perf-whitepaper-ws): Terraform, Helm substituições, scripts de teste e relatórios completos dos cenários.
-- **Fluxos:** cada execução utiliza fluxos de ponta a ponta (descoberta, cotação, transferência) em relação a oito simuladores «DFSP», quatro pagadores e quatro beneficiários.
+A workstream de desempenho do Mojaloop publica tudo no repositório [ml-perf-whitepaper-ws](https://github.com/mojaloop/ml-perf-whitepaper-ws): Terraform, overrides do Helm, scripts de teste e relatórios completos dos cenários.
+- **Fluxos:** cada execução utiliza fluxos de ponta a ponta (descoberta, cotação, transferência) em relação a oito simuladores DFSP, quatro pagadores e quatro beneficiários.
 - **Carga:** gerada pelo k6 a partir do seu próprio cluster separado, para que o gerador de carga não entre em concorrência com o switch pela utilização de recursos.
 - **Avaliação:** os resultados são avaliados numa janela de estado estacionário, com um critério de validade que confirma se o pipeline de Kafka manteve o ritmo.
 
@@ -191,7 +191,7 @@ Todas estas execuções decorreram em máquinas virtuais simples com 8 vCPU, uti
 | Total do cluster de switches (incluindo monitorização) | ≈ 50 vCPU / 200 GB | ≈ 122 vCPU / 490 GB | ≈ 224 vCPU / 900 GB |
 | Nó mais ativo, pico de CPU | 84 % | 70 % | 65 % |
 
-Todas as execuções utilizaram máquinas virtuais AWS m7i com o MicroK8s, com as opções «mTLS», «JWS» e «ILP» totalmente ativadas. Foram também aplicados controlos técnicos da norma ISO 27001, tais como a encriptação em repouso e a persistência real.
+Todas as execuções utilizaram máquinas virtuais AWS m7i com o MicroK8s, com as opções mTLS, JWS e ILP totalmente ativadas. Foram também aplicados controlos técnicos da norma ISO 27001, tais como a encriptação em repouso e a persistência real.
 
 - **A 500 TPS:** cinco nós de aplicações com 8 vCPU, mais um nó pequeno de Kafka e um nó pequeno de MySQL. Cerca de 50 vCPU no total, sem HA.
 - **A 1 000 TPS com HA:** dez nós de aplicação, três nós dKafka e dois nós dMySQL, todos com 8 vCPU e 32 GB. Cerca de 120 vCPU. O nó mais ocupado atingiu um pico de 70%, e oMySQL utilizou menos de um terço das suas IOPS provisionadas, pelo que a procura de armazenamento é modesta.
@@ -201,16 +201,16 @@ O padrão: **a camada de aplicações expande-se horizontalmente, a camada MySQL
 
 Reservas quanto à comparabilidade:
 - **Formato das mensagens:** os testes de 500 e 1 000 TPS utilizaram a versão ISO 20022, cujas mensagens são cerca de 30 % maiores. O teste de 2 000 TPS utilizou a versão FSPIOP com carga uniformemente distribuída; por isso, considere-o como um limite mínimo e não como um limite máximo.
-- **Versão do software:** o teste de 2 000 TPS utilizou um ramo de funcionalidades com uma versão do Chart ainda não lançada (v17.3.0).
+- **Versão do software:** o teste de 2 000 TPS utilizou um branch de funcionalidade com uma versão do Chart ainda não lançada (v17.3.0).
 - **Topologia da base de dados:** todos os testes utilizaram uma configuração de «MySQL primário» com uma réplica semissíncrona. O projeto de produção aqui recomendado utiliza um Percona XtraDB Cluster, que ainda não foi submetido a estes testes.
 
-> **Dica de otimização para os responsáveis pela implementação:** faça com que o número de réplicas do consumidor corresponda a um número de partiçõKafka e certifique-se de que o número de réplicas seja um múltiplo do número de nós. Caso contrário, o agendador cria pontos de congestionamento persistentes.
+> **Dica de otimização para os responsáveis pela implementação:** faça com que o número de réplicas do consumidor corresponda ao número de partições do Kafka e certifique-se de que o número de réplicas seja um múltiplo do número de nós. Caso contrário, o agendador cria pontos de congestionamento persistentes.
 
-### Tradução para «bare metal»: servidores por local (HA)
+### Conversão para bare metal: servidores por local (HA)
 
 | Função | 500 TPS | 1 000 TPS | 2 000 TPS |
 |---|---|---|---|
-| Kubernetes. plano de controlo | 3 × 8 núcleos, 32 GB | 3 × 8 núcleos, 32 GB | 3 × 8 núcleos, 32 GB |
+| Plano de controlo do Kubernetes | 3 × 8 núcleos, 32 GB | 3 × 8 núcleos, 32 GB | 3 × 8 núcleos, 32 GB |
 | Trabalhadores de aplicações | 3 × 16 núcleos, 128 GB | 3 × 24 núcleos, 192 GB | 5 × 24 núcleos, 192 GB |
 | Kafka corretores (NVMe local) | 3 × 8 núcleos, 64 GB, 2 × 1,92 TB | 3 × 8 núcleos, 64 GB, 2 × 1,92 TB | 3 × 16 núcleos, 64 GB, 2 × 3,84 TB |
 | Percona XtraDB Cluster (PLP NVMe, RAID1) | 3 × 8 núcleos, 64 GB, 1,92 TB | 3 × 16 núcleos, 128 GB, 3,84 TB | 3 × 32 núcleos, 256 GB, 7,68 TB |
@@ -225,7 +225,7 @@ Rede para todos os níveis: um par de switches top-of-rack de 25 GbE, com duas l
 - **Workers:** dimensionados de forma a que, caso um worker fique inativo, a capacidade restante continue a ser igual à capacidade total provisionada para o teste.
   - A 1 000 TPS, isso corresponde a três workers com 24 núcleos e 192 GB. Se perder um, ainda dispõe de 96 threads face às 80 vCPU testadas.
   - A 2 000 TPS, são cinco workers idênticos.
-- **BrokerKafka:** três brokers com NVMe local. A 2 000 TPS, são ampliados para 16 núcleos, de modo a que a perda de um broker não leve os restantes a atingirem uma taxa de utilização na casa dos 85 %. Trata-se de uma inferência; os testes não a verificaram.
+- **Kafka:** três brokers com NVMe local. A 2 000 TPS, são ampliados para 16 núcleos, de modo a que a perda de um broker não leve os restantes a atingirem uma taxa de utilização de cerca de 85 %. Trata-se de uma inferência; os testes não a verificaram.
 - **Base de dados:** a produção utiliza um Percona XtraDB Cluster (PXC) de três nós, em vez do sistema primário e réplica testado, pelo que existe um servidor adicional por local.
   - Continua a escalar verticalmente, porque as gravações são direcionadas para um nó de cada vez e as linhas de posição dos participantes são ativas. Consequentemente, dispõe de uma margem generosa: 16 núcleos a 1 000 TPS e 32 a 2 000, com os três nós dimensionados de forma idêntica.
   - As unidades de disco devem dispor de proteção contra falha de alimentação (PLP), uma vez que cada commit é gravado no disco.
@@ -233,7 +233,7 @@ Rede para todos os níveis: um par de switches top-of-rack de 25 GbE, com duas l
 - **A coluna de 500 TPS** segue o mesmo método.
   - A camada de aplicações provém da execução de 500 TPS: 40 vCPU provisionadas, ou seja, três nós de trabalho de 16 núcleos com 128 GB.
   - Essa execução não incluiu HA, pelo que a camada de dados foi reduzida em relação à execução de 1 000 TPS com HA.
-  - O resultado continua a ser 15 servidores. Na extremidade inferior, as funções fixas de HA (plano de controlo, três brokers «Kafka», três nós de base de dados, balanceadores de carga) definem o limite mínimo, e não o débito (throughput).
+  - O resultado continua a ser 15 servidores. Na extremidade inferior, as funções fixas de HA (plano de controlo, três brokers Kafka, três nós de base de dados, balanceadores de carga) definem o limite mínimo, e não o débito (throughput).
 
 > **Aviso importante:** os testes de desempenho publicados utilizaram um servidor primário e uma réplica semissíncrona, e não o PXC. Cada commit no PXC aguarda também a certificação em todo o cluster; por isso, execute os testes de desempenho no PXC antes de se basear nestes valores de latência.
 
@@ -259,13 +259,13 @@ Trata-se deliberadamente de intervalos de preços, e não de uma tabela de preç
 
 ---
 
-## 4. Armazenamento e replicação: o que não deve adquirir
+## 4. Armazenamento e replicação: o que não comprar
 
 Esta é a secção que os adotantes mais precisam de compreender, pois é aqui que as propostas dos fornecedores divergem com maior frequência daquilo de que o Mojaloop realmente necessita.
 
-### Onde é que o «Mojaloop» mantém o seu estado
+### Onde o Mojaloop mantém o seu estado
 
-**Serviços sem estado.** Os Mojaloop serviços (pesquisa de conta, cotação, o API adaptador, os central-ledger manipuladores, liquidação) são sem estado. Não contêm nada que não possa ser perdido, pelo que pode executar várias réplicas em qualquer nó e escalá-las horizontalmente.
+**Serviços sem estado.** Os Mojaloop serviços (pesquisa de conta, cotação, a API adaptador, os central-ledger handlers, liquidação) são sem estado. Não contêm nada que não possa ser perdido, pelo que pode executar várias réplicas em qualquer nó e escalá-las horizontalmente.
 
 **Componentes com estado.** Todo o estado persistente reside num pequeno número de componentes, e cada um deles replica-se entre os nós:
 
@@ -284,9 +284,9 @@ Os testes de desempenho utilizaram um servidor primário MySQL com uma réplica 
 
 Trata-se de NVMe local.
 
-### Por que razão o SAN/NAS constitui um antipadrão para Mojaloop
+### Por que razão o SAN/NAS constitui um antipadrão para o Mojaloop
 
-Um SAN ou NAS não só é desnecessário para o «Mojaloop», como também funciona ativamente contra si.
+Um SAN ou NAS não só é desnecessário para o Mojaloop, como também funciona ativamente contra si.
 
 - **Redundante.** O Kafka e o MySQL já mantêm três cópias dos dados. Se as colocar numa SAN com RAID-10 e espelhamento de matriz para matriz, um único registo pode existir doze vezes. O senhor paga por cada cópia.
 - **Mais lento.** Kafka e a base de dados é gravada no disco a cada commit. Com uma SAN, cada gravação implica uma viagem de ida e volta pela rede até ao array. Essa latência é adicionada a cada transferência e limita o seu TPS.
@@ -303,7 +303,7 @@ Um SAN ou NAS não só é desnecessário para o «Mojaloop», como também funci
 
 **Uma nuance, expressa com franqueza.** Os testes de desempenho utilizaram o AWS EBS, que, por si só, está ligado à rede, e mesmo assim foram bem-sucedidos. O argumento principal contra o SAN/NAS é, portanto, a duplicação, a falha correlacionada e o custo. A latência é um fator real, mas secundário, e é mais relevante para o seu p99.
 
-> **Em vez disso:** utilize NVMe local em cada nó de dados, disponibilizado através de Kubernetes volumes persistentes locais, com réplicas distribuídas pelos nós e racks.
+> **Em vez disso:** utilize NVMe local em cada nó de dados, disponibilizado através de volumes persistentes locais do Kubernetes, com réplicas distribuídas pelos nós e racks.
 
 ### Replicação de máquinas virtuais vs. replicação de aplicações
 
@@ -313,7 +313,7 @@ Muitos ambientes empresariais ativam, por predefinição, a alta disponibilidade
 |---|---|
 | Copia blocos de disco, normalmente de forma assíncrona | Reproduz as transações confirmadas numa ordem rigorosa, identificadas por Kafka deslocamentos e MySQL GTIDs (identificadores globais de transação) |
 | Na melhor das hipóteses, é consistente em caso de falha para uma VM de cada vez, sem coordenação entre as VMs | Recorre ao quórum para decidir quem é o líder |
-| Não sabe nada sobre transações, nem sobre quem é o líder «Kafka» ou o «MySQL» primário | Concebido para ser a única fonte de informação fiável |
+| Não sabe nada sobre transações, nem sobre quem é o líder Kafka ou o MySQL primário | Concebido para ser a única fonte de informação fiável |
 
 **Quando ambos estão em execução, ocorrem conflitos:**
 - **Percurso de gravação duplo:** cada commit é replicado duas vezes, aumentando a latência e desperdiçando largura de banda sem qualquer benefício.
@@ -350,10 +350,10 @@ A pilha recomendada, de cima para baixo:
 | Sistema operativo | Linux padrão, por exemplo, Ubuntu, SLES, Rocky |
 | Hardware | Servidores x86 de gama média («um VW, não um Rolls-Royce») com NVMe local, 2 × 25 GbE e duas fontes de alimentação. Nada de extraordinário. |
 
-**Porquê o «bare metal»?**
+**Porquê o bare metal?**
 - **Sem sobrecarga do hipervisor nem licenças de hipervisor.**
 - **Acesso direto ao disco:** as bases de dados têm acesso direto ao NVMe.
-- **Sem funcionalidades em falta:** o «Kubernetes» já oferece a maior parte do que se poderia desejar de uma camada de virtualização, nomeadamente agendamento, isolamento, autocorreção e atualizações contínuas.
+- **Sem funcionalidades em falta:** o Kubernetes já oferece a maior parte do que se poderia desejar de uma camada de virtualização, nomeadamente agendamento, isolamento, autocorreção e atualizações contínuas.
 - **Menos modos de falha:** cada camada que se remove é uma camada que não pode falhar nem ser mal configurada.
 
 É assim que se obtém o máximo valor de um hardware adequado e económico.
@@ -364,11 +364,11 @@ Trata-se de um compromisso deliberado, e vale a pena ser honesto em relação a 
 
 | O que irá ganhar | O que o(a) senhor(a) assume | Como mitigar |
 |---|---|---|
-| Custos de licença e de hardware significativamente mais baixos | A integração e as atualizações estão a seu cargo | Subscrições opcionais de suporte comercial para distribuições de código aberto «Kubernetes» e para o Linux, por uma fração dos custos das licenças das plataformas proprietárias |
+| Custos de licença e de hardware significativamente mais baixos | A integração e as atualizações estão a seu cargo | Subscrições opcionais de suporte comercial para distribuições de código aberto Kubernetes e para o Linux, por uma fração dos custos das licenças das plataformas proprietárias |
 | Sem vinculação: funciona da mesma forma na nuvem ou no local | Não há um único fornecedor a quem ligar às 3 da manhã; o apoio é prestado, em primeiro lugar, pela comunidade | Formar e certificar uma equipa local responsável pela plataforma |
 | A mesma pilha em que a comunidade testa o Mojaloop | São necessárias competências genuínas em engenharia de plataformas | Integradores contratados para operações, e não para licenças |
 
-O «Mojaloop Foundation» considera que esta opção é a mais adequada para a maioria dos adotantes.
+O Mojaloop Foundation considera que esta opção é a mais adequada para a maioria dos adotantes.
 
 ## 6. Alta disponibilidade, RPO e RTO
 
@@ -380,7 +380,7 @@ O «Mojaloop Foundation» considera que esta opção é a mais adequada para a m
 | Kafka | Fator de replicação 3, mínimo de 2 em sincronia, `acks = all`; eleição de líder não validada desativada | Os líderes foram reeleitos em segundos; não se registou a perda de nenhuma mensagem |
 | MySQL: Percona XtraDB Cluster | 3 nós, virtualmente síncronos; um gravador de cada vez através do ProxySQL | Escritor perdido: o proxy executa as gravações em segundos; nenhuma transferência confirmada é perdida |
 | Quórum PXC | Se quaisquer 2 dos 3 nós permanecerem operacionais, o cluster continua a permitir gravações | O nó que sofreu uma falha volta a integrar-se através da sincronização a partir de um par (IST/SST) |
-| Kubernetes. plano de controlo | 3 membros do etcd | Sobrevive à perda de um |
+| Plano de controlo do Kubernetes | 3 membros do etcd | Sobrevive à perda de um |
 | API design | Assíncrono, identificadores de transferência idempotentes, verificações de duplicados | Os DFSPs repetem com segurança as transferências que estavam em curso |
 
 **Os serviços sem estado** funcionam como réplicas distribuídas pelos nós com anti-afinidade, pelo que nenhum nó individual detém todas as cópias de qualquer elemento. Se um nó falhar, não se verifica qualquer interrupção do serviço. Os pods que permanecem operacionais continuam a prestar o serviço, embora o tráfego que se encontrava no nó inoperacional fique em espera até ser reencaminhado (ver abaixo).
@@ -389,7 +389,7 @@ O «Mojaloop Foundation» considera que esta opção é a mais adequada para a m
 
 **A razão geral: Percona XtraDB Cluster.** A arquitetura recomendada para produção da razão geral é um Percona XtraDB Cluster de três nós.
 - **Sem etapa de promoção:** cada commit é validado e replicado para todos os nós antes de ser devolvido, pelo que cada nó mantém todas as transferências confirmadas.
-- **Roteamento de escritor único:** os três nós estão ativos e sincronizados, mas as gravações são encaminhadas para um nó de cada vez através do ProxySQL. A razão prende-se com a carga de trabalho do «Mojaloop»: cada transferência atualiza uma de um pequeno número de linhas de posição dos participantes. Com vários escritores, as atualizações simultâneas na mesma linha falham na certificação no momento do commit e, a estes ritmos, isso significa uma elevada taxa de commits rejeitados. O encaminhamento para um único escritor evita essa situação.
+- **Roteamento de escritor único:** os três nós estão ativos e sincronizados, mas as gravações são encaminhadas para um nó de cada vez através do ProxySQL. A razão prende-se com a carga de trabalho do Mojaloop: cada transferência atualiza uma de um pequeno número de linhas de posição dos participantes. Com vários escritores, as atualizações simultâneas na mesma linha falham na certificação no momento do commit e, a estes ritmos, isso significa uma elevada taxa de commits rejeitados. O encaminhamento para um único escritor evita essa situação.
 - **Perda de um escritor:** se o nó escritor falhar, o proxy redireciona as gravações para outro nó em segundos.
 - **Quórum:** quaisquer dois dos três nós mantêm o cluster em estado de gravação, e um nó que tenha falhado volta a integrar-se através da sincronização com um par.
 
@@ -397,7 +397,7 @@ Note-se que os resultados de desempenho publicados utilizaram um servidor primá
 
 **O plano de controlo** conta com três membros do etcd e mantém-se operacional mesmo em caso de perda de um deles.
 
-**O design «API»** também é importante. As transferências são assíncronas, com IDs únicas e verificações de duplicados, pelo que um «DFSP» que perca uma resposta durante uma falha pode tentar novamente com segurança, sem criar um pagamento duplo.
+**O design API** também é importante. As transferências são assíncronas, com IDs únicas e verificações de duplicados, pelo que um DFSP que perca uma resposta durante uma falha pode tentar novamente com segurança, sem criar um pagamento duplo.
 
 ### Perda de um nó: como se apresentam, na realidade, o RPO e o RTO
 
@@ -419,13 +419,13 @@ Uma pergunta frequente: com três réplicas de tudo, replicação em Kafka e um 
 **Base de dados: segundos, não minutos.** Com o Percona XtraDB Cluster, a base de dados já não é a exceção.
 - Cada nó já contém todas as confirmações, pelo que não há qualquer etapa de promoção ou sincronização.
 - O ProxySQL deteta o escritor com falha e redireciona as gravações para um nó ativo em segundos.
-- A única regra é gravar num único nó de cada vez, uma vez que as linhas em posição ativa do «Mojaloop» causariam conflitos de confirmação com vários escritores.
+- A única regra é gravar num único nó de cada vez, uma vez que as linhas em posição ativa do Mojaloop causariam conflitos de confirmação com vários escritores.
 
 > **Para reduzir o RTO,** utilize tempos de espera mais curtos (Kafka) para as sessões dos utilizadores, deteção de valores atípicos na malha de serviços, testes de prontidão mais rigorosos e uma deteção mais rápida de falhas nos nós. Estas medidas reduzem o tempo de paragem parcial para segundos, à custa de um maior número de falsos positivos. **Após qualquer falha, a sua redundância fica esgotada até que o nó seja substituído,** razão pela qual o dimensionamento é N+1.
 
 ---
 
-## 7. Utilização da plataforma
+## 7. Operação da plataforma
 
 Adquirir a infraestrutura adequada é metade do trabalho; operá-la é a outra metade.
 
@@ -438,20 +438,20 @@ Adquirir a infraestrutura adequada é metade do trabalho; operá-la é a outra m
 
 ---
 
-## 8. Perspetivas para o futuro: TigerBeetle
+## 8. Perspetivas futuras: TigerBeetle
 
 A comunidade Mojaloop está a trabalhar no sentido de substituir a razão geral MySQL pelo [TigerBeetle](https://tigerbeetle.com/), uma base de dados concebida especificamente para transações financeiras. Isto afeta as aquisições das seguintes formas:
 
-- **Margem de capacidade de processamento:** cerca de 450 000 transferências nativas do TigerBeetle por segundo equivalem a cerca de 65 Mojaloop TPS (no pior dos casos) num cluster de produção com seis réplicas. Não há necessidade de mais núcleos nem de mais memória RAM para aumentar o débito (throughput); já existe uma ampla margem de capacidade.
+- **Margem de capacidade de processamento:** cerca de 450 000 transferências nativas do TigerBeetle por segundo equivalem a cerca de 65 000 TPS do Mojaloop (no pior dos casos) num cluster de produção com seis réplicas. Não há necessidade de mais núcleos nem de mais memória RAM para aumentar o débito (throughput); já existe uma ampla margem de capacidade.
 - **Latência:** uma menor latência de gravação no «hot-path» significa uma melhor latência p99.
-- **Escalabilidade:** uma melhor escalabilidade sublinear do débito traduz-se em um desempenho significativamente superior no mesmo hardware.
+- **Escalabilidade:** uma melhor escalabilidade sublinear do débito traduz-se num desempenho significativamente superior no mesmo hardware.
 - **Ainda são necessários MySQL:** os metadados das transações continuam a ser armazenados no MySQL, pelo que a necessidade de disponibilizar o MySQL se mantém. Serão necessários menos recursos, uma vez que a contenção é eliminada, pelo que não será necessário adicionar hardware.
 
 > **Conclusão principal:** adquirir o produto com as características atuais do Ledger MySQL não o prejudicará. Terá mais margem de crescimento quando atualizar para a versão Mojaloop, equipada com a tecnologia TigerBeetle.
 
 ---
 
-## 9. Lista de verificação para a contratação pública
+## 9. Lista de verificação de aquisições
 
 Tenha isto em conta na sua próxima concurso ou revisão do projeto.
 
@@ -466,7 +466,7 @@ Tenha isto em conta na sua próxima concurso ou revisão do projeto.
 **Como deve ser a lista de materiais**
 
 - [ ] Servidores de gama média com NVMe local; sem SAN nem NAS
-- [ ] Kubernetes em ambiente «bare-metal» de código aberto; sem hipervisor nos componentes de dados
+- [ ] Kubernetes em ambiente bare-metal de código aberto; sem hipervisor nos componentes de dados
 - [ ] Margem para N+1 em picos de carga e cerca de 30 % de reserva
 - [ ] O orçamento destina-se à formação, ao apoio e a exercícios de simulação de falhas, e não a licenças
 - [ ] Um teste de desempenho bem-sucedido no hardware entregue, previsto no contrato como critério de aceitação
@@ -487,20 +487,20 @@ Estes foram os temas propostos para o debate aberto da sessão e constituem ques
 
 | Termo | Significado |
 |---|---|
-| **acks = todos** | Configuração «Kafka» do produtor: uma mensagem só é confirmada quando todas as réplicas sincronizadas a tiverem recebido |
+| **acks = todos** | Configuração Kafka do produtor: uma mensagem só é confirmada quando todas as réplicas sincronizadas a tiverem recebido |
 | **Anti-afinidade** | Regra Kubernetes, que distribui réplicas do mesmo serviço por diferentes nós |
-| **DFSP** | Prestador de serviços financeiros digitais: um participante no esquema |
+| **DFSP** | Prestador de serviços financeiros digitais: um participante no scheme |
 | **DR** | Recuperação em caso de catástrofe, normalmente num local secundário |
-| **etcd** | O estado do cluster da loja de consenso é «Kubernetes» |
-| **FSPIOP / ISO 20022** | Os dois formatos de mensagem que o API permite Mojaloop; as mensagens ISO 20022 são cerca de 30% maiores |
+| **etcd** | O armazenamento de consenso que mantém o estado do cluster Kubernetes |
+| **FSPIOP / ISO 20022** | Os dois formatos de mensagem que a API permite Mojaloop; as mensagens ISO 20022 são cerca de 30% maiores |
 | **GTID** | Identificador global da transação: o ID único da MySQL para cada transação confirmada, utilizado para acompanhar quais as transações que cada servidor aplicou |
 | **HBA** | Adaptador de barramento anfitrião: a placa de interface instalada em cada servidor para o ligar a uma SAN, normalmente Fibre Channel |
 | **IST / SST** | Transferência incremental / de instantâneo de estado: como um nó do Percona XtraDB Cluster sincroniza-se com um par ao voltar a integrar-se |
-| **ISR** | Réplicas sincronizadas: as Kafka réplicas estão totalmente em sincronia com o líder |
+| **ISR** | Réplicas sincronizadas: as réplicas do Kafka que estão totalmente em sincronia com o líder |
 | **N+1** | A capacidade foi dimensionada de forma a que o serviço continue a cumprir a sua meta mesmo que um dos componentes falhe |
 | **p. 99** | Latência no 99.º percentil: 99 % dos pedidos são concluídos dentro deste intervalo de tempo |
 | **PLP** | Proteção contra falhas de alimentação: condensadores do SSD que garantem que as gravações confirmadas cheguem à memória flash durante uma falha de alimentação |
-| **PXC** | Percona XtraDB Cluster: um cluster «MySQL» síncrono, baseado no Galera |
+| **PXC** | Percona XtraDB Cluster: um cluster MySQL síncrono, baseado no Galera |
 | **RF** | Fator de replicação: o número de cópias que o Kafka mantém de cada mensagem |
 | **RPO** | Objetivo de ponto de recuperação: qual a quantidade de dados reconhecidos que podem ser perdidos em caso de falha |
 | **RTO** | Objetivo de tempo de recuperação: o tempo que o serviço demora a recuperar após uma falha |

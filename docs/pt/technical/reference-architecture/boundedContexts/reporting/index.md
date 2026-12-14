@@ -2,7 +2,7 @@
 i18n_source_sha: d895c3a83acecffe6233260290e541607bb287b7
 ---
 
-# Relatórios BC
+# BC de Relatórios
 
 ## Visão geral
 
@@ -18,15 +18,15 @@ A estratégia de relatórios para esta Arquitetura de Referência consiste em de
 
 ### Estratégias de elaboração de relatórios:
 
-- Baseado em eventos — Método preferencial — No BC de relatórios existe um componente (gestor de eventos) que está atento aos eventos relevantes provenientes do seu BC correspondente e transforma esses eventos em entradas no repositório de dados de relatórios — pode haver vários destes componentes por cada BC do cliente; no entanto, cada um deve ser o único responsável pela gravação de um subconjunto dos dados de relatórios
-- Push — O BC do Cliente irá contactar o Componente de Relatórios API do BC do Cliente correspondente para enviar dados; este API irá transformar os dados e armazená-los no repositório de relatórios ([^1] com o BC de origem, ou seja, deverá existir um API por cada BC de origem)
-- Pull — No BC de relatórios, existe um Componente de Relatórios do BC do Cliente (baseado em temporizador) que invoca um «API» no BC de origem para recuperar os seus dados, os quais são depois armazenados de forma persistente no repositório de relatórios ([^1] juntamente com o BC de origem)
+- Baseado em eventos — Método preferencial — No BC de relatórios existe um componente (event handler) que está atento aos eventos relevantes provenientes do seu BC correspondente e transforma esses eventos em entradas no repositório de dados de relatórios — pode haver vários destes componentes por cada BC do cliente; no entanto, cada um deve ser o único responsável pela gravação de um subconjunto dos dados de relatórios
+- Push — O BC do Cliente irá contactar o Componente de Relatórios API do BC do Cliente correspondente para enviar dados; esta API irá transformar os dados e armazená-los no repositório de relatórios ([^1] com o BC de origem, ou seja, deverá existir uma API por cada BC de origem)
+- Pull — No BC de relatórios, existe um Componente de Relatórios do BC do Cliente (baseado em temporizador) que invoca uma API no BC de origem para recuperar os seus dados, os quais são depois armazenados de forma persistente no repositório de relatórios ([^1] juntamente com o BC de origem)
 
 **No caso de BC em que o desempenho é fundamental, devemos procurar sempre utilizar a estratégia de geração de relatórios orientada por eventos.**
 
 ### Regras absolutamente mínimas a respeitar:
 
-- Apenas o Repositório de Dados de Relatórios pode ser utilizado para a elaboração de relatórios e painéis de controlo. É proibido o acesso direto de sistemas externos aos próprios repositórios de dados dos Contextos Delimitados. O acesso operacional para sistemas externos estará disponível através das APIs Operacionais ou [Interop](/refarch/boundedContexts/fspInteropApi/).
+- Apenas o Repositório de Dados de Relatórios pode ser utilizado para a elaboração de relatórios e painéis de controlo. É proibido o acesso direto de sistemas externos aos PRsóprios repositórios de dados dos Contextos Delimitados. O acesso operacional para sistemas externos estará disponível através das APIs Operacionais ou [Interop](/refarch/boundedContexts/fspInteropApi/).
 - Os dados de origem internos do Cliente BC não podem ser «transmitidos» diretamente para o Repositório de Dados de Relatórios — é necessário que haja uma conversão entre a estrutura dos dados de origem e a estrutura dos dados de relatórios, mesmo que não haja alterações na estrutura. O objetivo é evitar que o lado dos relatórios dependa da estrutura dos dados de origem do BC.
 
 ### Tarefas a realizar
@@ -35,7 +35,7 @@ A estratégia de relatórios para esta Arquitetura de Referência consiste em de
 - Escolha uma ferramenta de código aberto para a elaboração de relatórios e painéis de controlo, a fim de disponibilizar esta funcionalidade básica
 - Relatórios de conformidade/garantia — definir alguns destes relatórios básicos (KYC, AML)
 - Discutam o tema «Monitorização de Processos (e SLAs)» e decidam se tal pode ser feito a nível da camada de relatórios (a definição dos indicadores críticos, SLIs e SLOs, é efetuada através da configuração da plataforma)
-- Adicione o link para o Operacional API a.C. na secção de regras acima
+- Adicionar a ligação para o BC da API operacional na secção de regras acima
 
 ## Termos
 
@@ -77,7 +77,7 @@ Estratégia para alimentar o Repositório de Dados de Relatórios, fazendo com q
 ![Pull Based Reporting use case diagram](../../../../../technical/reference-architecture/boundedContexts/reporting/assets/ML2RA_Rpts_pullReporting_Apr22-b.png)
 > Diagrama de fluxo de trabalho da UC: Relatórios «Pull»
 
-### Relatórios baseados em notificações push
+### Relatórios baseados no método «push»
 
 #### Descrição
 
@@ -88,7 +88,7 @@ Estratégia para alimentar o Repositório de Dados de Relatórios, consistindo e
 ![Push Based Reporting use case diagram](../../../../../technical/reference-architecture/boundedContexts/reporting/assets/ML2RA_Rpts_pushReporting_Apr22-b.png)
 > Diagrama de fluxo de trabalho da UC: Relatórios de envio
 
-### Relatório do utilizador e consumo do painel de controlo
+### Consumo de relatórios e painéis pelo utilizador
 
 #### Descrição
 
@@ -100,6 +100,6 @@ Exemplo de como um utilizador pode aceder a relatórios e painéis de controlo
 > Diagrama de fluxo de trabalho da UC: Painel de relatórios e consumo do utilizador
 
 <!-- Footnotes themselves at the bottom. -->
-## Notes
+## Notas
 
-[^1]: Interfaces comuns: [Mojaloop Lista de interfaces comuns](../../refarch/commonInterfaces.md)
+[^1]: Interfaces comuns: [Lista de Interfaces Comuns do Mojaloop](../../refarch/commonInterfaces.md)

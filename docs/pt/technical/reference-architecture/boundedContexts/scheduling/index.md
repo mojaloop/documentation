@@ -2,7 +2,7 @@
 i18n_source_sha: 6b7ff1edb41b1d62119501804c61b158d3ab34f3
 ---
 
-# Agendamento BC
+# BC de Agendamento
 
 Vários processos e eventos nos BCs da plataforma Mojaloop Switch requerem que as funcionalidades sejam acionadas em momentos específicos ou de acordo com um horário. A fim de permitir a resposta a este requisito em toda a plataforma Switch e evitar a integração de funcionalidades de agendamento em vários BCs, será introduzido e implementado um único BC de Agendamento para a plataforma Switch.
 
@@ -29,7 +29,7 @@ The status of the UCs for the Scheduling BC is as follows:
 | **Caso de uso** | **Descrição** | | **Caso de uso** | **Descrição** |
 | **Criar lembrete** | O cliente BC solicita que seja criado um lembrete | | **Consulta relativa a um lembrete ao cliente** | O cliente BC consulta os seus próprios lembretes |
 | **Lembrete de eliminação** | O cliente BC solicita que um lembrete seja eliminado | | **Consulta relativa a um lembrete administrativo** | O administrador da plataforma consulta todos os lembretes |
-| **Alerta de lembrete** | O Scheduling BC executa o gatilho de lembrete quando chegar a hora | | |
+| **Acionador de lembrete** | O BC de Agendamento executa o acionador do lembrete quando chegar a hora | | |
 | **Lembrete sobre a atualização** | *Não fornecido.  Solução recomendada: apagar e criar um novo lembrete* | | |  |  |
 
 <!---The following UCs are planned for inclusion in the Scheduling BC -
@@ -38,9 +38,9 @@ The status of the UCs for the Scheduling BC is as follows:
 | --- | :-- |
 | Consulta sobre lembrete ao cliente | O cliente BC consulta os seus próprios lembretes |
 | Consulta sobre lembrete administrativo | O administrador da plataforma consulta todos os lembretes |
-| Acionador de lembrete | O Scheduling BC executa o gatilho de lembrete quando chegar a hora |
+| Acionador de lembrete | O BC de Agendamento executa o acionador do lembrete quando chegar a hora |
 --->
-### Create Reminder
+### Criar lembrete
 
 #### Descrição
 O fluxo de trabalho proporcionado por esta UC permite que o switch processe os pedidos autorizados do Cliente BC para criar lembretes.
@@ -69,7 +69,7 @@ O fluxo de trabalho proporcionado por esta UC permite que o switch processe mens
 >
 
 <!-- Footnotes themselves at the bottom. -->
-## Notes
+## Notas
 
 #### Criar lembrete - Dados obrigatórios
 
@@ -79,13 +79,13 @@ O pedido «Criar lembrete» deve incluir os seguintes dados:
 | --- | ---- |
 | **Identificador** | nome/id |
 | **Definição de Cron** | recorrente?, intervalo de tempo? |
-| **Transporte de gatilhos** | HTTP. Callback/Evento; Callback URL ou Tópico do Evento |
+| **Transporte do acionador** | Callback HTTP/evento; URL de callback ou tópico do evento |
 | **Payload especial** | indeterminado para o BC de programação |
 | **Condições de recuperação** | repetir, reprogramar, interromper, desistir |
 | **Alertas** | notificação, registo de exceções |
 | **Ações** | registo de processos de BC automatizáveis/programáveis |
 
-#### Programação BC - Requisitos
+#### BC de Agendamento - Requisitos
 
 O BC de Programação deve cumprir os seguintes requisitos:
 
@@ -95,7 +95,7 @@ O BC de Programação deve cumprir os seguintes requisitos:
 
 * O BC deve registar as ações de criação, leitura e eliminação
 
-    * As atualizações serão facilitadas através das ações «Eliminar/Criar», conforme indicado na lista [Casos de Uso – UCs disponíveis UCs](#use-cases)]
+    * As atualizações serão facilitadas através das ações «Eliminar/Criar», conforme indicado na lista [Casos de Uso – UCs disponíveis UCs](#casos-de-uso)]
 
 * Lotes de tarefas
 
@@ -109,11 +109,11 @@ O BC de Programação deve cumprir os seguintes requisitos:
 
 ***Nota:*** *Parte-se do princípio de que o sistema subjacente manterá a hora exata.*
 
-#### Planificação BC - Necessidades pendentes
+#### BC de Agendamento - Requisitos pendentes
 
 Os requisitos de acesso ao BC de Programação ainda têm de ser definidos.
 
-#### Agendamento BC - Exceções
+#### BC de Agendamento - Exceções
 
 * Instruções incorretas
     * Data/hora inválida, incluindo horas no passado

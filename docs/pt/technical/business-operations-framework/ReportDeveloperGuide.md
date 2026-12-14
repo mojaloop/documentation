@@ -2,13 +2,13 @@
 i18n_source_sha: fd6adf7ab15b4230d9128d120bcb27c8df4da61f
 ---
 
-# Guia do Desenvolvedor de Relatórios
+# Guia do programador de relatórios
 Este é um guia para programadores sobre a criação e implementação de relatórios para o serviço de relatórios REST, que faz parte do deployment no hub.
 
 ## Arquitetura
 ![Architecture diagram of reporting service operator](../../../.vuepress/public/RestReportingArchitecture.drawio.png)
 [Aqui,](https://github.com/mojaloop/reporting) é o repositório do operador do serviço de relatórios.
-O operador do serviço de comunicação de dados foi concebido para ser acedido quer por um operador do hub, quer por um operador «DFSP».
+O operador do serviço de comunicação de dados foi concebido para ser acedido quer por um operador do hub, quer por um operador DFSP.
 O acesso ao relatório é controlado através da integração RBAC que faz parte do framework de operações empresariais. O Ory Oathkeeper protege o ponto de acesso API do serviço de relatórios, e o Keto é verificado pelo operador do serviço de relatórios para uma autorização mais detalhada e específica para cada relatório.
 Os dados do relatório são obtidos a partir da base de dados do SQL Reporting, que, neste momento, constitui uma sincronização unidirecional com a base de dados da razão geral central.
 Cada relatório é instalado no sistema como um recurso personalizado do Kubernetes, que consiste num ficheiro .yaml com um formato específico, aplicado ao cluster do Kubernetes. [Aqui](https://github.com/mojaloop/reporting-k8s-templates) encontra-se o repositório dos modelos de relatório de código aberto. A definição do recurso personalizado para um relatório está disponível [aqui](https://github.com/mojaloop/reporting-k8s-templates/blob/master/crds/reporting-crd.yaml), onde é descrito o formato do recurso personalizado.
@@ -24,8 +24,8 @@ reportingApi
 autorização para aceder ao endpoint API do serviço de relatórios.
 
 A verificação de autorização seguinte é efetuada pelo operador do serviço de relatórios. É verificada a autorização para aceder ao relatório em questão. A autorização verificada é definida no recurso personalizado. Esta autorização é opcional; caso contrário, será utilizado o nome (metadados) do relatório, tal como definido no recurso personalizado. 
-### Exigência de permissão «DFSP»
-Se o relatório se destinar a um participante específico de «DFSP», é importante utilizar o parâmetro «dfspId». Este parâmetro verifica, em primeiro lugar, a autorização do participante antes de executar e gerar o relatório.
+### Exigir permissão de DFSP
+Se o relatório se destinar a um participante específico de DFSP, é importante utilizar o parâmetro «dfspId». Este parâmetro verifica, em primeiro lugar, a autorização do participante antes de executar e gerar o relatório.
 Ou seja,
 ``` yaml
  params:
@@ -58,7 +58,7 @@ O relatório permite vários formatos de saída. Para switchar entre estes, util
 &format=html
 ```
 
-## Kubernetes. Recurso personalizado
+## Recurso personalizado do Kubernetes
 Todos os aspetos de um relatório são controlados através do ficheiro de recursos personalizado «mojaloopreport». A definição desse ficheiro é a seguinte.
 
 ### Definição de recurso personalizado
@@ -226,7 +226,7 @@ Os parâmetros de entrada podem ser utilizados nas consultas, colocando dois pon
 ```
 :paramname
 ```
-### Controle o aspeto dos relatórios
+### Controlar o aspeto dos relatórios
 A parte do modelo do ficheiro de recursos personalizados contém um script EJS que é utilizado para gerar o relatório.
 Estes scripts parecem código HTML com formatação, mas contêm código dentro de blocos de script
 ``` ejs
@@ -239,7 +239,7 @@ Os scripts EJS são bastante versáteis e podem ser utilizados para alterar o te
 Atualmente, a única forma de validar o desenho do relatório consiste em aplicar o relatório ao Kubernetes em que o serviço de relatórios se encontra a ser executado. O serviço de relatórios irá, inicialmente, validar o relatório e, em seguida, ativar o endpoint. O relatório pode ser executado e verificado para se confirmar se cumpre os requisitos.
 
 Este documento fornece instruções para a implementação deste serviço a nível local, para que um programador possa testar os seus projetos antes de instalar o relatório num ambiente
-Uma vez que o serviço de relatórios segue o padrão do operador K8S, é necessário deployar um mini-Kubernetes cluster na nossa máquina e deployar o serviço de relatórios juntamente com alguns serviços dependentes.
+Uma vez que o serviço de relatórios segue o padrão do operador K8S, é necessário fazer o deploy de um mini cluster Kubernetes na nossa máquina e fazer o deploy do serviço de relatórios juntamente com alguns serviços dependentes.
 
 ### Pré-requisitos
 - Certifique-se de que tem os seguintes programas instalados
@@ -247,7 +247,7 @@ Uma vez que o serviço de relatórios segue o padrão do operador K8S, é necess
   - docker
   - minikube
   - kubectl
-  - leme
+  - helm
   - mysql-client
 
 ### Instalar o K8S
@@ -256,14 +256,14 @@ Uma vez que o serviço de relatórios segue o padrão do operador K8S, é necess
   minikube start --driver=docker --kubernetes-version=v1.21.5
   ```
 
-### Clone o repositório
+### Clonar o repositório
 - Descarregue o repositório
   ```
   git clone https://github.com/mojaloop/reporting.git
   cd reporting
   ```
 
-### Deploy o gráfico do Helm
+### Fazer o deploy do Helm chart
 - Instale o Helm Chart utilizando os seguintes comandos
   ```
   helm dep up ./resources/test-integration/
@@ -292,7 +292,7 @@ Uma vez que o serviço de relatórios segue o padrão do operador K8S, é necess
   kubectl apply -f resources/examples/participant_list.yaml
   ```
 
-### Obtenha o relatório
+### Obter o relatório
 - Redirecionar as portas do serviço de relatórios
   ```
   kubectl port-forward -n default service/test1-reporting-legacy-api 8080:80
@@ -310,14 +310,14 @@ Uma vez que o serviço de relatórios segue o padrão do operador K8S, é necess
   minikube stop
   ```
 
-## Deploying to a production environment
-Existem várias formas de deployar um recurso personalizado de relatório num ambiente. O método que foi escolhido e integrado na oferta de IaC envolve a utilização de um gráfico Helm. (Isto está em consonância com outros componentes «Mojaloop».)
+## Fazer o deploy num ambiente de produção
+Existem várias formas de fazer o deploy de um recurso personalizado de relatório num ambiente. O método que foi escolhido e integrado na oferta de IaC envolve a utilização de um Helm chart. (Isto está em consonância com outros componentes do Mojaloop.)
 
 A IaC permite o deployment de relatórios tanto em ambiente público como privado. O processo é idêntico, exceto pelo facto de o repositório ser privado e estar alojado no sistema de controlo de código-fonte da organização.
 A um nível geral, o processo é o seguinte:
-1. Criar um ramo e submeter as alterações ao repositório a partir do qual o relatório é deployed.
-2. Criar um pedido de integração e fundir as alterações no ramo «master» do repositório.
+1. Criar um branch e fazer o commit das alterações no repositório a partir do qual o relatório é deployed.
+2. Criar um pull request e fazer o merge das alterações no branch master do repositório.
 3. Criar uma nova release no repositório. (Dependendo da configuração, isto normalmente aciona um mecanismo CICD que compila e publica o pacote Helm.)
-4. Atualize a IaC para deployar a nova versão de release do Helm para os relatórios.
+4. Atualizar a IaC para fazer o deploy da nova versão da release Helm para os relatórios.
 5. Execute o pipeline adequado para realizar o deployment.
 

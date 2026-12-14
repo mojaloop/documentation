@@ -9,20 +9,20 @@ i18n_source_sha: f46a7b1936f942b0da6bb4ee1210da89228ca840
 O **Serviço de Pesquisa de Contas** (**ALS**) _(consulte a secção `6.2.1.2`)_, de acordo com a [Mojaloop {{ $page.frontmatter.version }} Specification](/technical/api/), implementa os seguintes casos de uso:
 
 * Pesquisa de participantes 
-* Pesquisa de festas
+* Pesquisa de partes (Party Look-up)
 * Gerir as informações do registo dos participantes
     * Adicionar informações do Registo de Participantes
     * Eliminação de informações do Registo de Participantes
 
 Casos de uso que foram implementados para além da utilização operacional do hub: 
 * Operações administrativas
-    * Gerir informações de encaminhamento de pontos finais Oracle
-    * Gerir informações de encaminhamento de pontos finais de switches
+    * Gerir informações de encaminhamento de endpoints Oracle
+    * Gerir informações de encaminhamento de endpoints de switches
 
 ## 1. Considerações relativas à conceção
 
 ### 1.1. Serviço de Pesquisa de Contas (ALS)
-A arquitetura ALS prevê um componente genérico de Serviço Central como parte do núcleo Mojaloop. O objetivo deste componente é assegurar o encaminhamento e a conformidade com a Especificação Mojaloop API. Este componente suportará vários registos de consulta (Oracles). Este ALS disponibilizará um Admin API para configurar o encaminhamento e a configuração de cada um dos Oracles, à semelhança do Serviço Central API para a configuração do ponto final no âmbito do encaminhamento DFSP pelo Gestor de Notificações (Componente Adaptador ML-API). O ALS será, em todos os efeitos práticos, um switch com um armazenamento persistente para o armazenamento e gestão das regras e configurações de encaminhamento.
+A arquitetura ALS prevê um componente genérico de Serviço Central como parte do núcleo Mojaloop. O objetivo deste componente é assegurar o encaminhamento e a conformidade com a Especificaçãa API do Mojaloop. Este componente suportará vários registos de consulta (Oracles). Este ALS disponibilizará um Admin API para configurar o encaminhamento e a configuração de cada um dos Oracles, à semelhança do Serviço Central API para a configuração do endpoint no âmbito do encaminhamento DFSP pelo Gestor de Notificações (Componente Adaptador ML-API). O ALS será, em todos os efeitos práticos, um switch com um armazenamento persistente para o armazenamento e gestão das regras e configurações de encaminhamento.
 
 #### 1.1.1. Pressupostos
 
@@ -50,30 +50,30 @@ _Nota: O caso de uso «Pesquisa de Participante» aplica-se igualmente a um caso
 
 ### 2.2. Diagramas de sequência
 
-#### 2.2.1. Participantes do GET
+#### 2.2.1. GET Participants
 
 - [Diagrama de sequência para os participantes do GET](als-get-participants.md)
 
-#### 2.2.2. Participantes do programa POST
+#### 2.2.2. POST Participants
 
 - [Diagrama de sequência para os participantes do POST](als-post-participants.md)
 
-#### 2.2.3. Participantes do programa POST (lote)
+#### 2.2.3. POST Participants (Batch)
 
 - [Diagrama de sequência para participantes do POST (em lote)](als-post-participants-batch.md)
 
-#### 2.2.4. Participantes do DEL
+#### 2.2.4. DEL Participants
 
 - [Diagrama de sequência para os participantes do DEL](als-del-participants.md)
 
-## 3. Conceção da Pesquisa de Participantes
+## 3. Conceção da pesquisa de partes
 
 ### 3.1. Visão geral da arquitetura
 ![Architecture Flow Account-Lookup for Parties](../../../../technical/technical/account-lookup-service/assets/diagrams/architecture/arch-flow-account-lookup-parties.svg)
 
-### 3.2. Diagrama de sequências
+### 3.2. Diagrama de sequência
 
-#### 3.2.1. Partes do GET
+#### 3.2.1. GET Parties
 
 - [Diagrama de sequência para GET Parties](als-get-parties.md)
 
@@ -82,13 +82,13 @@ _Nota: O caso de uso «Pesquisa de Participante» aplica-se igualmente a um caso
 ### 4.1. Visão geral da arquitetura
 ![Architecture Flow Account-Lookup for Admin Get Oracles](../../../../technical/technical/account-lookup-service/assets/diagrams/architecture/arch-flow-account-lookup-admin.svg)
 
-### 4.2. Diagrama de sequências
+### 4.2. Diagrama de sequência
 
-#### 4.2.1 Oráculos GET
+#### 4.2.1 GET Oracles
 
 - [Diagrama de sequência para GET Oracles](als-admin-get-oracles.md)
 
-#### 4.2.2 PÓS-Oracle
+#### 4.2.2 POST Oracle
 
 - [Diagrama de sequência para POST Oracle](als-admin-post-oracles.md)
 
@@ -100,18 +100,18 @@ _Nota: O caso de uso «Pesquisa de Participante» aplica-se igualmente a um caso
 
 - [Diagrama de sequência para DELETE Oracle](als-admin-del-oracles.md)
 
-#### 4.2.5 ELIMINAR a cache de endpoints
+#### 4.2.5 DELETE Endpoint Cache
 
 - [Diagrama de sequência para o endpoint DELETE Cache](als-del-endpoint.md)
 
-## 5. Conceção de bases de dados
+## 5. Conceção da base de dados
 
-### 5.1. Esquema da base de dados ALS
+### 5.1. Schema da base de dados do ALS
 
 #### Notas
 - `partyIdType` - Atualmente, os valores são preenchidos de acordo com a secção _`7.5.6`_ [Mojaloop {{ $page.frontmatter.version }} Especificação](/technical/api/).
-- `currency` - Consulte a secção `7.5.5` da Especificação Mojaloop. O código da moeda é definido em [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) como uma sequência alfabética de três letras. Este campo é opcional e deve fornecer uma configuração «padrão» caso não seja indicada qualquer moeda, ou fornecer um valor padrão caso a moeda seja indicada, mas apenas exista a configuração «padrão» do ponto final.
-- `endPointType` — Identificador de tipo para o ponto final (por exemplo, `URL`), que proporciona flexibilidade para o suporte a futuros meios de transporte.
+- `currency` - Consulte a secção `7.5.5` da Especificação Mojaloop. O código da moeda é definido em [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) como uma sequência alfabética de três letras. Este campo é opcional e deve fornecer uma configuração «padrão» caso não seja indicada qualquer moeda, ou fornecer um valor padrão caso a moeda seja indicada, mas apenas exista a configuração «padrão» do endpoint.
+- `endPointType` — Identificador de tipo para o endpoint (por exemplo, `URL`), que proporciona flexibilidade para o suporte a futuros meios de transporte.
 - `migration*` - Tabelas de metadados utilizadas pelo motor do Knex Framework.
 - Um `centralSwitchEndpoint` deve ser associado ao `OracleEndpoint` pelo Administrador API aquando da inserção de um novo registo `OracleEndpoint`. Se o `centralSwitchEndpoint` não for fornecido como parte do API Pedido, deve ser atribuído por predefinição. 
 
@@ -120,10 +120,10 @@ _Nota: O caso de uso «Pesquisa de Participante» aplica-se igualmente a um caso
 * [Serviço de Pesquisa de Contas DBeaver ERD](../../../../technical/technical/account-lookup-service/assets/entities/AccountLookupDB-schema-DBeaver.erd)
 * [Serviço de Pesquisa de Contas MySQL Exportação do Workbench](../../../../technical/technical/account-lookup-service/assets/entities/AccountLookup-ddl-MySQLWorkbench.sql)]
 
-## 6. Conceção do ALS Oracle
+## 6. Conceção do Oracle do ALS
 
 A conceção detalhada do Oracle não faz parte do âmbito deste documento. A conceção e a implementação do Oracle são específicas para cada um dos requisitos do Oracle.
 
-### 6.1. Especificação API
+### 6.1. Especificação da API
 
 Consulte o **ALS Oracle API** na secção [API Especificações](../../../../technical/api/README.md#als-oracle-api)].
