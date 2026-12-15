@@ -35,7 +35,7 @@ Validador canónico de decimal (la forma que almacenamos y comparamos; este patr
 
 ## Traducción entre las formas externa e interna
 
- Al convertir de la forma léxica o canónica a una representación interna binaria, el espacio de valores de la representación interna debe ser lo bastante grande para contener el rango de valores decimales específico del esquema de pagos, con un significando definido como el rango entero con signo –10<sup>_m_–1</sup>..10<sup>_m_–1</sup>, y un exponente entero no positivo en el rango –_m_..0, donde _m_ es el número máximo de dígitos decimales, al menos 18, y según lo defina el esquema de pagos concreto de Level One.
+ Al convertir de la forma léxica o canónica a una representación interna binaria, el espacio de valores de la representación interna debe ser lo bastante grande para contener el rango de valores decimales del esquema específico, con un significando definido como el rango entero con signo –10<sup>_m_–1</sup>..10<sup>_m_–1</sup>, y un exponente entero no positivo en el rango –_m_..0, donde _m_ es el número máximo de dígitos decimales, al menos 18, y según lo defina el esquema concreto de Level One.
 
 Una implementación no debe traducir entre representaciones externas decimales y cualquier representación interna binaria de punto flotante. Y todos los cálculos sobre representaciones internas de valores decimales deben producir resultados como si se hubieran hecho a mano en decimal sobre la representación externa.
 
