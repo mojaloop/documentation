@@ -18,10 +18,10 @@ Alcance: el proyecto se centra en la calidad y la seguridad, pero puede llevar a
 Canal de Slack:#code_security
  
  ## Debates:
- ### Implementar cambios en el Dockerfile y en el proceso de compilación de CI/CD para ayudar a reforzar la seguridad de nuestros contenedores
+ ### Implementar cambios en el Dockerfile y en el proceso de compilación de CI/CD para ayudar a reforzar la seguridad de nuestro contenedor
  - Crear un usuario no root dentro del Dockerfile
  - Activar docker-content-trust en el host de docker (esto estará dentro de CircleCI)
- - Ejecutar las compilaciones con --no-cache durante el paso de CircleCI para asegurar que traemos los parches de seguridad nuevos cada vez (no creo que sea un problema importante, ya que de todos modos no tenemos activada la caché de imágenes docker de CircleCI
+ - Ejecutar las compilaciones con --no-cache durante el paso de CircleCI para asegurar que traemos los parches de seguridad nuevos cada vez (no creo que sea un problema importante, ya que de todos modos no tenemos activada la caché de imágenes docker de CircleCI)
  
  ### Pasar de Javascript a Typescript
  - Hacer la transición a typescript (mezclando js y ts) para más seguridad y calidad
