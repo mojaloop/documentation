@@ -253,7 +253,7 @@ indicadores de vulnerabilidad de acuerdo con estas directrices.
 
 * La Mojaloop Foundation DEBE notificar a los proveedores afectados cualquier plan de divulgación pública.
 
-* La Mojaloop Foundation NO DEBE revelar información facilitada de forma confidencial por ningún proveedor.
+* La Mojaloop Foundation NO DEBE revelar información facilitada de forma confidencial por cualquier proveedor.
 
 * La Mojaloop Foundation DEBE actuar conforme a las expectativas de los Reporters establecidas en esta política cuando
   actúe como Reporter ante otras organizaciones (proveedores, coordinadores, etc.).

@@ -124,9 +124,9 @@ GH, GD y USP son aceptables para uso interno, pero no son apropiados para public
 
 A William Gates III se le denomina formalmente Bill Gates. En los documentos internos, utilice Bill—no un apodo ni una abreviatura.
 
-Utilice Melinda Gates cuando se refiera formalmente a Melinda.
+Utilice Melinda Gates cuando se refiere formalmente a Melinda.
 
-Utilice William H. Gates Sr. cuando se refiera formalmente a Bill Gates Sr. No hay coma entre Gates y Sr. Bill Sr. es aceptable en los documentos internos.
+Utilice William H. Gates Sr. cuando se refiere formalmente a Bill Gates Sr. No hay coma entre Gates y Sr. Bill Sr. es aceptable en los documentos internos.
 
 Plural: Gateses. No utilice apóstrofo para formar el plural del apellido de la familia. Ejemplo: Los Gateses asistieron a la inauguración del nuevo edificio de la facultad de derecho de la University of Washington.
 

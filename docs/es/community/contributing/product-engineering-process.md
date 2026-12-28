@@ -142,13 +142,13 @@ progreso que logran durante la implementación:
 1. Los elementos de trabajo deben registrarse en GitHub como problemas del proyecto; el uso de zenhub no es obligatorio, pero se recomienda encarecidamente.
     1. Cada workstream tiene su propio proyecto de GitHub y su propio espacio de trabajo de zenhub para gestionar los elementos de trabajo.
 2. Los elementos de trabajo, también conocidos como "historias de usuario", deberían definirse con
-   el estilo “As a... I want to... So That...”
+   el estilo “Como... quiero... para que...”
    [de desarrollo guiado por el comportamiento](https://www.agilealliance.org/glossary/user-story-template/).
-3. Los elementos de trabajo deberían incluir criterios de aceptación detallados, definidos con el estilo "given, when,
-   then" [de desarrollo guiado por el comportamiento](https://www.agilealliance.org/glossary/given-when-then/).
+3. Los elementos de trabajo deberían incluir criterios de aceptación detallados, definidos con el estilo "dado, cuando,
+   entonces" [de desarrollo guiado por el comportamiento](https://www.agilealliance.org/glossary/given-when-then/).
 4. Los elementos de trabajo deben dimensionarse de forma que la duración prevista de cualquier elemento o subelemento no supere un único sprint de dos semanas.
 5. Los elementos de trabajo deben cumplir todos los [procesos de revisión de diseño y de código de Mojaloop](./design-review.md) antes, durante y
-   después de que se haya completado el trabajo. Cuando se requiera revisión de diseño, deberían usarse tickets de "spike" para seguir el proceso de diseño
+   después de que se haya completado el trabajo. Cuando se requiera revisión de diseño, deberían usarse tickets de "spike" (investigación rápida con tiempo límite) para seguir el proceso de diseño
    antes de crear los tickets de los elementos de trabajo.
     1. Toda la documentación de diseño requerida debe estar aprobada por la Mojaloop Design Authority antes de que comience el trabajo.
 

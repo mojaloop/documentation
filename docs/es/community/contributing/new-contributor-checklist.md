@@ -45,7 +45,7 @@ Esta guía resume los pasos necesarios para ponerse en marcha como contribuyente
   - Consulte nuestra [guía de usuario de Git](https://docs.mojaloop.io/community/standards/creating-new-features.html) si se pierde
 
 
-## 3. Abrir su primer PR 
+## 3. Abrir su primer PR (pull request) 
 
 Consulte nuestras directrices para crear pull requests [aquí](pr-guidance.md).
 

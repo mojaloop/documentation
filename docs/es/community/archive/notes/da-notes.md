@@ -30,7 +30,7 @@ Debatimos más a fondo https://github.com/mojaloop/design-authority/issues/51 en
 
 Se anotaron algunos puntos clave:
 
-Para aprovechar Typescript y ayudar a acelerar el desarrollo, el workstream del PISP ya ha separado el thirdparty-scheme-adapter.
+Para aprovechar Typescript y ayudar a acelerar el desarrollo, el workstream del PISP ya se ha separado del thirdparty-scheme-adapter.
 
 Uno de los retos identificados con el enfoque del "multi-scheme-adapter" eran los casos en los que hay recursos compartidos entre las API, como GET /parties/{type}/{id}.
 
@@ -80,7 +80,7 @@ Eche un vistazo al tablero de temas de la DA: https://github.com/mojaloop/design
 Neal y Michael debatieron el tema de la base de datos y el código compartidos entre central-settlement y central-ledger; van a continuar con el trabajo actual sobre la liquidación bruta continua, pero después de la convocatoria recogerán las aportaciones de la prueba de concepto de rendimiento y arquitectura (Event sourcing / CQRS) y después se alinearán. https://github.com/mojaloop/design-authority/issues/58
 
 # Reunión de la DA - 8 de julio de 2020
-El equipo de TIPS hizo una presentación del diseño y la implementación de un **motor de reglas** que satisface sus requisitos de interpretación en la **parte de liquidaciones**, para ampliar las tarifas que se aplican como parte de una transferencia. La implementación permite interpretar reglas en cualquier fase de una transacción. Se hará una presentación formal en la convocatoria durante la semana del 20 de julio de 2020, tras la cual se podrán considerar decisiones más informadas sobre la adaptación de esta implementación al código base OSS de Core como enfoque genérico para implementar un motor de reglas.
+El equipo de TIPS hizo una presentación del diseño y la implementación de un **motor de reglas** que satisface sus requisitos de interpretación en la **parte de liquidaciones**, para ampliar las tarifas que se aplican como parte de una transferencia. La implementación permite interpretar reglas en cualquier fase de una transacción. Se hará una presentación formal en la convocatoria durante la semana del 20 de julio de 2020, tras la cual se podrán considerar decisiones más informadas como la adaptación de esta implementación al código base OSS de Core como un enfoque genérico para implementar un motor de reglas.
 Consulte el enlace del tablero de la Design Authority aquí: https://github.com/mojaloop/design-authority/issues/53 para ver un planteamiento detallado del problema, el avance de las reuniones en las notas y observaciones y también, si está completada, la decisión posterior.
 
 # Reunión de la DA - 1 de julio de 2020
@@ -94,7 +94,7 @@ Consulte el enlace del tablero de la Design Authority aquí: https://github.com/
 # Reunión de la DA (ad hoc) - 25 de junio de 2020
 Debate sobre KNEX, iniciado
 Se han iniciado las conversaciones, destacando el planteamiento del problema de la dificultad de generar o crear scripts de migración cuando se producen cambios en la base de datos, así como el escenario de tener que hacer esas actualizaciones sobre una base de datos que está en línea en ese momento.
-Con este contexto, se han programado sesiones de diseño continuas para determinar si KNEX sería capaz de gestionar el escenario anterior y si existen bibliotecas o herramientas alternativas que sustituyan o complementen la implementación actual, lo que podría ayudar a aliviar esta tarea difícil.
+Con este contexto, se han programado sesiones de diseño continuas para determinar si KNEX sería capaz de gestionar el escenario anterior y si existen bibliotecas o herramientas alternativas que sustituyan o complementen la implementación actual, lo que podría ayudar a aliviar esta difícil tarea.
 Consulte el enlace del tablero de la Design Authority aquí: https://github.com/mojaloop/design-authority/issues/27 para ver un planteamiento detallado del problema, el avance de las reuniones en las notas y observaciones y también, si está completada, la decisión posterior.
 
 
@@ -108,7 +108,7 @@ Siga el avance de las decisiones de diseño en torno a este problema en el table
 
 
 # Reunión de la DA - 17 de junio de 2020
-El tema debatido fue: entender y definir los roles de Mojaloop para los casos de uso de PISP, entre redes, etc.
+El tema debatido fue: entender y definir los roles de Mojaloop para los casos de uso de PISP, x-network, etc.
 A la DA le parece bien que los workstreams avancen y separen nuevas API y definiciones de rol (p. ej. Thirdparty API, CNP API, etc.)
 Consulte el enlace del tablero de la Design Authority aquí: https://github.com/mojaloop/design-authority/issues/44 para ver un planteamiento detallado del problema y la decisión posterior.
 
@@ -123,6 +123,6 @@ Consulte el enlace del tablero de la Design Authority aquí: https://github.com/
 # Reunión de la DA - 27 de mayo de 2020
 Se alcanzó el consenso entre los asistentes sobre el problema planteado y debatido hace algún tiempo, según lo consultado por Adrian. El resultado es que el desarrollo del Switch no será restrictivo ni prescriptivo, pero en lo que respecta a la recomendación para nuevas contribuciones y módulos, se preferirá que se hagan en TypeScript.
 
-Se puso sobre la mesa un nuevo tema de debate: https://github.com/mojaloop/design-authority/issues/47, que busca responder a la pregunta de si tener una API separada para el PISP o simplemente ampliar la Open API existente. Se preparó una declaración de posición y se agregó como comentario. Se puso a todos los asistentes al día sobre la decisión a tomar y el problema #47 será el tema de la próxima reunión de la DA.
+Se puso sobre la mesa un nuevo tema de debate: https://github.com/mojaloop/design-authority/issues/47, que busca responder a la pregunta de si tener una API separada para el PISP o simplemente ampliar la Open API existente. Se preparó una declaración de posición y se agregó como comentario. Se puso a todos los asistentes al día sobre la decisión a tomar y el Issue-#47 será el tema de la próxima reunión de la DA.
 
 Se puso sobre la mesa otro tema relacionado con el PISP, que se programará para otra reunión de la DA: https://github.com/mojaloop/design-authority/issues/48, responder a la pregunta de cómo gestionar las notificaciones para que un PISP pueda registrarse como parte interesada en la notificación del éxito de una transferencia

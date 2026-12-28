@@ -13,7 +13,7 @@ La solución propuesta podría gestionar la traducción de ISO a Open API y vice
 Definir los flujos de mensajes en las redes ISO y Open API y las correspondencias entre mensajes.
  -  Documentar los escenarios de fallo y sus flujos de mensajes.
  -  Definir un mecanismo de enrutamiento basado en MSISDN.
- -  Las transacciones de Mojaloop podrían enviarse por los raíles de pago existentes conforme a sus estándares (como ISO)
+ -  Las transacciones de Mojaloop podrían enviarse por los rieles de pago existentes conforme a sus estándares (como ISO)
  -  Desarrollar un scheme adapter o plug-ins que pudieran hacer la conversión ISO-Open API y viceversa.
  -  Poder enviar transacciones de Mojaloop originadas en cajeros automáticos y POS por redes ISO, entre sistemas Mojaloop
  
@@ -30,7 +30,7 @@ Definir los flujos de mensajes en las redes ISO y Open API y las correspondencia
 
 Casi todas estas redes usan una plataforma de procesamiento de pagos basada en ISO 8583 (Postilion Switch) para operar canales de cajeros automáticos, POS y móviles, y procesar transacciones con y sin tarjeta tanto en el ámbito adquirente como en el emisor.
 
-Por eso, la propuesta es crear una solución en la que las redes de pago existentes puedan integrarse con un sistema basado en Mojaloop como Mowali, sin tener que hacer ningún cambio de desarrollo o de diseño en su infraestructura actual.
+Por eso, la propuesta es crear una solución en la que las redes de pago existentes puedan integrarse con un sistema basado en Mojaloop como Mowali, sin tener que hacer ningún desarrollo o cambio de diseño en su infraestructura actual.
 
 En este caso de estudio consideramos el caso de Umoja Switch en Tanzania y les ofrecemos una solución con la que Umoja podría ofrecer transacciones de Mojaloop a través de sus despliegues de cajeros automáticos existentes.
 

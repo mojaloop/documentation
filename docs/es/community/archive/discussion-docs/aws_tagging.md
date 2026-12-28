@@ -82,11 +82,11 @@ También puede buscar por etiquetas, o por la ausencia de etiquetas, para ver qu
 
 Actualmente automatizamos el etiquetado en lo siguiente
 
-A medida que tengamos más claras nuestras directrices de etiquetado, tenemos que introducirlas en nuestras herramientas para que todo el trabajo pesado del etiquetado manual.
+A medida que tengamos más claras nuestras directrices de etiquetado, debemos integrarlas en nuestras herramientas para eliminar todo el trabajo pesado del etiquetado manual.
 
 De momento, esto consistirá en introducir etiquetas en:
 1. Rancher, que actualmente gestiona nuestros clústeres de Kubernetes tanto para QA como para rendimiento
-2. IAC, el código de IAC que está por llegar y que acabará ejecutando nuestros entornos de desarrollo
+2. IAC, el código de IAC que está por llegar y que eventualmente estará corriendo en nuestros entornos de desarrollo
 
 
 ## Políticas de etiquetado de AWS

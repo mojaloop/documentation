@@ -41,14 +41,14 @@ Preguntas sin responder:
   - Tenemos que establecer reglas para filtrar rutas
     - difícil de hacer: p. ej., ¿poner un switch en lista negra? o expresar una preferencia por ciertas rutas
 
-- ¿cómo descubrirá el DFSP emisor las reglas del esquema de un receptor?
+- ¿cómo descubrirá el DFSP emisor las reglas del esquema de pagos de un receptor?
 - ¿necesita el DFSP emisor 'conocer' el switch final? ¿O le basta con 'conocer' el siguiente?
 
 ---
 
 Chocando con supuestos de ML y de fuera de ML
 - ¿significa esto que el CNP tiene que hacer más trabajo al conectar con algo que no es ML?
-  - p. ej., ¿conocer el esquema o el switch resultante?
+  - p. ej., ¿conocer el esquema de pagos o el switch resultante?
     - ¿por qué? Gestión de fallos
     - según la decisión de ayer: ¿debería hacer el CNP este trabajo?
 
@@ -59,13 +59,13 @@ Chocando con supuestos de ML y de fuera de ML
 ---
 
 CNP: el objetivo es 'comportarse como' un miembro normal de la red
-  - Esto minimiza las responsabilidades que asume el esquema
+  - Esto minimiza las responsabilidades que asume el esquema de pagos
 
 ¿Cuándo se considera completada la TX?
   - Puede haber casos en los que el esquema de pagos la considere terminada, pero técnicamente no esté terminada de extremo a extremo
 
 ¿Cómo tratamos el deterioro del servicio?
-  - Reglas del esquema
+  - Reglas del esquema de pagos
 
 ---
 
@@ -80,7 +80,7 @@ Volviendo a las cotizaciones:
 Direccionamiento:
 - Hace falta una dirección única a nivel global
   - Permitir un espacio de direcciones para los DFSP y para personas/cuentas únicas
-- el esquema dice "esto no está en mi espacio"
+- el esquema de pagos dice "esto no está en mi espacio"
 - el CNP averigua las rutas para llegar a ese espacio
 
 ---
