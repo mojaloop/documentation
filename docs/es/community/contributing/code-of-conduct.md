@@ -55,7 +55,7 @@ Invitamos a cualquier persona, de cualquier empresa u organización, a participa
 Esta es una comunidad que quiere marcar una diferencia real en la vida de las personas de todo el mundo y, en particular, en las sociedades y economías en desarrollo. Valoramos a nuestros miembros, en primer lugar, por sí mismos y, en segundo lugar, por la ayuda que pueden darnos a cada uno mientras trabajamos juntos para transformar el mundo. Cada uno de nosotros se esforzará por no permitir nunca que ninguna otra consideración pese sobre nosotros, ni consciente ni inconscientemente. En particular, las consideraciones de identidad o expresión de género, orientación sexual, religión, etnia, edad, neurodiversidad, situación de discapacidad, idioma y ciudadanía no tienen cabida en nuestra colaboración y trabajaremos para erradicarlas allí donde las encontremos: en primer lugar, en nosotros mismos; pero después de eso, y con respeto y afecto, en aquellos con quienes trabajamos.
 
 -   **Ser transparentes**\
-Creemos que los miembros de la comunidad tendrán intereses personales y profesionales en el desarrollo del Mojaloop Open Source Software. Estos intereses influirán, directa e indirectamente, en las percepciones sobre cuál es la mejor dirección para la comunidad. Los miembros de la comunidad deberían hacer todo esfuerzo razonable por ser transparentes acerca de sus intereses, dentro de los límites de la confidencialidad.  Los miembros de la comunidad que ocupen roles de gobernanza permanentes o temporales no deberían usar esos roles para promover intereses personales o profesionales, sino que deberían basar su influencia en lo que más conviene al éxito de la comunidad.
+Creemos que los miembros de la comunidad tendrán intereses personales y profesionales en el desarrollo del Mojaloop Open Source Software. Estos intereses influyen, directa e indirectamente, en las percepciones sobre cuál es la mejor dirección para la comunidad. Los miembros de la comunidad deberían hacer todo esfuerzo razonable por ser transparentes acerca de sus intereses, dentro de los límites de la confidencialidad.  Los miembros de la comunidad que ocupen roles de gobernanza permanentes o temporales no deberían usar esos roles para promover intereses personales o profesionales, sino que deberían basar su influencia en lo que más conviene al éxito de la comunidad.
 
 Este código de conducta no es exhaustivo ni completo. No es un reglamento; sirve para destilar nuestro entendimiento común de un entorno colaborativo y compartido y de unos objetivos comunes. Esperamos que se siga tanto en el espíritu como en la letra.
 
@@ -65,7 +65,7 @@ Algunos ejemplos de comportamiento que contribuye a crear un entorno positivo:
 
 -   Usar un lenguaje acogedor e inclusivo
 
--   Ser respetuoso con los puntos de vista y las experiencias distintos
+-   Ser respetuoso con los puntos de vista y las experiencias distintas
 
 -   Aceptar con elegancia las críticas constructivas
 
@@ -77,7 +77,7 @@ Algunos ejemplos de comportamiento inaceptable por parte de los participantes:
 
 -   El uso de lenguaje o imágenes sexualizados y la atención o insinuaciones sexuales no deseadas
 
--   Trolling, comentarios insultantes o despectivos y ataques personales o políticos
+-   Burla intencionada, comentarios insultantes o despectivos y ataques personales o políticos
 
 -   El acoso público o privado
 

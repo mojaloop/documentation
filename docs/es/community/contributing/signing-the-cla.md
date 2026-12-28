@@ -6,7 +6,7 @@ i18n_source_sha: e74a9152e43dce8b58b0ef8ca0f5ed1e21299609
 
 Mojaloop tiene un [Contributor License Agreement (CLA)](https://github.com/mojaloop/mojaloop/blob/master/CONTRIBUTOR_LICENSE_AGREEMENT.md) que aclara los derechos de propiedad intelectual de las contribuciones de personas o entidades.
 
-Para asegurar que todos los desarrolladores han firmado el CLA, usamos [CLA Assistant](https://cla-assistant.io/), una herramienta de código abierto con buen mantenimiento que comprueba que un contribuyente haya firmado el CLA antes de permitir que se haga merge de un pull request.
+Para asegurar que todos los desarrolladores han firmado el CLA, usamos [CLA Assistant](https://cla-assistant.io/), una herramienta de código abierto con buen mantenimiento que comprueba que un contribuyente haya firmado el CLA antes de permitir que se haga merge (fusionar o integrar) de un pull request.
 
 ## Cómo firmar el CLA
 
@@ -22,7 +22,7 @@ Para asegurar que todos los desarrolladores han firmado el CLA, usamos [CLA Assi
 <img src="../assets/cla/cla_2_2.png" width=700 />
 
 
-4. Una vez que haya hecho clic en "I agree", vuelva al pull request y verá que la comprobación de CLA Assistant ha pasado.
+4. Una vez que haya hecho clic en "I agree" (estoy de acuerdo), vuelva al pull request y verá que la comprobación de CLA Assistant ha pasado.
 
 <img src="../assets/cla/cla_3.png" width=600 />
 

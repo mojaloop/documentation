@@ -27,7 +27,7 @@ En lugar de la palabra "proyecto", utilice un sustantivo específico como compon
 
 * Introduzca los procedimientos con títulos H3 \(\#\#\#\) o H4 \(\#\#\#\#\) \(no H2 \(\#\#\)\).
 * No utilice números en los títulos de las secciones de procedimientos.
-* Utilice el marcado de lista ordenada para los pasos de los procedimientos. Por ejemplo:
+* Utilice el marcador de lista ordenada para los pasos de los procedimientos. Por ejemplo:
 * Paso 1
 * Paso 2
 * Paso 3

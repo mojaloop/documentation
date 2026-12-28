@@ -40,7 +40,7 @@ Los equipos de implementación pueden ayudar a bancos, oficinas gubernamentales,
 * Familiarícese con nuestros [estándares](../standards/guide.md) para contribuir a este proyecto.
 * Siga la [lista de verificación para nuevos contribuyentes](./new-contributor-checklist.md), explore el tablero del proyecto y
   trabaje en
-  su [good first issue](https://github.com/mojaloop/project/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
+  su «[good first issue](https://github.com/mojaloop/project/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)»
 * Revise la [hoja de ruta](../mojaloop-roadmap.md) y contribuya a las oportunidades futuras.
 * Familiarícese con el [código de conducta](./code-of-conduct.md) de nuestra comunidad.
 
@@ -56,7 +56,7 @@ responsable del workstream o publique un mensaje en el canal de slack del workst
 Encontrará los datos de contacto de los responsables de los workstreams y la información de los canales de slack en
 nuestra [página central de workstreams de la comunidad](https://community.mojaloop.io/pi-24-workstreams).
 
-## ¿Dónde obtengo ayuda?
+## ¿Dónde obtener ayuda?
 
 Únase a
 los [debates de Mojaloop en Slack](https://join.slack.com/t/mojaloop/shared_invite/zt-1qy6f3fs0-xYfqfIHJ6zFfNXb0XRpiHw) para
@@ -72,7 +72,7 @@ la última versión.
 
 ## ¿Qué hay aquí y qué no?
 
-Este es código libre proporcionado bajo una [licencia Apache 2.0](https://github.com/mojaloop/mojaloop/blob/master/LICENSE.md).
+Este es un código libre proporcionado bajo una [licencia Apache 2.0](https://github.com/mojaloop/mojaloop/blob/master/LICENSE.md).
 
 El código se publica con una licencia Apache 2.0, pero los documentos de especificación que están bajo los documentos
 'mojaloop-specification' se publican con la licencia CC BY-ND 4.0

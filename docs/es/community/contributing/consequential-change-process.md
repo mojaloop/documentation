@@ -46,7 +46,7 @@ se respeten nuestros estándares establecidos de herramientas, patrones y práct
 ahí para ayudarle a lograr el mejor resultado posible para usted y para toda la comunidad de Mojaloop._
 
 El miembro o los miembros de la design authority que se le asignen le ayudarán a identificar y mitigar cualquier riesgo que su cambio pueda introducir, además
-de hablar de cómo se alinea su diseño con las herramientas, los patrones y las prácticas establecidos.
+de hablar de cómo se alinea su diseño con las herramientas, los patrones y las prácticas establecidas.
 
 1. Se le pedirá que exponga los motivos de su cambio propuesto y que explique qué desea lograr y
    cómo pretende lograrlo.

@@ -4,7 +4,7 @@ i18n_source_sha: 1abbfb2438eb43ed71458d266c545449b50b7402
 
 # La hoja de ruta de Mojaloop
 
-La hoja de ruta de Mojaloop es elaborada y mantenida por la Mojaloop Foundation, en colaboración con la comunidad en general. Se revisa y se actualiza en cada reunión de la comunidad, y se actualizó por última vez en la reunión de la comunidad del PI 23 en Lusaka, Zambia.
+La hoja de ruta de Mojaloop es elaborada y mantenida por la Mojaloop Foundation, en colaboración con la comunidad en general. Se revisa y se actualiza en cada reunión de la comunidad, y se actualizó por última vez en la reunión de la comunidad del PI (Program Increment) 23 en Lusaka, Zambia.
 
 La hoja de ruta se construye en torno al concepto de tres pilares.<P> <img src="https://raw.githubusercontent.com/mojaloop/product-council/a0cf73a8fb4921a3bf03aab42416a0ae6c8aa94e/Mojaloop%20Pillars.png" align="right" width="350"></a>
 
@@ -14,7 +14,7 @@ Los pilares son:
 2. **Lograr escala** – poner a disposición tantas funciones de “valor agregado” como sea posible, con el fin de apoyar a los adoptantes en la consecución de sus objetivos, ya sean de rentabilidad financiera o de apoyo a fines sociales; o incluso ambos.
 3. **Conectar con otros sistemas** – reconocemos que Mojaloop no es la única solución de interoperabilidad de pagos, por lo que bajo este pilar buscamos desarrollar tantas opciones como sea posible tanto para interconectarse con otros servicios de pago y switches, como para asegurar que el motor subyacente de Mojaloop esté optimizado para admitir esas interconexiones.
 
-Los pilares se apoyan a su vez en un conjunto fundacional de workstreams de **Producto de calidad**, que en conjunto respaldan el mantenimiento y la mejora continuos de la solución central de Mojaloop.
+Los pilares se apoyan a su vez en un conjunto fundacional de workstreams de **Producto de calidad**, que en conjunto respaldan el mantenimiento y la mejora continua de la solución central de Mojaloop.
 
 Esta es la hoja de ruta completa del PI-23: ![Hoja de ruta de Mojaloop](https://github.com/mojaloop/product-council/blob/main/PI%2023%20Mojaloop%20Roadmap.png?raw=true).
 
