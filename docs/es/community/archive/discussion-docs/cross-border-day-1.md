@@ -46,9 +46,9 @@ Por teléfono
   - ¿Qué puedo enviar? _lista de monedas_
 
 Acuerdos comerciales: hay varias formas de que esto ocurra
-- Esquema global, compuesto por acuerdos entre esquemas
-- acuerdos bilaterales entre esquemas
-- de esquema a esquema
+- Esquema de pagos global, compuesto por acuerdos entre esquemas de pagos
+- acuerdos bilaterales entre esquemas de pagos
+- de esquema de pagos a esquema de pagos
 - región
 
 
@@ -98,12 +98,12 @@ Michael:
 >*Seguimiento:* hace falta una definición formal de los roles de FXP y CNP, junto con los requisitos y las responsabilidades
 
 
-A nivel del esquema
-  - ¿debería el esquema mantener una lista de los demás esquemas a los que permite conectarse a sus FSP?
+A nivel del esquema de pagos
+  - ¿debería el esquema de pagos mantener una lista de los demás esquemas de pagos a los que permite conectarse a sus FSP?
   - ¿o debería encargarse de esto el CNP?
 
 - no de esquema de pagos a esquema de pagos, sino como parte del proceso de incorporación del CNP
-- pero el esquema puede y debería seguir manteniendo reglas
+- pero el esquema de pagos puede y debería seguir manteniendo reglas
 
 - ¿cómo funcionará la cotización? ¿Debería un FSP enviar varias cotizaciones, una dirigida a cada CNP? ¿O debería el switch tener algún motor de reglas que le ayude a determinar a quién enviar las cotizaciones?
 
@@ -142,7 +142,7 @@ Ram: hay herramientas existentes (no hace falta reinventar la rueda), fuera del 
   - en el futuro: varias respuestas
 
 - privacidad:
-  - de momento no hace falta realmente reglas estrictas (al menos no a nivel de la API, las reglas vienen con los esquemas)
+  - de momento no hace falta realmente reglas estrictas (al menos no a nivel de la API, las reglas vienen con los esquemas de pagos)
   - sí necesitamos un método para mediar la información que un switch requiere de otro (y rechazar cotizaciones si no se cumplen esos requisitos previos)
 
 ---
@@ -150,7 +150,7 @@ Ram: hay herramientas existentes (no hace falta reinventar la rueda), fuera del 
   - p. ej. ¿queremos admitir el descubrimiento solo en el caso nacional?
 ---
 
-Adrian: mucho de esto es reglas de negocio y específico del esquema
+Adrian: mucho de esto es reglas de negocio y específico del esquema de pagos
 - mantiene el espacio competitivo
 - Cuánta información hay en:
   - ¿la búsqueda?

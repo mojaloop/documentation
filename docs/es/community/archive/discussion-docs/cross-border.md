@@ -24,7 +24,7 @@ i18n_source_sha: 4deec6f8db992d12849b2c63b4a9ed53d2661c47
 
 •  Finalizar que el FXP tiene que gestionar los tipos de cambio, las liquidaciones y qué expira cuándo
 
-•  Los CNP pueden ampliar esto y determinar reglas adicionales del esquema
+•  Los CNP pueden ampliar esto y determinar reglas adicionales del esquema de pagos
 
 •  El FXP gestiona los errores de redondeo
 
@@ -32,7 +32,7 @@ i18n_source_sha: 4deec6f8db992d12849b2c63b4a9ed53d2661c47
 
 •  ¿Cómo se incorpora al esquema a quienes no son de Mojaloop?
 
-•  Cómo integramos Mojaloop y algún esquema de Mojaloop para ofrecer pagos PVT completos: grupo de trabajo con Michael, Adrian, Sybrin y otros según haga falta
+•  Cómo integramos Mojaloop y algún esquema de pagos de Mojaloop para ofrecer pagos PVT completos: grupo de trabajo con Michael, Adrian, Sybrin y otros según haga falta
 
 •  Cómo gestionamos las solicitudes por motivos regulatorios
 
@@ -51,7 +51,7 @@ Día #1:
 		
 		○ En la API, hay que empaquetar cómo llevarlo hasta allí
 		
-		○ Como CMP en Mowali, si devuelvo una respuesta de cotización, el esquema tiene implicaciones 
+		○ Como CMP en Mowali, si devuelvo una respuesta de cotización, el esquema de pagos tiene implicaciones 
 		
 		○ Seguir toda la ruta del pagador al beneficiario 
 		
@@ -63,7 +63,7 @@ Día #1:
 	
 		○ Sintaxis http
 		
-		○ Se partió del esquema de Mojaloop 
+		○ Se partió del esquema de pagos de Mojaloop 
 		
 			§ Avanzar hacia que el CNP gestione la conversión
 		
@@ -137,7 +137,7 @@ Día #1:
 			
 			§ Confiar en que el CNP cumpla sus SLA
 		
-		○ De Mojaloop a otro esquema: no tenemos control
+		○ De Mojaloop a otro esquema de pagos: no tenemos control
 		
 			§ Exigir que confirmen la recepción 
 			
@@ -147,7 +147,7 @@ Día #1:
 		
 		○ Autoridad de firma externa para confirmar que se recibió el dinero
 		
-			§ Si su esquema quiere participar en lo transfronterizo, entonces todos los participantes tienen que estar firmados
+			§ Si su esquema de pagos quiere participar en lo transfronterizo, entonces todos los participantes tienen que estar firmados
 			
 			§ Clave pública: para unirse a una red de Mojaloop hay que emitir claves públicas
 			
@@ -157,7 +157,7 @@ Día #1:
 		
 		○ ¿Cómo se incorpora al esquema a quienes no son de Mojaloop?
 		
-			§ Cómo integramos Mojaloop y algún esquema de Mojaloop para ofrecer pagos PVT completos: grupo de trabajo con Michael, Adrian, Sybrin y otros según haga falta
+			§ Cómo integramos Mojaloop y algún esquema de pagos de Mojaloop para ofrecer pagos PVT completos: grupo de trabajo con Michael, Adrian, Sybrin y otros según haga falta
 			
 			§ Identificar a los participantes: FSP, DFSP, todos han firmado
 			
@@ -167,7 +167,7 @@ Día #1:
 			
 			§ Nadie compromete sus fondos hasta que todos estén satisfechos 
 			
-			§ Cómo ampliar el esquema de Mojaloop y el que no es de Mojaloop 
+			§ Cómo ampliar el esquema de pagos de Mojaloop y el que no es de Mojaloop 
 		
 		○ Certificación 
 		
@@ -177,7 +177,7 @@ Día #1:
 	
 			§ Socio nuevo: en producción en la red 
 			
-			§ El esquema decide los requisitos de la red 
+			§ El esquema de pagos decide los requisitos de la red 
 			
 			§ Certificado autofirmado 
 		
@@ -189,7 +189,7 @@ Día #1:
 			
 			§ El dinero móvil tiene menos flexibilidad 
 			
-			§ Reglas que se dieron entre esquemas 
+			§ Reglas que se dieron entre esquemas de pagos 
 		
 		○ El FXP tiene que gestionar las liquidaciones, qué expira, cuándo, etc.
 		
@@ -205,7 +205,7 @@ Día #1:
 			
 				□ Se pueden pedir muchas cosas: depende del participante 
 				
-				□ Hay que acordar el esquema de referencia
+				□ Hay que acordar el esquema de pagos de referencia
 
 **Día #2:**
 
@@ -241,7 +241,7 @@ Día #1:
 	
 		○ FXP: exigir tasas y tarifas como parte del servicio de cotización, hace falta una tasa estándar de la industria
 		
-			§ Los CNP pueden ampliar esto y determinar reglas adicionales del esquema
+			§ Los CNP pueden ampliar esto y determinar reglas adicionales del esquema de pagos
 		
 		○ El FXP gestiona los errores de redondeo 
 		
@@ -287,13 +287,13 @@ Día #1:
 		
 		○ En Mojaloop usamos los identificadores como proxy 
 		
-		○ Los números de comercio pueden ser específicos de un esquema 
+		○ Los números de comercio pueden ser específicos de un esquema de pagos 
 		
 		○ Varios identificadores para una única cuenta
 		
 		○ ¿Cómo identificamos la cuenta de forma única?
 		
-		○ Confiar en el CNP (restringir cada identificador en este esquema)
+		○ Confiar en el CNP (restringir cada identificador en este esquema de pagos)
 		
 		○ Qué tipo de estructuras hay implantadas
 		
@@ -332,7 +332,7 @@ Día #1:
 		
 		○ El reto es si podremos hacer que 2 DFSP compartan comunicación directa, ¿o será mucho pedir? 
 	
-	- El Switch tiene esquemas
+	- El Switch tiene esquemas de pagos
 	
 		○ Un operador del Hub que siga las reglas del esquema de pagos puede permitir nombres de FSP según decidan aquellas reglas
 		
@@ -346,7 +346,7 @@ Día #1:
 	
 	- Cualquier servicio financiero puede conectarse a Mowali
 	
-	- Reglas del esquema, técnicas
+	- Reglas del esquema de pagos, técnicas
 	
 	- Regulatorias 
 
