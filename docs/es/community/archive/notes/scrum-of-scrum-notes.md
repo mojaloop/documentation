@@ -7,8 +7,8 @@ i18n_source_sha: e53175ac0db31e33d7ec44f51bade322f1569631
 ## Llamada de scrum de scrums del OSS, jueves **7 de mayo** de 2020
 
 1. Coil - Don:
-  a Rendimiento: problema de la 'gran brecha'; cambios en cs-stream; resultados modificados; se está preparando un documento con los cambios para su revisión; el trabajo de Joran sobre el procesamiento concurrente de mensajes en topics de Kafka -> intentar probarlo; se ve un 40-50% de rendimiento;
-  b Adaptador LPS: trabajando con Renjith (Applied Payments); montando un lab o entorno para que lo usen los equipos socios; explorando la colaboración con el laboratorio de la GSMA
+  a. Rendimiento: problema de la 'gran brecha'; cambios en cs-stream; resultados modificados; se está preparando un documento con los cambios para su revisión; el trabajo de Joran sobre el procesamiento concurrente de mensajes en topics de Kafka -> intentar probarlo; se ve un 40-50% de rendimiento;
+  b. Adaptador LPS: trabajando con Renjith (Applied Payments); montando un lab o entorno para que lo usen los equipos socios; explorando la colaboración con el laboratorio de la GSMA
 2. Crosslake - Lewis:
   a. Rendimiento: se hizo el informe con Confluent y Nakul, la colaboración está terminando; difundiendo los documentos que produjo Nakul
   b. PISP: los debates de diseño siguen en marcha junto con la implementación
@@ -21,7 +21,7 @@ i18n_source_sha: e53175ac0db31e33d7ec44f51bade322f1569631
     i) Acentos en los nombres - En curso
     ii) Simulador de Mojaloop en despliegues de AWS - casi listo, trabajando en los scripts de QA (en 'dev2', el segundo entorno)
   d. Testing toolkit: actualmente disponible para pruebas, todos los recursos de la ML FSPIOP API admitidos. Se pueden generar informes. Trabajando en ofrecer opciones de línea de comandos y más portabilidad
-  e. CCB: publicando la especificación v1.1 esta semana, la definición de la API y el Swagger correspondiente (Open API)
+  e. CCB: publicando la especificación v1.1 esta semana - la definición de la API y el Swagger correspondiente (Open API)
 4. Virtual / Mojaloop Foundation - Megan:
   a. Lanzamiento de la Mojaloop Foundation
   b. Paula H, directora ejecutiva de la Mojaloop Foundation.
@@ -89,7 +89,7 @@ i18n_source_sha: e53175ac0db31e33d7ec44f51bade322f1569631
 ## Llamada de scrum de scrums del OSS, jueves **2 de abril** de 2020
 
 1. Mifos:
-  a. Ed C: el equipo sigue trabajando en Payment Hub EE, centrado en la interfaz operativa, las capacidades para los backends de los DFSP y el marco de gestión de eventos de error
+  a. Ed C: el equipo sigue trabajando en Payment Hub EE, centrado en la UI operativa, las capacidades para los backends de los DFSP y el framework de gestión de eventos de error
 2. Coil:
   a. Don C: rendimiento, configuración hecha y ya empezado, en GCP, se obtienen tiempos de latencia altos, hay que investigar y probablemente se pedirá apoyo a otros contribuyentes
   b. Don C: cajeros automáticos, OTP, cifrado
@@ -129,7 +129,7 @@ i18n_source_sha: e53175ac0db31e33d7ec44f51bade322f1569631
 5. Equipo principal:
   a. Sam K: rendimiento: finalizado el trabajo de la fase 3. Llegar a los objetivos inmediatos para una conclusión lógica, todavía en curso; hoja de ruta y arranque de la fase 4
   b. Sam K: soporte a la comunidad: corrigiendo errores, aclarando decisiones de implementación, etc.
-  d. Sam K: soporte de pagos a comercios, estandarización en curso, agregando métricas, agregado el marco de eventos
+  d. Sam K: soporte de pagos a comercios, estandarización en curso, agregando métricas, agregado el framework de eventos
   e. Sam K: problema de los acentos en los nombres, debatiendo el problema y diseñando la solución
   f. Sam K: implementación de Settlements V2 a cargo del equipo OSS-TIPS, en curso
   g. Sam K: Testing toolkit: agregando aserciones para los recursos de la API, JWS en curso. Guía de uso en curso
@@ -141,7 +141,7 @@ i18n_source_sha: e53175ac0db31e33d7ec44f51bade322f1569631
   a. Don C: mirando el rendimiento y los saltos de red (evitar comprobaciones de duplicados, etc.)
   b. Adrian hB: Renjith y Matt trabajando en la traducción ISO20022 (a JWE, etc.), demostración para cuando nos reunamos sobre cómo usar el HSM
 2. Crosslake:
-  a. Kim W: terminando los elementos de acción del taller de mitad de PI y los elementos de seguimiento
+  a. Kim W: terminando los elementos de acción del taller de mitad de PI, elementos de seguimiento
   b. Kim W: el evento comunitario de abril se celebra, pero será virtual. Kim tiene un evento de planificación y confirmará los detalles: se agradecen las sugerencias
   c. Lewis D: rendimiento, incluir a Don en otros debates
   d. Lewis D: calidad de código, propuesta de requisitos del RGPD
@@ -149,10 +149,10 @@ i18n_source_sha: e53175ac0db31e33d7ec44f51bade322f1569631
 3. Mifos:
   a. Ed C, Istvan M: Payment Hub, entorno en Azure, 
   b. Ed C, Istvan M: las transacciones ya pasan correctamente
-  c. Ed C, Istvan M: siguiente fase: implementar las pantallas de back-office para que las vean los usuarios de negocio
+  c. Ed C, Istvan M: siguiente fase: implementar las pantallas de back-office para ver las pantallas de los usuarios de negocio
   d. Ed C, Istvan M: taller con Google sobre PISP
 4. Equipo principal:
-  a. Sam K: rendimiento, combinando los handlers de prepare+posición y de fulfil+posición, trabajo de caracterización en curso
+  a. Sam K: rendimiento, combinando los handlers de prepare+position y de fulfil+position, trabajo de caracterización en curso
   b. Sam K: rendimiento, trabajando en entender cómo es 1 unidad de infraestructura para un despliegue de Mojaloop
-  c. Sam K: estandarización del servicio de solicitudes de transacción: agregado el marco de eventos, agregando ahora las métricas
+  c. Sam K: estandarización del servicio de solicitudes de transacción: agregado el framework de eventos, agregando ahora las métricas
   d. Sam K: soporte a la comunidad: corrigiendo problemas, problemas de actualización, el problema de permitir acentos en los nombres, etc.
