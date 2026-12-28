@@ -2,7 +2,7 @@
 i18n_source_sha: c4f0a3c03e03d1fdff57e944e0d4dbafbec97e40
 ---
 
-# Proceso de cambios con consecuencias
+# Proceso de cambios derivados
 
 Para los cambios que entran en la [definición de cambio con consecuencias](./design-review.md#cambios-con-consecuencias), se debe seguir el
 siguiente proceso:
@@ -37,7 +37,7 @@ siguiente proceso:
        el proceso oficial de versiones de Mojaloop.
     5. Todo cambio en el diseño que se haga durante la implementación debe registrarse en el ticket de la propuesta.
 
-![Proceso de cambios con consecuencias](./assets/consequential-change-process.jpg)
+![Proceso de cambios derivados](./assets/consequential-change-process.jpg)
 
 ## Qué esperar durante el proceso de revisión de diseño
 

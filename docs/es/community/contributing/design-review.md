@@ -158,7 +158,7 @@ Algunos ejemplos:
 
 #### Proceso obligatorio de revisión de diseño y de código
 
-Los cambios con consecuencias deben seguir el [proceso de cambios con consecuencias](consequential-change-process.md) definido.
+Los cambios con consecuencias deben seguir el [proceso de cambios derivados](consequential-change-process.md) definido.
 
 ### Cambios críticos
 

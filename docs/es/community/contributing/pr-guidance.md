@@ -24,7 +24,7 @@ Todo PR debe estar vinculado a un problema de GitHub. No abra un PR sin uno.
 
 ### 1.2 Hable primero de los cambios con consecuencias o críticos
 
-Si su cambio toca interfaces compartidas, la lógica de liquidación o de compensación, API principales o código sensible desde el punto de vista de la seguridad, revise el [proceso de cambios con consecuencias](https://docs.mojaloop.io/community/contributing/consequential-change-process.html) y el [proceso de cambios críticos](https://docs.mojaloop.io/community/contributing/critical-change-process.html) **antes de escribir código**. Plantear un cambio arquitectónico grande como un PR sorpresa hará que se devuelva para hablarlo previamente.
+Si su cambio toca interfaces compartidas, la lógica de liquidación o de compensación, API principales o código sensible desde el punto de vista de la seguridad, revise el [proceso de cambios derivados](https://docs.mojaloop.io/community/contributing/consequential-change-process.html) y el [proceso de cambios críticos](https://docs.mojaloop.io/community/contributing/critical-change-process.html) **antes de escribir código**. Plantear un cambio arquitectónico grande como un PR sorpresa hará que se devuelva para hablarlo previamente.
 
 ---
 
@@ -109,7 +109,7 @@ Si un cambio no se puede probar automáticamente, explique por qué y describa l
 
 ### 4.3 Cambios incompatibles
 
-Si su PR introduce algún cambio incompatible, ya sea en una API, en una interfaz de configuración, en un esquema de base de datos o en un contrato compartido, indíquelo **de forma explícita y destacada** al principio de la descripción. Los cambios incompatibles requieren una revisión adicional y puede que tengan que seguir el [proceso de cambios con consecuencias](https://docs.mojaloop.io/community/contributing/consequential-change-process.html).
+Si su PR introduce algún cambio incompatible, ya sea en una API, en una interfaz de configuración, en un esquema de base de datos o en un contrato compartido, indíquelo **de forma explícita y destacada** al principio de la descripción. Los cambios incompatibles requieren una revisión adicional y puede que tengan que seguir el [proceso de cambios derivados](https://docs.mojaloop.io/community/contributing/consequential-change-process.html).
 
 ### 4.4 Divulgación de asistencia de IA (véase la sección 4)
 

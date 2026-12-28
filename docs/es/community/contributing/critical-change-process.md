@@ -4,7 +4,7 @@ i18n_source_sha: e2ea9a95cf6c62978d0525610038845a43e853df
 
 # Proceso de cambios críticos
 
-_**En Mojaloop, el "proceso de cambios críticos" es similar al "proceso de cambios con consecuencias", pero con supervisión
+_**En Mojaloop, el "proceso de cambios críticos" es similar al "proceso de cambios derivados", pero con supervisión
 adicional y con la exigencia de una aprobación formal, dado el carácter de alto riesgo que tienen esos cambios en nuestro entorno operativo.**_
 
 Para los cambios que entran en la [definición de cambio crítico](./design-review.md#cambios-criticos), se debe seguir el
