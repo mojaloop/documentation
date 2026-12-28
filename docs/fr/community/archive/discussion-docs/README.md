@@ -1,5 +1,5 @@
 ---
-i18n_source_sha: 67fffae5f8e92d27e5766d390c9dab815ad5866b
+i18n_source_sha: ab9b63710918ab5a1e7c73a8115567a45a9dd648
 ---
 
 # Documents de discussion (archive)
@@ -8,7 +8,7 @@ i18n_source_sha: 67fffae5f8e92d27e5766d390c9dab815ad5866b
 - [Projet performance](./performance-project.md)
 - [Projet d’amélioration du code](./code-improvement.md)
 - [Transfrontalier](./cross-border.md)
-- [PSIP / PISP](./psip-project.md)
+- [PISP](./psip-project.md)
 
 ## PI 9
 
@@ -16,7 +16,7 @@ i18n_source_sha: 67fffae5f8e92d27e5766d390c9dab815ad5866b
 - [Projet d’amélioration du code](./code-improvement.md)
 - [Projet performance](./performance-project.md)
 - [Transfrontalier](./cross-border.md)
-- [PSIP / PISP](./psip-project.md)
+- [PISP](./psip-project.md)
 
 ## PI 8
 
