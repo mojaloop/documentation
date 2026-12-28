@@ -1,5 +1,5 @@
 ---
-i18n_source_sha: 67fffae5f8e92d27e5766d390c9dab815ad5866b
+i18n_source_sha: ab9b63710918ab5a1e7c73a8115567a45a9dd648
 ---
 
 # Documentos de debate (archivo)
@@ -8,7 +8,7 @@ i18n_source_sha: 67fffae5f8e92d27e5766d390c9dab815ad5866b
 - [Proyecto de rendimiento](./Mojaloop%20Performance%202020.pdf)
 - [Proyecto de mejora del código](./code-improvement.md)
 - [Proyecto transfronterizo](./cross-border.md)
-- [Proyecto PSIP](./pisp.md)
+- [Proyecto PISP](./psip-project.md)
 
 ## PI 9
 
@@ -16,7 +16,7 @@ i18n_source_sha: 67fffae5f8e92d27e5766d390c9dab815ad5866b
 - [Proyecto de mejora del código](./code-improvement.md)
 - [Proyecto de rendimiento](./performance.md)
 - [Proyecto transfronterizo](./crossborder.md)
-- [Proyecto PSIP](./pisp.md)
+- [Proyecto PISP](./psip-project.md)
 
 ## PI 8
 

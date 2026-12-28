@@ -283,7 +283,7 @@ module.exports = {
                     ['archive/discussion-docs/performance-project', 'Performance Project'],
                     ['archive/discussion-docs/code-improvement', 'Code Improvement Project'],
                     ['archive/discussion-docs/cross-border', 'Cross Border Project'],
-                    ['archive/discussion-docs/psip-project', 'PSIP Project']
+                    ['archive/discussion-docs/psip-project', 'PISP Project']
                   ]
                 },
                 {
@@ -2262,7 +2262,7 @@ module.exports = {
                     ['archive/discussion-docs/performance-project', 'Projet performance'],
                     ['archive/discussion-docs/code-improvement', 'Projet amélioration du code'],
                     ['archive/discussion-docs/cross-border', 'Projet transfrontalier'],
-                    ['archive/discussion-docs/psip-project', 'Projet PSIP'],
+                    ['archive/discussion-docs/psip-project', 'Projet PISP'],
                   ]
                 },
                 {
@@ -2467,7 +2467,7 @@ module.exports = {
                     ['archive/discussion-docs/performance-project', 'Proyecto de rendimiento'],
                     ['archive/discussion-docs/code-improvement', 'Proyecto de mejora del código'],
                     ['archive/discussion-docs/cross-border', 'Proyecto transfronterizo'],
-                    ['archive/discussion-docs/psip-project', 'Proyecto PSIP']
+                    ['archive/discussion-docs/psip-project', 'Proyecto PISP']
                   ]
                 },
                 {
